@@ -1,0 +1,17 @@
+# Merge into apps/sarvaikam/values-<env>.yaml in the AIO GitOps repository during deployment.
+# Keep any existing envFrom entries. The Secret holds ANTHROPIC_API_KEY only; never put the key in GitOps values.
+# Create it in the cluster (see docs/assistant.md), for example:
+#   kubectl -n <namespace> create secret generic sarvaikam-assistant --from-literal=ANTHROPIC_API_KEY=<key>
+envFrom:
+  - secretRef:
+      name: sarvaikam-assistant
+# Non-secret settings, per environment. Dev can use a cheaper model; prod keeps the default.
+env:
+  - name: ASSISTANT_MODEL
+    value: claude-opus-5-5
+  - name: ASSISTANT_EFFORT
+    value: medium
+  - name: ASSISTANT_MAX_TOKENS
+    value: "16000"
+  - name: ASSISTANT_DAILY_LIMIT
+    value: "30"
