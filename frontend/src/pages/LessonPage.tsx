@@ -18,6 +18,7 @@ import { api, Category, Lesson, Topic } from "../api";
 import { useAuth } from "../auth";
 import LessonAssets from "../components/LessonAssets";
 import QuickCheck from "../components/QuickCheck";
+import AssistantPanel from "../components/AssistantPanel";
 import Icon from "../components/Icon";
 import { LearningPath, levelName, nextInPath, readFollowedPath, stageName } from "../learning";
 import { PracticeQuestion, practiceForTopic } from "../practice";
@@ -565,6 +566,7 @@ export default function LessonPage() {
           </ReactMarkdown>
         </div>
         <QuickCheck topicSlug={topicSlug} lessonSlug={lesson.slug} />
+        <AssistantPanel lesson={{ title: lesson.title, topic: lesson.topicName, text: lesson.contentMd }} />
         <section className="reader-reflection mt-10 rounded-2xl border border-accent/15 bg-accent-soft p-6">
           <p className="text-sm font-medium">Before you move on</p>
           <h2 className="mt-3 text-xl font-semibold">

@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import { api, can, Category, Topic, LearningStage } from '../api';
 import { useAuth } from '../auth';
 import LessonAssets from '../components/LessonAssets';
+import AssistantPanel from '../components/AssistantPanel';
 import ReelEditor from '../components/ReelEditor';
 import CourseEditor from '../components/CourseEditor';
 import PathEditor from '../components/PathEditor';
@@ -114,5 +115,6 @@ export default function AdminPage() {
         </fieldset></form>{lessonId && <LessonAssets key={lessonId} lessonId={lessonId} manage />}</> : <div className="surface px-7 py-14"><h2 className="text-2xl font-semibold">Choose a course to add its steps.</h2><p className="mt-3 text-muted">Write your lesson in sections or upload a text file. Attach PDFs and videos after saving.</p><button type="button" className="outline-btn mt-5" onClick={() => setArea('courses')}>Create a course</button></div>}</section>
       </div>}
     </>}
+    <AssistantPanel mode="engineering" />
   </div>;
 }
