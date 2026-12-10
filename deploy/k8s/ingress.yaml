@@ -26,6 +26,8 @@ spec:
           - { path: /api/auth, pathType: Prefix, backend: { service: { name: auth-service, port: { number: 8082 } } } }
           # Browser sessions (Keycloak sign-in) are served by the Core.
           - { path: /api/session, pathType: Prefix, backend: { service: { name: core, port: { number: 8084 } } } }
+          # The Claude assistant (a Core module). Answers stream as server-sent events.
+          - { path: /api/assistant, pathType: Prefix, backend: { service: { name: core, port: { number: 8084 } } } }
           # Strangler cut-over: change this backend to { name: core, port 8084 } once the Core is deployed and
           # healthy. Both use the same tables, so switching back is the same one-line edit.
           - { path: /api/progress, pathType: Prefix, backend: { service: { name: progress-service, port: { number: 8083 } } } }

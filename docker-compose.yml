@@ -56,6 +56,12 @@ services:
       PROFILE_API_CLIENT_SECRET: ${PROFILE_API_CLIENT_SECRET:-}
       PROFILE_REGISTRATION_CLIENT_ID: ${PROFILE_REGISTRATION_CLIENT_ID:-sarvaikam-learn-registration}
       PROFILE_REGISTRATION_CLIENT_SECRET: ${PROFILE_REGISTRATION_CLIENT_SECRET:-}
+      # Claude assistant (docs/assistant.md). Without a key the assistant reports itself as not configured.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ASSISTANT_MODEL: ${ASSISTANT_MODEL:-claude-opus-5-5}
+      ASSISTANT_EFFORT: ${ASSISTANT_EFFORT:-medium}
+      ASSISTANT_MAX_TOKENS: ${ASSISTANT_MAX_TOKENS:-16000}
+      ASSISTANT_DAILY_LIMIT: ${ASSISTANT_DAILY_LIMIT:-30}
     depends_on: { postgres: { condition: service_healthy } }
 
   progress-service:

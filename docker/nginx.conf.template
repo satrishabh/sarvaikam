@@ -76,6 +76,18 @@ __ENV_HEADERS__
             proxy_set_header X-Forwarded-Proto $forwarded_proto;
             proxy_read_timeout 60s;
         }
+        # The Claude assistant, a Core module. Answers stream as server-sent events: no buffering, and room for long
+        # answers. Answered only when the Core is running (it starts when ANTHROPIC_API_KEY is set).
+        location /api/assistant/ {
+            proxy_pass http://127.0.0.1:8084;
+            include /etc/sarvaikam/proxy_headers;
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_buffering off;
+            proxy_cache off;
+            proxy_read_timeout 600s;
+            client_max_body_size 256k;
+        }
         # The Core's own routes. Only answered when the Core is running.
         location = /api/core/health { proxy_pass http://127.0.0.1:8084; include /etc/sarvaikam/proxy_headers; }
         # Actuator details are internal only.

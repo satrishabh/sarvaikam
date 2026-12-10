@@ -112,6 +112,8 @@ case "$PROGRESS_BACKEND" in
 esac
 # Sign-in on the Keycloak login page is served by the Core, so it runs whenever that is configured.
 if [ -n "${PROFILE_WEB_CLIENT_SECRET:-}" ]; then CORE_ENABLED=true; fi
+# The Claude assistant (/api/assistant) is a Core module, so a configured key also starts the Core.
+if [ -n "${ANTHROPIC_API_KEY:-}" ]; then CORE_ENABLED=true; fi
 export CORE_ENABLED LEGACY_PROGRESS_ENABLED
 
 # Logs: JSON (one object per line, Cloud Logging field names) outside dev, readable text in dev.
