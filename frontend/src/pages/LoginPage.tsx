@@ -1,7 +1,15 @@
 import { FormEvent, useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { api, keycloakUrl } from "../api";
+import { learnLesson } from "../assistantStream";
 import { useAuth } from "../auth";
+
+/** Only known places: the admin studio, or the assistant for a lesson from the Learn site. */
+function safeNext(next: string | null): string {
+  if (next === "/admin") return "/admin";
+  const lesson = next?.startsWith("/assistant?lesson=") ? learnLesson(next.slice("/assistant?lesson=".length)) : null;
+  return lesson ? `/assistant?lesson=${lesson.topic}/${lesson.slug}` : "/";
+}
 
 type Mode = "login" | "register" | "recover" | "verify-email";
 export default function LoginPage() {
@@ -20,7 +28,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const business = params.get("account") === "business";
-  const destination = business ? "/profile/business" : params.get("next") === "/admin" ? "/admin" : "/";
+  const destination = business ? "/profile/business" : safeNext(params.get("next"));
   if (ready && user) return <Navigate to={destination} replace />;
   const changeMode = (next: Mode) => {
     setMode(next);

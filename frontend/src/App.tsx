@@ -26,6 +26,7 @@ const UsersPage = lazy(() => import("./pages/UsersPage"));
 const PathsPage = lazy(() => import("./pages/PathsPage"));
 const PracticePage = lazy(() => import("./pages/PracticePage"));
 const ReelsPage = lazy(() => import("./pages/ReelsPage"));
+const AssistantPage = lazy(() => import("./pages/AssistantPage"));
 
 // Captured before any page replaces it with its own description.
 const SITE_DESCRIPTION = defaultDescription();
@@ -354,6 +355,7 @@ export default function App() {
             />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/admin" element={<AdminPage />} />
+            <Route path="/assistant" element={<AssistantPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/profile/business" element={<BusinessAccessPage />} />

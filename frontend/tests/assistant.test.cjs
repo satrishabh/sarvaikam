@@ -40,3 +40,15 @@ test("only answers that ended early get a note", () => {
   assert.match(endingNote({ stopReason: "max_tokens", refusalCategory: null, used: 1, limit: 30 }), /length limit/);
   assert.match(endingNote({ stopReason: "refusal", refusalCategory: "cyber", used: 1, limit: 30 }), /declined/);
 });
+
+test("Learn links name a lesson by two slugs and nothing else", () => {
+  const { learnLesson } = require("../../.cache/learning-tests/assistantStream.js");
+  assert.deepEqual(learnLesson("java-dsa-interviews/binary-search"), {
+    topic: "java-dsa-interviews",
+    slug: "binary-search",
+    json: "https://learn.sarvaikam.com/data/topics/java-dsa-interviews/lessons/binary-search.json",
+    page: "https://learn.sarvaikam.com/topics/java-dsa-interviews/binary-search/",
+  });
+  for (const bad of [null, "", "java", "a/b/c", "../x/y", "java/../../etc", "//evil.example/x", "Java/Basics", "a/b?x=1", "a/b#c", "a /b"])
+    assert.equal(learnLesson(bad), null, String(bad));
+});

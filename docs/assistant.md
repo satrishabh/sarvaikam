@@ -87,3 +87,11 @@ for it. Set a monthly spend limit there as well; the daily limit here protects a
 against everything else.
 
 For local runs, put the key only in your untracked `.env` (see `.env.example`) and run `docker compose up core`.
+
+## From the Learn site
+
+Lessons on learn.sarvaikam.com link to `/assistant?lesson=<topic>/<slug>` in the app. That page reads the lesson's
+public JSON from `https://learn.sarvaikam.com/data/topics/<topic>/lessons/<slug>.json` (served with
+`Access-Control-Allow-Origin: *`, and allowed by the app's `connect-src`), and the conversation uses the app's own
+sign-in. The `lesson` parameter must be exactly two slugs, so it cannot point the app at another path or host.
+The Learn site never calls the Core directly, and `/api/session` stays closed to other origins.

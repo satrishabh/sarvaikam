@@ -70,3 +70,24 @@ export function endingNote(done: AssistantDone): string | null {
   if (done.stopReason === 'refusal') return 'The assistant declined to answer this. Try rephrasing the question.';
   return null;
 }
+
+/** The public Learn site, whose lesson JSON is readable from any origin. */
+export const LEARN_ORIGIN = 'https://learn.sarvaikam.com';
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/**
+ * "topic/slug" from a Learn "Ask Claude" link, as the lesson's JSON URL and page URL on the Learn site.
+ * Null for anything else, so the parameter can never point the app at another path or host.
+ */
+export function learnLesson(param: string | null): { json: string; page: string; topic: string; slug: string } | null {
+  const parts = (param ?? '').split('/');
+  if (parts.length !== 2 || !parts.every((p) => SLUG.test(p) && p.length <= 100)) return null;
+  const [topic, slug] = parts;
+  return {
+    topic,
+    slug,
+    json: `${LEARN_ORIGIN}/data/topics/${topic}/lessons/${slug}.json`,
+    page: `${LEARN_ORIGIN}/topics/${topic}/${slug}/`,
+  };
+}
