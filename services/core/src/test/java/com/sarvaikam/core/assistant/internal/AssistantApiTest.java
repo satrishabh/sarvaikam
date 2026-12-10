@@ -42,7 +42,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @Testcontainers(disabledWithoutDocker = true)
 class AssistantApiTest {
-    static final String SECRET = "test-secret-of-at-least-32-characters-long";
+    /** Made up for each run, so no signing key or API key is written into the repository. */
+    static final String SECRET = UUID.randomUUID() + "-" + UUID.randomUUID();
 
     @Container
     @ServiceConnection
@@ -103,7 +104,8 @@ class AssistantApiTest {
         registry.add("CONTENT_SERVICE_URL", () -> base);
         registry.add("app.jwt-secret", () -> SECRET);
         registry.add("APP_ENV", () -> "dev");
-        registry.add("ANTHROPIC_API_KEY", () -> "test-key-not-used");
+        // Any value turns the assistant on; the fake gateway above never sends it anywhere.
+        registry.add("ANTHROPIC_API_KEY", () -> UUID.randomUUID().toString());
         registry.add("ASSISTANT_DAILY_LIMIT", () -> "2");
     }
 
