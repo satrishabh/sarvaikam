@@ -7,7 +7,7 @@ const { start, routeLearn, sample, playwright } = require("./server.cjs");
 const { chromium } = playwright();
 
 const sampled = sample(data);
-const pages = ["/", "/paths/", sampled.topic, sampled.lesson, "/practice/", "/interview-prep/", "/skills/", "/reels/", "/settings/", sampled.assistant];
+const pages = ["/", "/paths/", sampled.topic, sampled.lesson, "/practice/", "/interview-prep/", "/skills/", "/reels/", "/settings/", "/design-system/", sampled.assistant];
 
 start(dist, data).then(async ({ port, close }) => {
   const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});

@@ -85,8 +85,8 @@ function Session({
         className={`practice-prompt surface p-6 sm:p-8 ${mobilePanel === "prompt" ? "" : "hidden lg:block"}`}
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="topic-tag">{question.category}</span>
-          <span className="topic-tag">{question.difficulty}</span>
+          <span className="badge">{question.category}</span>
+          <span className="badge">{question.difficulty}</span>
           <span className="ml-auto text-caption text-muted">
             {question.minutes}-minute suggestion
           </span>

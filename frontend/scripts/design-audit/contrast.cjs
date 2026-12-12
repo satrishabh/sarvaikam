@@ -8,7 +8,7 @@ const { chromium } = playwright();
 
 const sampled = sample(data);
 const lesson = sampled.lesson;
-const appPages = ["/", "/paths/", sampled.topic, "/practice/", "/interview-prep/", "/skills/", "/reels/", "/settings/", sampled.assistant];
+const appPages = ["/", "/paths/", sampled.topic, "/practice/", "/interview-prep/", "/skills/", "/reels/", "/settings/", "/design-system/", sampled.assistant];
 // [label, device scheme, reader theme or null, pages]
 const runs = [
   ["light", "light", null, [...appPages, lesson]],

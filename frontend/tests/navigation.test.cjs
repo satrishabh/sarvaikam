@@ -36,5 +36,6 @@ test("app-only pages: the assistant sits under Home, business access under the a
   assert.equal(inMoreSheet("/profile/business"), true);
   assert.equal(inMoreSheet("/admin"), true);
   assert.equal(inMoreSheet("/admin/users"), true);
+  assert.equal(inMoreSheet("/design-system"), true);
   assert.equal(inMoreSheet("/assistant"), false);
 });

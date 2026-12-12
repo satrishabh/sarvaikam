@@ -16,6 +16,7 @@ const pages = {
   lesson: sampled.lesson,
   practice: "/practice/",
   interview: "/interview-prep/",
+  design: "/design-system/",
   skills: "/skills/",
   assistant: sampled.assistant,
 };

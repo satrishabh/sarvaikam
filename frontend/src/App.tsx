@@ -18,6 +18,7 @@ const SkillsPage = lazy(() => import("./pages/SkillsPage"));
 const TopicPage = lazy(() => import("./pages/TopicPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+const DesignSystemPage = lazy(() => import("./pages/DesignSystemPage"));
 const BusinessAccessPage = lazy(() =>
   import("./pages/ProfilePage").then((module) => ({
     default: module.BusinessAccessPage,
@@ -104,6 +105,7 @@ export default function App() {
           "/privacy": "Privacy",
           "/terms": "Terms",
           "/contact": "Contact",
+          "/design-system": "Design system",
           "/profile": "Your profile",
           "/profile/business": "Business access",
           "/login": "Sign in",
@@ -359,6 +361,7 @@ export default function App() {
             <Route path="/assistant" element={<AssistantPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/design-system" element={<DesignSystemPage />} />
             <Route path="/profile/business" element={<BusinessAccessPage />} />
             <Route path="/admin/users" element={<UsersPage />} />
             <Route path="/privacy" element={<LegalPage kind="privacy" />} />
@@ -435,6 +438,9 @@ export default function App() {
             </Link>
             <Link className="hover:text-accent" to="/contact">
               Contact
+            </Link>
+            <Link className="hover:text-accent" to="/design-system">
+              Design system
             </Link>
             {user ? (
               <button

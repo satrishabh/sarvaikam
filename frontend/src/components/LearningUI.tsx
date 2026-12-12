@@ -136,7 +136,7 @@ export function PathCard({
       <p className="mt-2 text-callout text-muted">{path.subtitle}</p>
       <div className="path-card-topics mt-6 flex flex-wrap gap-2">
         {topics.slice(0, 3).map((t) => (
-          <span className="topic-tag" key={t.slug}>
+          <span className="badge" key={t.slug}>
             {t.name}
           </span>
         ))}
@@ -160,7 +160,7 @@ export function TopicCard({
   return (
     <Link to={`/topics/${topic.slug}`} className="topic-card group">
       <div className="flex items-center justify-between gap-3">
-        <span className="topic-tag">{levelName(topic.level)}</span>
+        <span className="badge">{levelName(topic.level)}</span>
         <Icon
           name="arrow"
           className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1"

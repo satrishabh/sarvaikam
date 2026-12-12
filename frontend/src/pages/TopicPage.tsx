@@ -100,8 +100,8 @@ export default function TopicPage() {
           </Link>
         </nav>
         <div className="mt-6 flex flex-wrap gap-2">
-          <span className="topic-tag">Starter → Intermediate → Advanced</span>
-          <span className="topic-tag">
+          <span className="badge">Starter → Intermediate → Advanced</span>
+          <span className="badge">
             {topic.lessons.length} guided lessons
           </span>
         </div>

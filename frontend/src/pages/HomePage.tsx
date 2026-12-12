@@ -317,7 +317,7 @@ export default function HomePage() {
         </div>
         <div className="p-7 sm:p-9">
           <div className="flex items-center justify-between">
-            <span className="topic-tag">SYSTEM DESIGN</span>
+            <span className="badge">SYSTEM DESIGN</span>
             <span className="flex items-center gap-2 text-caption text-muted">
               <Icon name="clock" className="h-4 w-4" />
               20-minute exercise
@@ -332,7 +332,7 @@ export default function HomePage() {
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {["Clarify", "Design", "Review"].map((s, i) => (
-              <span key={s} className="topic-tag">
+              <span key={s} className="badge">
                 0{i + 1} · {s}
               </span>
             ))}

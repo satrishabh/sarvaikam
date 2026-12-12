@@ -24,5 +24,5 @@ export function navCurrent(pathname: string, to: string): "page" | "true" | unde
 
 /** On a phone these pages live in the More sheet, so the More button is the current tab on them. */
 // The admin pages are links in the sheet too, for people who may manage content or review candidates.
-export const MORE_PAGES = ["/skills", "/settings", "/profile", "/login", "/privacy", "/terms", "/contact", "/admin", "/admin/users"];
+export const MORE_PAGES = ["/skills", "/settings", "/profile", "/login", "/privacy", "/terms", "/contact", "/design-system", "/admin", "/admin/users"];
 export const inMoreSheet = (pathname: string) => MORE_PAGES.includes(navSection(pathname));
