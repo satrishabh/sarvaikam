@@ -1,9 +1,10 @@
 // Caches the app shell and hashed build assets so the Learn site opens offline.
 // Live data under /api/ is never cached, so readers always see current progress.
-const CACHE = "sarvaikam-learn-v1";
+const CACHE = "sarvaikam-learn-v2";
 const SHELL = [
   "/offline.html",
-  "/logo-mark.png",
+  "/favicon.svg",
+  "/favicon-64.png",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
