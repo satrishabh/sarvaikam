@@ -12,12 +12,13 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 public class PathController {
-    public record PathView(String slug, String name, String subtitle, String description,
+    public record PathView(String slug, String name, String subtitle, String goal, String description,
                            String icon, String tone, int priority, List<String> topics, List<String> outcomes) {}
     public record PathRequest(
         @NotBlank @Size(max=100) @Pattern(regexp="[a-z0-9]+(-[a-z0-9]+)*") String slug,
         @NotBlank @Size(max=200) String name,
         @NotBlank @Size(max=1000) String subtitle,
+        @NotBlank @Size(max=200) String goal,
         @NotBlank @Size(max=10000) String description,
         @NotBlank @Pattern(regexp="book|code|layers|cloud|target|chart|spark") String icon,
         @NotBlank @Pattern(regexp="teal|violet|blue") String tone,
@@ -39,11 +40,11 @@ public class PathController {
         }
         // The upsert locks this path until its ordered courses and outcomes are replaced.
         db.update("""
-            INSERT INTO learning_paths(slug, name, subtitle, description, icon, tone, priority)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(slug) DO UPDATE SET name=excluded.name, subtitle=excluded.subtitle,
+            INSERT INTO learning_paths(slug, name, subtitle, goal, description, icon, tone, priority)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(slug) DO UPDATE SET name=excluded.name, subtitle=excluded.subtitle, goal=excluded.goal,
               description=excluded.description, icon=excluded.icon, tone=excluded.tone, priority=excluded.priority
-            """, request.slug(), request.name(), request.subtitle(), request.description(), request.icon(), request.tone(), request.priority());
+            """, request.slug(), request.name(), request.subtitle(), request.goal(), request.description(), request.icon(), request.tone(), request.priority());
         db.update("DELETE FROM learning_path_topics WHERE path_slug = ?", request.slug());
         db.update("DELETE FROM learning_path_outcomes WHERE path_slug = ?", request.slug());
         int position = 0;
@@ -56,7 +57,7 @@ public class PathController {
     public List<PathView> paths() {
         return db.query("SELECT * FROM learning_paths ORDER BY priority, slug", (rs, n) -> {
             String slug = rs.getString("slug");
-            return new PathView(slug, rs.getString("name"), rs.getString("subtitle"), rs.getString("description"),
+            return new PathView(slug, rs.getString("name"), rs.getString("subtitle"), rs.getString("goal"), rs.getString("description"),
                 rs.getString("icon"), rs.getString("tone"), rs.getInt("priority"),
                 db.queryForList("SELECT topic_slug FROM learning_path_topics WHERE path_slug = ? ORDER BY position", String.class, slug),
                 db.queryForList("SELECT outcome FROM learning_path_outcomes WHERE path_slug = ? ORDER BY position", String.class, slug));
