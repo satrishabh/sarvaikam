@@ -10,6 +10,8 @@
 // A pill written out by hand (rounded-full and min-h-11 with no variant) fails too: it is a button or a choice
 // chip (.filter-chip, pressed with aria-pressed or a checked radio inside) that skipped the names.
 // Escape hatch: put `allow-button-override` and the reason in a comment on the same line.
+// It reads class names in the source, so it runs in a second with no browser. A class name assembled at runtime from
+// parts is not seen; the rendered audits in scripts/design-audit cover that (docs/decisions.md D6).
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";

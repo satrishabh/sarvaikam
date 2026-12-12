@@ -74,6 +74,7 @@
   }
   /* Static labels are flat filled rectangles with no outline. On this site an outlined or fully rounded pill means
      "you can press this" (filter chips, quiet buttons), so a label must never share that look (Gestalt similarity). */
+  /* 8px sides so two labels share a line on a 390px phone (docs/decisions.md D9). */
   .badge {
     @apply inline-flex items-center rounded-control bg-track px-2 py-1 text-caption font-medium text-muted;
   }
@@ -386,7 +387,8 @@ html[data-reader-theme] .reading-controls {
 }
 .reader-copy a {
   color: var(--reader-accent);
-  /* Colour alone is not a signifier (WCAG 1.4.1): links in running text are underlined. */
+  /* Colour alone is not a signifier (WCAG 1.4.1): links in running text are underlined. Navigation, cards and
+     rows are not: their place and shape already say "go somewhere" (docs/decisions.md D12). */
   text-decoration-line: underline;
   text-underline-offset: 3px;
 }

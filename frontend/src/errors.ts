@@ -16,7 +16,11 @@ export function plainMessage(status: number): string {
   return "That didn't work. Check what you entered and try again.";
 }
 
-/** The message for a failed response: the server's own words for a 4xx, when it sent some, else plainMessage. */
+/**
+ * The message for a failed response: the server's own words for a 4xx, when it sent some, else plainMessage.
+ * A 4xx message is specific to what the person did ("That email is already registered"), so the services write it
+ * for people. A 5xx message is written for developers and is always replaced (docs/decisions.md D13).
+ */
 export function errorMessage(status: number, body: unknown): string {
   const raw = (body as { message?: unknown } | null)?.message;
   const message = Array.isArray(raw) ? raw.filter((m) => typeof m === "string").join(", ") : raw;

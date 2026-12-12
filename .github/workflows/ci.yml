@@ -61,12 +61,14 @@ jobs:
       - name: Report
         if: always()
         run: cat visual-diff/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      # Reports, never fails (docs/decisions.md D1). The images are kept while a review runs (D4); re-run to recreate.
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: visual-diff
           path: visual-diff
           if-no-files-found: ignore
+          retention-days: 14
 
   auth-service:
     runs-on: ubuntu-latest

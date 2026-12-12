@@ -140,7 +140,8 @@ export default function Momentum({
             >
               {/* Each day is a gauge that fills towards the goal, like the ring. Amount is length, not a lighter
                   or darker colour: no tint of the accent passes 3:1 on the card and still differs from the
-                  full accent. A met day also gets a check, so it never depends on colour alone. */}
+                  full accent. A met day also gets a check, so it never depends on colour alone. The fill stops
+                  at the goal: past it, the exact count is in the tooltip (docs/decisions.md D11). */}
               <div
                 title={`${d.count} ${d.count === 1 ? "step" : "steps"}`}
                 className={`relative flex h-9 w-full max-w-[40px] items-end overflow-hidden rounded-control bg-track
