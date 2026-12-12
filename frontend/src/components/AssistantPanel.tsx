@@ -126,7 +126,7 @@ export default function AssistantPanel({ mode = "learn", lesson }: { mode?: "lea
 
   const heading = mode === "engineering" ? "Engineering assistant" : "Ask about this lesson";
   return (
-    <section aria-labelledby={`assistant-${mode}`} className="mt-10 rounded-2xl border border-line bg-surface p-6">
+    <section aria-labelledby={`assistant-${mode}`} className="mt-10 rounded-card border border-line bg-surface p-6">
       <p className="text-callout font-medium text-muted">
         Claude{left === null ? "" : ` · ${left} of ${usage.limit} questions left today`}
       </p>
@@ -138,7 +138,7 @@ export default function AssistantPanel({ mode = "learn", lesson }: { mode?: "lea
       </p>
       <div className="mt-5 space-y-4" aria-live="polite">
         {turns.map((turn, i) => (
-          <div key={i} className={turn.role === "user" ? "rounded-xl bg-track p-4" : "prose max-w-none"}>
+          <div key={i} className={turn.role === "user" ? "rounded-card bg-track p-4" : "prose max-w-none"}>
             {turn.role === "user"
               ? <p className="whitespace-pre-wrap">{turn.content}</p>
               : <ReactMarkdown remarkPlugins={[remarkGfm]}>{turn.content}</ReactMarkdown>}
@@ -156,7 +156,7 @@ export default function AssistantPanel({ mode = "learn", lesson }: { mode?: "lea
         <label className="sr-only" htmlFor={`assistant-input-${mode}`}>Your question</label>
         <textarea
           id={`assistant-input-${mode}`}
-          className="w-full rounded-xl border border-line bg-surface p-3"
+          className="w-full rounded-control border border-line bg-surface p-3"
           rows={3}
           maxLength={12000}
           value={draft}
