@@ -31,6 +31,8 @@ start(dist, data).then(async ({ port, close }) => {
         if ((el.type === "radio" || el.type === "checkbox") && el.closest("label")) target = el.closest("label");
         const b = target.getBoundingClientRect();
         if (b.width === 0 || b.height === 0) continue;
+        // Visually hidden until focused (the skip link): there is nothing to tap, and keyboard users get the full size.
+        if (cs.position === "absolute" && b.width <= 1 && b.height <= 1 && cs.overflow === "hidden") continue;
         if (el.tagName === "A" && cs.display === "inline" && el.closest("p, li, td, figcaption, blockquote")) { inline++; continue; }
         if (b.width >= 44 && b.height >= 44) continue;
         const cls = (target.getAttribute("class") || "").split(/\s+/).filter(Boolean).slice(0, 6).join(".");
