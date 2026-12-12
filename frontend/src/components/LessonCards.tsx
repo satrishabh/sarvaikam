@@ -222,16 +222,16 @@ export default function LessonCards({
           ))}
         </div>
         <div className="flex items-center justify-between gap-3">
-          <button className="btn-quiet px-3 text-callout" onClick={() => go(-1)} disabled={index === 0}>
+          <button className="btn-quiet" onClick={() => go(-1)} disabled={index === 0}>
             Back
           </button>
           <p className="text-caption text-muted">Swipe right or up to continue</p>
           {index < last ? (
-            <button className="btn px-5 text-callout" onClick={() => go(1)}>
+            <button className="btn" onClick={() => go(1)}>
               Next
             </button>
           ) : (
-            <button className="btn px-5 text-callout" onClick={onClose}>
+            <button className="btn" onClick={onClose}>
               Back to lesson
             </button>
           )}

@@ -265,12 +265,12 @@ export default function App() {
                 <span className="hidden sm:inline">My account</span>
               </NavLink>
             ) : (
-              <Link to="/login" className="btn px-4">
+              <Link to="/login" className="btn">
                 Sign in
               </Link>
             )}
             <button
-              className={`btn-quiet px-2 lg:hidden ${isReader ? "" : "hidden"}`}
+              className={`btn-quiet btn-icon lg:hidden ${isReader ? "" : "hidden"}`}
               aria-label={open ? "Close navigation" : "Open navigation"}
               aria-expanded={open}
               aria-controls="mobile-nav"

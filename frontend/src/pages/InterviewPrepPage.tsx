@@ -237,7 +237,7 @@ export default function InterviewPrepPage() {
                         <Icon name="arrow" className="h-4 w-4" />
                       </Link>
                       <Link
-                        className="btn-quiet px-3 text-caption"
+                        className="btn-quiet btn-small"
                         to={`/practice?question=${detail.question}`}
                       >
                         Try an exercise

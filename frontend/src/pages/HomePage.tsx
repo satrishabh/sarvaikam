@@ -76,10 +76,10 @@ export default function HomePage() {
             : "Read it like a story. Swipe through each section. Explain it out loud until it sticks."}
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3">
-          <Link to="/paths" className="btn px-3">
+          <Link to="/paths" className="btn">
             Find a path
           </Link>
-          <Link to="/practice" className="outline-btn px-3">
+          <Link to="/practice" className="outline-btn">
             Practice
           </Link>
         </div>
@@ -113,7 +113,7 @@ export default function HomePage() {
                 <Icon name="arrow" className="h-4 w-4" />
               </Link>
               <Link
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 text-callout font-medium text-ink hover:bg-track"
+                className="outline-btn"
                 to="/practice"
               >
                 Try a practice session
@@ -365,7 +365,7 @@ export default function HomePage() {
               : "Explore each subject and its topics. Sign in when you’re ready to save your completed lessons."
           }
           action={
-            <Link to="/skills" className="outline-btn text-callout">
+            <Link to="/skills" className="outline-btn">
               Open full skill map
               <Icon name="arrow" className="h-4 w-4" />
             </Link>

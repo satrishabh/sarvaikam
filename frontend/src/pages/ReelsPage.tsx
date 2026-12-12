@@ -99,7 +99,7 @@ export default function ReelsPage() {
                 key={slug || "all"}
                 type="button"
                 aria-pressed={course === slug}
-                className={`shrink-0 whitespace-nowrap ${course === slug ? "btn" : "outline-btn"} min-h-11 px-4 text-caption`}
+                className="filter-chip shrink-0 whitespace-nowrap"
                 onClick={() => {
                   setCourse(slug);
                   setIndex(0);

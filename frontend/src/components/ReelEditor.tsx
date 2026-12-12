@@ -48,7 +48,7 @@ export default function ReelEditor({ categories }: { categories: Category[] }) {
       <label className="field">Source name<input className="input" required maxLength={250} value={form.sourceName} onChange={e => setForm({ ...form, sourceName: e.target.value })} /></label>
       <label className="field">Source URL<input className="input" type="url" pattern="https://.*" required maxLength={2000} placeholder="https://" value={form.sourceUrl} onChange={e => setForm({ ...form, sourceUrl: e.target.value })} /></label>
       <label className="flex gap-3"><input type="checkbox" checked={form.published} onChange={e => setForm({ ...form, published: e.target.checked })} />Publish to reels</label>
-      <div className="flex gap-3"><button className="btn" disabled={!form.slug}>{busy ? 'Saving…' : 'Save reel'}</button>{editing && <button type="button" className="btn-quiet text-danger" onClick={() => void remove()}>Delete reel</button>}</div>
+      <div className="flex gap-3"><button className="btn" disabled={!form.slug}>{busy ? 'Saving…' : 'Save reel'}</button>{editing && <button type="button" className="btn-danger" onClick={() => void remove()}>Delete reel</button>}</div>
     </fieldset></form>
   </section>;
 }

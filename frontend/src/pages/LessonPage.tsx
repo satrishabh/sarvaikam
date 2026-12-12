@@ -631,7 +631,7 @@ export default function LessonPage() {
           <div className="flex w-full items-center justify-between gap-2 lg:w-auto">
             {lesson.previous ? (
               <Link
-                className="btn-quiet px-3 text-caption"
+                className="btn-quiet btn-small"
                 to={`/topics/${topicSlug}/${lesson.previous.slug}`}
               >
                 <Icon name="chevron" className="h-4 w-4 rotate-180" />
@@ -640,7 +640,7 @@ export default function LessonPage() {
             ) : (
               <Link
                 to={`/topics/${topicSlug}`}
-                className="btn-quiet px-3 text-caption"
+                className="btn-quiet btn-small"
               >
                 Overview
               </Link>
@@ -652,8 +652,8 @@ export default function LessonPage() {
                 aria-pressed={completed}
                 className={
                   completed
-                    ? "outline-btn px-4 text-caption text-accent"
-                    : "btn px-4 text-caption"
+                    ? "outline-btn btn-small"
+                    : "btn btn-small"
                 }
               >
                 {completed && <Icon name="check" className="h-4 w-4" />}
@@ -666,13 +666,13 @@ export default function LessonPage() {
                       : "Mark complete"}
               </button>
             ) : (
-              <Link to="/login" className="btn-quiet px-3 text-caption text-accent">
+              <Link to="/login" className="outline-btn btn-small">
                 Sign in to save
               </Link>
             )}
             {lesson.next ? (
               <Link
-                className="btn-quiet px-3 text-caption"
+                className="btn-quiet btn-small"
                 to={`/topics/${topicSlug}/${lesson.next.slug}`}
               >
                 <span>Next</span>
@@ -680,7 +680,7 @@ export default function LessonPage() {
               </Link>
             ) : nextTopic ? (
               <Link
-                className="btn-quiet px-3 text-caption"
+                className="btn-quiet btn-small"
                 to={`/topics/${nextTopic.topic.slug}`}
                 aria-label={`Finish topic and go to ${nextTopic.topic.name}`}
               >
@@ -689,7 +689,7 @@ export default function LessonPage() {
               </Link>
             ) : (
               <Link
-                className="btn-quiet px-3 text-caption"
+                className="btn-quiet btn-small"
                 to={`/topics/${topicSlug}`}
               >
                 Finish topic

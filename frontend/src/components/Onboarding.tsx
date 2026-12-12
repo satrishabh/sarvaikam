@@ -106,9 +106,9 @@ export default function Onboarding({
               {GOAL_OPTIONS.map((g) => (
                 <label
                   key={g}
-                  className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border bg-surface px-4 text-callout ${goal === g ? "border-accent" : "border-line"}`}
+                  className="filter-chip relative cursor-pointer"
                 >
-                  <input type="radio" name="onboarding-goal" checked={goal === g} onChange={() => setGoal(g)} />
+                  <input className="sr-only" type="radio" name="onboarding-goal" checked={goal === g} onChange={() => setGoal(g)} />
                   {g} {g === 1 ? "lesson" : "lessons"}
                 </label>
               ))}

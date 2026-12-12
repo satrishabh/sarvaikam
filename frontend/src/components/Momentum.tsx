@@ -173,7 +173,7 @@ export default function Momentum({
               key={g}
               onClick={() => chooseGoal(g)}
               aria-pressed={goal === g}
-              className={`min-h-11 rounded-full px-4 font-medium transition-colors ${goal === g ? "bg-brand text-on-brand" : "bg-track text-ink hover:bg-line"}`}
+              className="filter-chip"
             >
               {g} {g === 1 ? "step" : "steps"}
             </button>

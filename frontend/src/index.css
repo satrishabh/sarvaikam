@@ -128,11 +128,33 @@
   .filter-chip {
     @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-callout font-medium text-muted transition-colors hover:border-accent/40;
   }
-  .filter-chip[aria-pressed="true"] {
+  .filter-chip[aria-pressed="true"],
+  .filter-chip:has(input:checked) {
     @apply border-brand bg-brand text-on-brand;
+  }
+  /* A chip can wrap a visually hidden radio: the chip shows its focus ring and its checked state. */
+  .filter-chip:has(input:focus-visible) {
+    @apply outline outline-2 outline-offset-2 outline-accent;
   }
   .outline-btn {
     @apply btn-quiet border border-line bg-surface;
+  }
+  /* Buttons are chosen by name, never adjusted in place (lint:buttons):
+       variant  .btn (primary) · .outline-btn (secondary) · .btn-quiet (tertiary) · .btn-danger (destructive)
+       size     .btn-small (compact bars and rows) · .btn-icon (a 44px square around one icon)
+       state    aria-pressed="true" on a secondary toggle colours it with the accent
+     Filters that stay pressed use .filter-chip, not a button variant. Sizes come last so they win. */
+  .btn-danger {
+    @apply btn-quiet text-danger;
+  }
+  .outline-btn[aria-pressed="true"] {
+    @apply text-accent;
+  }
+  .btn-small {
+    @apply px-3 text-caption;
+  }
+  .btn-icon {
+    @apply w-11 px-0;
   }
 }
 

@@ -115,7 +115,7 @@ function Session({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-callout font-semibold">Need a nudge?</h3>
             <button
-              className="outline-btn text-caption"
+              className="outline-btn btn-small"
               onClick={() =>
                 setHint((n) => Math.min(n + 1, question.hints.length))
               }
@@ -197,14 +197,14 @@ function Session({
                 </select>
               </label>
               <button
-                className="btn px-4"
+                className="btn"
                 onClick={toggleTimer}
                 disabled={review}
               >
                 {deadline ? "Pause" : started ? "Resume" : "Start session"}
               </button>
               <button
-                className="btn-quiet px-3 text-caption"
+                className="btn-quiet btn-small"
                 onClick={() => {
                   setDeadline(null);
                   setRemaining(minutes * 60);
