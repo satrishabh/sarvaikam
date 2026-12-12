@@ -233,9 +233,9 @@ export default function App() {
               <path d="M7 25 17 7l5 9-7 12H7Zm13 6 9-15 5 9-4 6H20Z" fill="currentColor" />
               <circle cx="30" cy="8" r="3" fill="currentColor" />
             </svg>
-            <span className="flex items-baseline gap-1.5 text-xl font-semibold tracking-tight">
+            <span className="flex items-baseline gap-1.5 text-title font-semibold tracking-tight">
               Sarvaikam
-              <span className="text-xs font-medium text-muted">Learn</span>
+              <span className="text-caption font-medium text-muted">Learn</span>
             </span>
           </Link>
           <nav
@@ -287,7 +287,7 @@ export default function App() {
         title="Your learning workspace"
         onClose={() => setOpen(false)}
       >
-        <p className="mb-5 text-sm text-muted">
+        <p className="mb-5 text-callout text-muted">
           {user
             ? `Signed in as ${user.name}`
             : "Learn at your pace. Sign in to save progress."}
@@ -307,7 +307,7 @@ export default function App() {
             Settings
           </NavLink>
         </nav>
-        <div className="mt-6 border-t border-line pt-5 text-sm">
+        <div className="mt-6 border-t border-line pt-5 text-callout">
           <p className="font-semibold">Learning details</p>
           <p className="mt-2 text-muted">
             Your lesson completion is saved to your account. Practice drafts
@@ -335,7 +335,7 @@ export default function App() {
         <Suspense
           fallback={
             <div role="status" className="space-y-5 py-8">
-              <p className="text-sm text-muted">Loading your workspace…</p>
+              <p className="text-callout text-muted">Loading your workspace…</p>
               <div className="skeleton h-12 w-2/3" />
               <div className="skeleton h-48" />
             </div>
@@ -417,13 +417,13 @@ export default function App() {
               </svg>
               Sarvaikam
             </Link>
-            <p className="mt-2 text-xs text-muted">
+            <p className="mt-2 text-caption text-muted">
               Build understanding. Practise deliberately. Keep moving.
             </p>
           </div>
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted"
+            className="flex flex-wrap gap-x-6 gap-y-3 text-callout text-muted"
           >
             <Link className="hover:text-accent" to="/paths">
               Learning paths
@@ -477,7 +477,7 @@ function NotFound() {
   return (
     <div className="py-24 text-center">
       <p className="eyebrow">404 / A SMALL DETOUR</p>
-      <h1 className="mt-3 text-4xl font-semibold">This page doesn’t exist.</h1>
+      <h1 className="mt-3 text-display font-semibold">This page doesn’t exist.</h1>
       <Link className="btn mt-7" to="/">
         Back to learning
       </Link>

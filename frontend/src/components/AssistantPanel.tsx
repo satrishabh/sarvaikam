@@ -127,11 +127,11 @@ export default function AssistantPanel({ mode = "learn", lesson }: { mode?: "lea
   const heading = mode === "engineering" ? "Engineering assistant" : "Ask about this lesson";
   return (
     <section aria-labelledby={`assistant-${mode}`} className="mt-10 rounded-2xl border border-line bg-surface p-6">
-      <p className="text-sm font-medium text-muted">
+      <p className="text-callout font-medium text-muted">
         Claude{left === null ? "" : ` · ${left} of ${usage.limit} questions left today`}
       </p>
-      <h2 id={`assistant-${mode}`} className="mt-2 text-xl font-semibold">{heading}</h2>
-      <p className="mt-2 text-sm text-muted">
+      <h2 id={`assistant-${mode}`} className="mt-2 text-title font-semibold">{heading}</h2>
+      <p className="mt-2 text-callout text-muted">
         {mode === "engineering"
           ? "Design, code review, debugging and lesson content. Verify anything important before it ships."
           : "Ask for an explanation, another example or a hint. Answers can be wrong; check them against the lesson's references."}
@@ -149,8 +149,8 @@ export default function AssistantPanel({ mode = "learn", lesson }: { mode?: "lea
             {answer ? <ReactMarkdown remarkPlugins={[remarkGfm]}>{answer}</ReactMarkdown> : <p className="text-muted">Thinking…</p>}
           </div>
         )}
-        {note && <p className="text-sm text-muted">{note}</p>}
-        {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+        {note && <p className="text-callout text-muted">{note}</p>}
+        {error && <p role="alert" className="text-callout text-danger">{error}</p>}
       </div>
       <form onSubmit={ask} className="mt-5 space-y-3">
         <label className="sr-only" htmlFor={`assistant-input-${mode}`}>Your question</label>
@@ -177,7 +177,7 @@ export default function AssistantPanel({ mode = "learn", lesson }: { mode?: "lea
             </button>
           )}
         </div>
-        {left === 0 && <p className="text-sm text-muted">Today's questions are used up. They reset at 00:00 UTC.</p>}
+        {left === 0 && <p className="text-callout text-muted">Today's questions are used up. They reset at 00:00 UTC.</p>}
       </form>
     </section>
   );

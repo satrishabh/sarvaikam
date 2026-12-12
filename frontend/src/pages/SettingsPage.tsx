@@ -43,12 +43,12 @@ export default function SettingsPage() {
     <div className="page-stack">
       <header>
         <p className="eyebrow">Settings</p>
-        <h1 className="mt-2 text-3xl font-semibold">Reading, shortcuts and account</h1>
+        <h1 className="mt-2 text-headline font-semibold">Reading, shortcuts and account</h1>
         <p className="mt-2 text-muted">Changes apply straight away and follow your account when you are signed in.</p>
       </header>
 
       <section className="surface p-6" aria-labelledby="settings-reading">
-        <h2 id="settings-reading" className="text-xl font-semibold">Reading and appearance</h2>
+        <h2 id="settings-reading" className="text-title font-semibold">Reading and appearance</h2>
         <div className="mt-5">
           <ReaderSettings
             value={{ ...preferences, theme }}
@@ -61,12 +61,12 @@ export default function SettingsPage() {
       </section>
 
       <section className="surface p-6" aria-labelledby="settings-shortcuts">
-        <h2 id="settings-shortcuts" className="text-xl font-semibold">Keyboard shortcuts</h2>
-        <dl className="mt-4 grid gap-3 text-sm">
+        <h2 id="settings-shortcuts" className="text-title font-semibold">Keyboard shortcuts</h2>
+        <dl className="mt-4 grid gap-3 text-callout">
           {shortcuts.map(([keys, action]) => (
             <div key={keys} className="flex items-center justify-between gap-4 border-b border-line pb-3 last:border-0">
               <dt>
-                <kbd className="rounded-md border border-line bg-canvas px-2 py-1 font-mono text-xs">{keys}</kbd>
+                <kbd className="rounded-md border border-line bg-canvas px-2 py-1 font-mono text-caption">{keys}</kbd>
               </dt>
               <dd className="text-right text-muted">{action}</dd>
             </div>
@@ -75,10 +75,10 @@ export default function SettingsPage() {
       </section>
 
       <section className="surface p-6" aria-labelledby="settings-account">
-        <h2 id="settings-account" className="text-xl font-semibold">Account</h2>
+        <h2 id="settings-account" className="text-title font-semibold">Account</h2>
         {user ? (
           <>
-            <dl className="mt-4 grid gap-3 text-sm">
+            <dl className="mt-4 grid gap-3 text-callout">
               <div className="flex justify-between gap-4">
                 <dt className="text-muted">Name</dt>
                 <dd>{user.name}</dd>
@@ -101,12 +101,12 @@ export default function SettingsPage() {
                 {everywhere === "busy" ? "Signing out everywhere…" : "Sign out of all devices"}
               </button>
             </div>
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 text-callout text-muted">
               Signing out removes this account's practice notes, reading history, and daily goal from this browser.
               Your progress stays saved to your account.
             </p>
             {everywhere === "failed" && (
-              <p role="alert" className="mt-3 text-sm text-danger">
+              <p role="alert" className="mt-3 text-callout text-danger">
                 Other devices could not be signed out right now. You are still signed in here; try again shortly.
               </p>
             )}
