@@ -9,9 +9,10 @@
     "lint:type": "node scripts/check-type-scale.mjs",
     "lint:radius": "node scripts/check-radius.mjs",
     "lint:spacing": "node scripts/check-spacing.mjs",
+    "lint:focus": "node scripts/check-focus.mjs",
     "predev": "npm run tokens",
     "dev": "vite",
-    "prebuild": "npm run tokens && npm run lint:colors && npm run lint:type && npm run lint:radius && npm run lint:spacing",
+    "prebuild": "npm run tokens && npm run lint:colors && npm run lint:type && npm run lint:radius && npm run lint:spacing && npm run lint:focus",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test:learning": "tsc -p tsconfig.learning-tests.json && node --test tests/learning.test.cjs tests/reading.test.cjs tests/authoring.test.cjs tests/session.test.cjs tests/seo.test.cjs tests/assistant.test.cjs"

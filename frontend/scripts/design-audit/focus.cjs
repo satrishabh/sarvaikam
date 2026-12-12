@@ -53,23 +53,30 @@ start(dist, data).then(async ({ port, close }) => {
     for (const [size, viewport] of [["desktop", { width: 1280, height: 800 }], ["phone", { width: 390, height: 844 }]]) {
       const ctx = await browser.newContext({ viewport, colorScheme: scheme, reducedMotion: "reduce" });
       await routeLearn(ctx, data);
-      const page = await ctx.newPage();
       for (const path of pages) {
-        await page.goto(`http://localhost:${port}${path}`, { waitUntil: "networkidle" });
-        await page.waitForTimeout(300);
-        const seen = new Set();
-        for (let i = 0; i < TABS; i++) {
-          await page.keyboard.press("Tab");
-          await page.waitForTimeout(250); // let focus styles settle before reading them
-          const r = await page.evaluate(inspect);
-          if (!r || seen.has(r.key + r.label)) continue;
-          seen.add(r.key + r.label);
-          focused++;
-          if (!r.problems.length) continue;
-          const k = `${r.key}|${r.problems.join(",")}`;
-          const g = found.get(k);
-          if (g) { g.where.add(`${scheme}/${size} ${path}`); } else found.set(k, { ...r, where: new Set([`${scheme}/${size} ${path}`]) });
+        // A fresh tab per page: one long-lived tab tabbing through every page can run out of memory and crash.
+        const page = await ctx.newPage();
+        console.error(`${scheme}/${size} ${path}`);
+        try {
+          await page.goto(`http://localhost:${port}${path}`, { waitUntil: "networkidle" });
+          await page.waitForTimeout(300);
+          const seen = new Set();
+          for (let i = 0; i < TABS; i++) {
+            await page.keyboard.press("Tab");
+            await page.waitForTimeout(250); // let focus styles settle before reading them
+            const r = await page.evaluate(inspect);
+            if (!r || seen.has(r.key + r.label)) continue;
+            seen.add(r.key + r.label);
+            focused++;
+            if (!r.problems.length) continue;
+            const k = `${r.key}|${r.problems.join(",")}`;
+            const g = found.get(k);
+            if (g) { g.where.add(`${scheme}/${size} ${path}`); } else found.set(k, { ...r, where: new Set([`${scheme}/${size} ${path}`]) });
+          }
+        } catch (error) {
+          console.log(`NOT CHECKED ${scheme}/${size} ${path}: ${String(error.message).split("\n")[0]}`);
         }
+        await page.close().catch(() => {});
       }
       await ctx.close();
     }

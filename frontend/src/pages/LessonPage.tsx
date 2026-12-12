@@ -58,7 +58,7 @@ function CodeBlock({ children }: { children?: ReactNode }) {
     }
   };
   return (
-    <div className="not-prose my-6 overflow-hidden rounded-card border border-line bg-code-surface">
+    <div className="code-panel not-prose my-6 overflow-hidden rounded-card border border-line bg-code-surface">
       <div className="flex min-h-11 items-center justify-between gap-3 border-b border-code-ink/10 px-4 text-caption text-code-muted">
         <span>Code example</span>
         <button
@@ -411,7 +411,9 @@ export default function LessonPage() {
           syncFailed={preferencesSyncFailed}
         />
       </MobileSheet>
-      <aside className="hidden lg:sticky lg:top-28 lg:block">
+      {/* Sticky, so it must fit between the header and the reading bar: taller, its last links could be focused
+          but never scrolled into view. It scrolls itself instead; 4px padding keeps focus rings unclipped. */}
+      <aside className="hidden lg:sticky lg:top-28 lg:-m-1 lg:block lg:max-h-[calc(100dvh-12rem)] lg:overflow-y-auto lg:p-1">
         <Link
           to={`/topics/${topicSlug}`}
           className="link inline-flex min-h-11 items-center gap-2 text-caption"
