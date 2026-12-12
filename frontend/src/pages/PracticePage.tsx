@@ -5,6 +5,7 @@ import Icon from "../components/Icon";
 import { PracticeQuestion } from "../practice";
 import { usePracticeQuestions } from "../usePracticeQuestions";
 import { LoadState } from "../components/LearningUI";
+import { confirmAction } from "../components/ConfirmDialog";
 
 function Session({
   question,
@@ -253,10 +254,15 @@ function Session({
               </p>
               <button
                 className="min-h-11 px-2 text-caption text-muted hover:text-danger"
-                onClick={() => {
+                onClick={async () => {
                   if (
                     notes &&
-                    window.confirm("Clear your saved notes for this question?")
+                    (await confirmAction({
+                      title: "Clear your notes for this question?",
+                      detail: "The draft saved in this browser is removed. This can't be undone.",
+                      confirmLabel: "Clear notes",
+                      destructive: true,
+                    }))
                   )
                     setNotes("");
                 }}

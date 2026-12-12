@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { api, Category, Reel, ReelInput, Topic } from '../api';
 import { authoringSlug, readContentFile } from '../authoring';
+import { confirmAction } from './ConfirmDialog';
 
 const empty: ReelInput = { slug: '', courseSlug: '', lessonSlug: '', heading: '', content: '', sourceName: '', sourceUrl: '', published: false };
 export default function ReelEditor({ categories }: { categories: Category[] }) {
@@ -25,7 +26,7 @@ export default function ReelEditor({ categories }: { categories: Category[] }) {
     catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   };
   const remove = async () => {
-    if (!confirm('Delete this reel?')) return;
+    if (!(await confirmAction({ title: 'Delete this reel?', detail: 'It is removed from the feed. This can\'t be undone.', confirmLabel: 'Delete reel', destructive: true }))) return;
     setBusy(true); setError(''); setMessage('');
     try { await api.deleteReel(form.slug); await load(); setForm(empty); setEditing(false); setMessage('Reel deleted.'); }
     catch (e) { setError((e as Error).message); } finally { setBusy(false); }
@@ -43,7 +44,7 @@ export default function ReelEditor({ categories }: { categories: Category[] }) {
       <label className="field">Course<select aria-label="Course" className="input" required value={form.courseSlug} onChange={e => setForm({ ...form, courseSlug: e.target.value, lessonSlug: '' })}><option value="">Choose course</option>{categories.flatMap(c => c.topics).map(t => <option key={t.slug} value={t.slug}>{t.name}</option>)}</select></label>
       <label className="field">Step<select aria-label="Step" className="input" required value={form.lessonSlug} onChange={e => setForm({ ...form, lessonSlug: e.target.value })}><option value="">Choose lesson step</option>{topic?.lessons.map(l => <option key={l.slug} value={l.slug}>{l.stepNumber}. {l.title}</option>)}</select></label>
       <label className="field">Heading<input className="input" required maxLength={250} value={form.heading} onChange={e => setForm({ ...form, heading: e.target.value, slug: editing ? form.slug : authoringSlug(e.target.value, 150) })} /></label>
-      <label className="field">Or upload reel text<input type="file" accept=".txt,.md,.markdown" onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; if (file && (!form.content || confirm('Replace the reel content with this file?'))) { setBusy(true); setError(''); void readContentFile(file, 2000).then(content => setForm(f => ({ ...f, content }))).catch(e => setError(e.message)).finally(() => setBusy(false)); } }} /><span className="field-help">Text or Markdown, up to 2,000 characters.</span></label>
+      <label className="field">Or upload reel text<input type="file" accept=".txt,.md,.markdown" onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void (async () => { if (form.content && !(await confirmAction({ title: 'Replace the reel content with this file?', confirmLabel: 'Replace content', destructive: true }))) return; setBusy(true); setError(''); void readContentFile(file, 2000).then(content => setForm(f => ({ ...f, content }))).catch(e => setError(e.message)).finally(() => setBusy(false)); })(); }} /><span className="field-help">Text or Markdown, up to 2,000 characters.</span></label>
       <label className="field">Content<textarea className="input min-h-40" required maxLength={2000} value={form.content} onChange={e => setForm({ ...form, content: e.target.value })} /><span className="field-help">One short point per line.</span></label>
       <label className="field">Source name<input className="input" required maxLength={250} value={form.sourceName} onChange={e => setForm({ ...form, sourceName: e.target.value })} /></label>
       <label className="field">Source URL<input className="input" type="url" pattern="https://.*" required maxLength={2000} placeholder="https://" value={form.sourceUrl} onChange={e => setForm({ ...form, sourceUrl: e.target.value })} /></label>

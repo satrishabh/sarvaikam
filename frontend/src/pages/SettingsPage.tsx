@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth";
 import ReaderSettings from "../components/ReaderSettings";
 import useReaderPreferences from "../useReaderPreferences";
+import { confirmAction } from "../components/ConfirmDialog";
 
 const shortcuts: [string, string][] = [
   ["→ or ↑", "Next section in the swipe deck"],
@@ -21,7 +22,15 @@ export default function SettingsPage() {
     void logout();
   };
   const signOutEverywhere = async () => {
-    if (!window.confirm("Sign out on every device, including this one?")) return;
+    if (
+      !(await confirmAction({
+        title: "Sign out on every device?",
+        detail: "This one included. You will need to sign in again everywhere.",
+        confirmLabel: "Sign out everywhere",
+        destructive: true,
+      }))
+    )
+      return;
     setEverywhere("busy");
     try {
       await logoutEverywhere();

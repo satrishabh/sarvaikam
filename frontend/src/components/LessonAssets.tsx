@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom';
 import { api, Asset, can } from '../api';
 import { useAuth } from '../auth';
+import { confirmAction } from './ConfirmDialog';
 
 function sizeLabel(bytes: number) { return bytes >= 1024 ** 3 ? `${(bytes / 1024 ** 3).toFixed(1)} GB` : bytes >= 1024 ** 2 ? `${(bytes / 1024 ** 2).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`; }
 export default function LessonAssets({ lessonId, manage = false }: { lessonId: number; manage?: boolean }) {
@@ -41,7 +42,7 @@ export default function LessonAssets({ lessonId, manage = false }: { lessonId: n
     catch (cause) { setError((cause as Error).message); }
   };
   const remove = async (asset: Asset) => {
-    if (!window.confirm(`Delete ${asset.filename}? This removes the resource from the lesson.`)) return;
+    if (!(await confirmAction({ title: `Delete ${asset.filename}?`, detail: 'This removes the resource from the lesson.', confirmLabel: 'Delete file', destructive: true }))) return;
     setBusy(true); setError('');
     try { await api.deleteAsset(asset.id); await load(); }
     catch (cause) { setError((cause as Error).message); }

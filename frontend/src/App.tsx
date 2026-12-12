@@ -8,6 +8,7 @@ import { applyPageMeta, defaultDescription } from "./seo";
 import { inMoreSheet, navCurrent } from "./navigation";
 import Icon from "./components/Icon";
 import MobileSheet from "./components/MobileSheet";
+import { ConfirmHost } from "./components/ConfirmDialog";
 import HomePage from "./pages/HomePage";
 import LegalPage from "./pages/LegalPage";
 const AdminPage = lazy(() => import("./pages/AdminPage"));
@@ -329,6 +330,7 @@ export default function App() {
           )}
         </div>
       </MobileSheet>
+      <ConfirmHost />
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {announcement}
       </p>
