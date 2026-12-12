@@ -18,6 +18,7 @@
     "src/search.ts",
     "src/quickCheck.ts",
     "src/seo.ts",
-    "src/assistantStream.ts"
+    "src/assistantStream.ts",
+    "src/navigation.ts"
   ]
 }
