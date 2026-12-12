@@ -69,11 +69,18 @@ function progress(data) {
   const topics = JSON.parse(readFileSync(join(data, "categories.json"), "utf8")).flatMap((c) => c.topics);
   const lessons = (slug) => JSON.parse(readFileSync(join(data, "topics", `${slug}.json`), "utf8")).lessons;
   const plan = [[topics[0].slug, 1], ["kubernetes", 0.5], [topics[1].slug, 0]];
-  return plan.flatMap(([slug, share]) => {
-    const all = lessons(slug);
-    const n = share === 0 ? 1 : Math.ceil(all.length * share);
-    return all.slice(0, n).map((l, i) => ({ lessonId: l.id, topicSlug: slug, completedAt: `2026-12-${String(1 + i).padStart(2, "0")}T09:00:00Z` }));
-  });
+  // Days ago for each completion, so the last week shows every state against the default goal of 3:
+  // today 1, yesterday 3, 3 days ago 4, 4 days ago 2, 6 days ago 1; the rest earlier.
+  const daysAgo = [0, 1, 1, 1, 3, 3, 3, 3, 4, 4, 6];
+  const noon = new Date();
+  noon.setHours(12, 0, 0, 0);
+  return plan
+    .flatMap(([slug, share]) => {
+      const all = lessons(slug);
+      const n = share === 0 ? 1 : Math.ceil(all.length * share);
+      return all.slice(0, n).map((l) => ({ lessonId: l.id, topicSlug: slug }));
+    })
+    .map((d, i) => ({ ...d, completedAt: new Date(noon - (daysAgo[i] ?? 10 + i) * 86400000).toISOString() }));
 }
 
 /** Starts the server on a free port. Resolves to { port, origin, close }. */

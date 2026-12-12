@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, ProgressItem, Topic } from "../api";
+import Icon from "./Icon";
 import {
   GOAL_OPTIONS,
   goalStore,
@@ -38,7 +39,7 @@ function GoalRing({ done, goal }: { done: number; goal: number }) {
         strokeLinecap="round"
         strokeDasharray={c}
         strokeDashoffset={c * (1 - p)}
-        className={`transition-[stroke-dashoffset] duration-emphasis ${met ? "stroke-gold" : "stroke-accent"}`}
+        className="stroke-accent transition-[stroke-dashoffset] duration-emphasis"
       />
       <text
         x="36"
@@ -137,11 +138,23 @@ export default function Momentum({
               key={d.key}
               className="flex flex-1 flex-col items-center gap-2"
             >
+              {/* Each day is a gauge that fills towards the goal, like the ring. Amount is length, not a lighter
+                  or darker colour: no tint of the accent passes 3:1 on the card and still differs from the
+                  full accent. A met day also gets a check, so it never depends on colour alone. */}
               <div
                 title={`${d.count} ${d.count === 1 ? "step" : "steps"}`}
-                className={`h-9 w-full max-w-[40px] rounded-control transition-colors ${d.count >= goal ? "bg-gold" : d.count > 0 ? "bg-accent" : "bg-track"}
+                className={`relative flex h-9 w-full max-w-[40px] items-end overflow-hidden rounded-control bg-track
                      ${i === 6 ? "ring-2 ring-ink/15 ring-offset-2 ring-offset-surface" : ""}`}
-              />
+              >
+                {d.count > 0 && (
+                  <span
+                    className="flex w-full items-center justify-center bg-accent text-on-accent transition-[height] duration-emphasis"
+                    style={{ height: `${Math.min(d.count / goal, 1) * 100}%` }}
+                  >
+                    {d.count >= goal && <Icon name="check" className="h-4 w-4" />}
+                  </span>
+                )}
+              </div>
               <span
                 className={`text-caption ${i === 6 ? "font-semibold text-ink" : "text-muted"}`}
               >
