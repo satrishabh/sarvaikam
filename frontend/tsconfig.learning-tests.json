@@ -10,6 +10,8 @@
   },
   "include": [
     "src/learning.ts",
+    "src/errors.ts",
+    "src/progressMarker.ts",
     "src/authoring.ts",
     "src/practice.ts",
     "src/readerPreferences.ts",
@@ -18,6 +20,7 @@
     "src/search.ts",
     "src/quickCheck.ts",
     "src/seo.ts",
-    "src/assistantStream.ts"
+    "src/assistantStream.ts",
+    "src/navigation.ts"
   ]
 }

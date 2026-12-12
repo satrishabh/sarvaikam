@@ -5,6 +5,8 @@ import { useAuth } from "../auth";
 import Icon from "../components/Icon";
 import { LoadState, ProgressBar } from "../components/LearningUI";
 import { groupedLessons, orderedLessons, lessonStage } from "../learning";
+import { markerClass } from "../progressMarker";
+import { applyPageMeta, defaultDescription } from "../seo";
 
 export default function TopicPage() {
   const { topicSlug = "" } = useParams();
@@ -30,6 +32,17 @@ export default function TopicPage() {
       active = false;
     };
   }, [topicSlug, attempt]);
+  // Its own tab title, also when opened straight from a search or a shared link (WCAG 2.4.2).
+  useEffect(() => {
+    if (!topic) return;
+    document.title = `${topic.name} | Sarvaikam`;
+    applyPageMeta({
+      title: document.title,
+      description: topic.summary || defaultDescription(),
+      url: `${window.location.origin}/topics/${topic.slug}`,
+      structuredData: null,
+    });
+  }, [topic]);
   useEffect(() => {
     let active = true;
     setDone(new Set());
@@ -52,7 +65,29 @@ export default function TopicPage() {
   }, [topicSlug, user?.id, ready, attempt]);
   if (error)
     return <LoadState error={error} retry={() => setAttempt((n) => n + 1)} />;
-  if (!topic) return <LoadState />;
+  if (!topic)
+    return (
+      <LoadState
+        skeleton={
+          // Same structure and classes as the loaded page below: header, then lesson list and side panel.
+          <div className="page-stack">
+            <header>
+              <div className="skeleton h-4 w-56" />
+              <div className="mt-6 flex gap-2">
+                <div className="skeleton h-8 w-48" />
+                <div className="skeleton h-8 w-32" />
+              </div>
+              <div className="skeleton mt-4 h-14 w-2/3 max-w-3xl" />
+              <div className="skeleton mt-4 h-6 max-w-2xl" />
+            </header>
+            <div className="grid items-start gap-7 lg:grid-cols-[1fr_300px]">
+              <div className="skeleton h-96" />
+              <div className="skeleton order-first h-64 lg:order-none" />
+            </div>
+          </div>
+        }
+      />
+    );
   const completed = topic.lessons.filter((l) => done.has(l.id)).length;
   const sequence = orderedLessons(topic.lessons);
   const groups = groupedLessons(topic.lessons);
@@ -67,32 +102,32 @@ export default function TopicPage() {
       <header>
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-muted"
+          className="flex flex-wrap items-center gap-2 text-caption text-muted"
         >
-          <Link to="/paths" className="hover:text-accent">
-            Learning paths
+          <Link to="/" className="-my-3 inline-flex min-h-11 min-w-11 items-center hover:text-accent">
+            Home
           </Link>
           <Icon name="chevron" className="h-3 w-3" />
-          <Link to={`/#topics`} className="hover:text-accent">
+          <Link to={`/#topics`} className="-my-3 inline-flex min-h-11 items-center hover:text-accent">
             {topic.categoryName}
           </Link>
         </nav>
         <div className="mt-6 flex flex-wrap gap-2">
-          <span className="topic-tag">Starter → Intermediate → Advanced</span>
-          <span className="topic-tag">
+          <span className="badge">Starter → Intermediate → Advanced</span>
+          <span className="badge">
             {topic.lessons.length} guided lessons
           </span>
         </div>
-        <h1 className="mt-4 max-w-3xl text-[clamp(2.3rem,5vw,3.6rem)] font-semibold leading-tight tracking-tightest">
+        <h1 className="mt-4 max-w-3xl text-page-title font-semibold tracking-display">
           {topic.name}
         </h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted">{topic.summary}</p>
+        <p className="page-lead mt-4 max-w-2xl text-body text-muted">{topic.summary}</p>
       </header>
       <div className="grid items-start gap-7 lg:grid-cols-[1fr_300px]">
         <section className="surface overflow-hidden">
           <div className="border-b border-line p-6">
-            <h2 className="text-xl font-semibold">Choose your learning level</h2>
-            <p className="mt-1 text-sm text-muted">
+            <h2 className="text-title font-semibold">Choose your learning level</h2>
+            <p className="mt-1 text-callout text-muted">
               Start with the foundations, build practical skills, then explore advanced work. Deep Dive is optional.
             </p>
           </div>
@@ -101,14 +136,16 @@ export default function TopicPage() {
             {groups.map((stage, stageIndex) => (
               <details key={stage.key} open className="group/level">
                 <summary className="cursor-pointer p-5 sm:p-6">
-                  <span className="text-lg font-semibold">{stageIndex + 1}. {stage.name}{stage.key === "DEEP_DIVE" ? " · Optional" : ""}</span>
-                  <span className="ml-3 text-xs text-muted">{stage.lessons.length} lessons{user ? ` · ${stage.lessons.filter(lesson => done.has(lesson.id)).length} completed` : ""}</span>
+                  <span className="text-body font-semibold">{stageIndex + 1}. {stage.name}{stage.key === "DEEP_DIVE" ? " · Optional" : ""}</span>
+                  <span className="ml-3 text-caption text-muted">{stage.lessons.length} lessons{user ? ` · ${stage.lessons.filter(lesson => done.has(lesson.id)).length} completed` : ""}</span>
                 </summary>
-                <div className="px-5 pb-4 text-sm text-muted sm:px-6"><p>{stage.description}</p><p className="mt-2">{stage.readiness}</p></div>
+                <div className="px-5 pb-4 text-callout text-muted sm:px-6"><p>{stage.description}</p><p className="mt-2">{stage.readiness}</p></div>
                 {stage.lessons.length ? <ol className="divide-y divide-line border-t border-line">
               {stage.lessons.map((lesson, i) => {
                 const finished = done.has(lesson.id);
                 const locked = lesson.exclusive && !mayReadExclusive;
+                const upNext = !finished && next?.id === lesson.id && !!user;
+                const marker = markerClass(finished ? "finished" : upNext ? "next" : "todo");
                 return (
                   <li key={lesson.id}>
                     <Link
@@ -116,7 +153,7 @@ export default function TopicPage() {
                       className={`group flex items-center gap-4 p-5 transition-colors hover:bg-canvas sm:p-6 ${next?.id === lesson.id ? "bg-accent-soft/40" : ""}`}
                     >
                       <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${finished ? "border-accent bg-accent text-white" : "border-line bg-canvas text-muted"}`}
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-caption font-semibold ${marker}`}
                       >
                         {finished ? (
                           <Icon name="check" className="h-4 w-4" />
@@ -125,16 +162,12 @@ export default function TopicPage() {
                         )}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-semibold group-hover:text-accent sm:text-base">
+                        <span className="block text-callout font-semibold group-hover:text-accent sm:text-body">
                           {lesson.title}
                         </span>
-                        <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
-                          <span>
-                            {finished
-                              ? "Complete"
-                              : next?.id === lesson.id && user
-                                ? "Up next"
-                                : "Lesson"}
+                        <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-caption text-muted">
+                          <span className={upNext ? "font-semibold text-accent" : undefined}>
+                            {finished ? "Complete" : upNext ? "Up next" : "Lesson"}
                           </span>
                           {lesson.exclusive && (
                             <span>
@@ -153,7 +186,7 @@ export default function TopicPage() {
                   </li>
                 );
               })}
-            </ol> : <p className="px-6 pb-6 text-sm text-muted">No lessons published at this level yet. More material will be added here.</p>}
+            </ol> : <p className="px-6 pb-6 text-callout text-muted">No lessons published at this level yet. More material will be added here.</p>}
               </details>
             ))}
             </div>
@@ -168,12 +201,12 @@ export default function TopicPage() {
             <span className="icon-tile">
               <Icon name="chart" className="h-6 w-6" />
             </span>
-            <h2 className="mt-5 text-xl font-semibold">
+            <h2 className="mt-5 text-title font-semibold">
               Your learning progress.
             </h2>
             {user ? (
               <>
-                <p className="mb-4 mt-3 text-sm text-muted">
+                <p className="mb-4 mt-3 text-callout text-muted">
                   {progressError ||
                     `${completed} of ${topic.lessons.length} lessons completed.`}
                 </p>
@@ -186,12 +219,12 @@ export default function TopicPage() {
                 )}
               </>
             ) : (
-              <p className="mt-3 text-sm text-muted">
+              <p className="mt-3 text-callout text-muted">
                 You can explore the lessons without an account. Sign in to keep
                 track of your progress.
               </p>
             )}
-            {coreComplete && <p className="mt-4 text-sm font-medium text-accent">Core path complete. Deep Dive lessons are optional.</p>}
+            {coreComplete && <p className="mt-4 text-callout font-medium text-accent">Core path complete. Deep Dive lessons are optional.</p>}
             {next && !nextLocked && (
               <Link
                 className="btn mt-6 w-full"
@@ -216,22 +249,22 @@ export default function TopicPage() {
             )}
             {!user && (
               <Link
-                className="link mt-4 inline-flex min-h-11 items-center text-sm"
+                className="link mt-4 inline-flex min-h-11 items-center text-callout"
                 to="/login"
               >
                 Sign in to save progress
               </Link>
             )}
           </div>
-          <div className="hidden rounded-2xl bg-accent-soft p-6 lg:block">
+          <div className="hidden rounded-card bg-accent-soft p-6 lg:block">
             <Icon name="target" className="h-6 w-6 text-accent" />
             <h3 className="mt-4 font-semibold">Can you explain the idea?</h3>
-            <p className="mt-2 text-sm text-muted">
+            <p className="mt-2 text-callout text-muted">
               After a lesson, close your notes and explain one concept. Use
               practice to find what needs another pass.
             </p>
             <Link
-              className="link mt-4 inline-flex min-h-11 items-center gap-2 text-sm"
+              className="link mt-4 inline-flex min-h-11 items-center gap-2 text-callout"
               to="/practice"
             >
               Open practice room

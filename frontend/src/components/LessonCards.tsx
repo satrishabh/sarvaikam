@@ -17,8 +17,8 @@ type Drag = {
 };
 type Settling = { axis: Axis; direction: 1 | -1 | 0; committed: number | null };
 
-const SETTLE = "transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1)";
-const EXIT = "transform 240ms ease-out";
+const SETTLE = "transform var(--duration-slow) var(--ease-standard)";
+const EXIT = "transform var(--duration-base) var(--ease-exit)";
 
 /**
  * Swipe right or up for the next card; left or down for the previous one.
@@ -185,9 +185,9 @@ export default function LessonCards({
   return (
     <div className="lesson-deck" role="dialog" aria-modal="true" aria-label={`${title}: swipe cards`} >
       <div className="lesson-deck-top">
-        <p className="min-w-0 truncate text-sm font-medium text-muted">{title}</p>
+        <p className="min-w-0 truncate text-callout font-medium text-muted">{title}</p>
         <div className="flex shrink-0 items-center gap-3">
-          <span className="text-sm tabular-nums text-muted" aria-live="polite">
+          <span className="text-callout tabular-nums text-muted" aria-live="polite">
             {index + 1} / {cards.length}
           </span>
           <button ref={closeRef} className="sheet-close" onClick={onClose} aria-label="Close cards">
@@ -208,8 +208,8 @@ export default function LessonCards({
         >
           <div ref={bodyRef} className="lesson-card-body">
             <p className="eyebrow">{sectionLabel}</p>
-            <h2 className="mt-3 text-[clamp(1.6rem,4vw,2.25rem)] font-semibold leading-[1.15]">{card.title}</h2>
-            <div className="reader-copy prose mt-6 max-w-none leading-[1.75]">
+            <h2 className="mt-3 text-section-title font-semibold">{card.title}</h2>
+            <div className="reader-copy prose mt-6 max-w-none leading-reading">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>{card.markdown}</ReactMarkdown>
             </div>
           </div>
@@ -222,16 +222,16 @@ export default function LessonCards({
           ))}
         </div>
         <div className="flex items-center justify-between gap-3">
-          <button className="btn-quiet px-3 text-sm" onClick={() => go(-1)} disabled={index === 0}>
+          <button className="btn-quiet" onClick={() => go(-1)} disabled={index === 0}>
             Back
           </button>
-          <p className="text-xs text-muted">Swipe right or up to continue</p>
+          <p className="text-caption text-muted">Swipe right or up to continue</p>
           {index < last ? (
-            <button className="btn px-5 text-sm" onClick={() => go(1)}>
+            <button className="btn" onClick={() => go(1)}>
               Next
             </button>
           ) : (
-            <button className="btn px-5 text-sm" onClick={onClose}>
+            <button className="btn" onClick={onClose}>
               Back to lesson
             </button>
           )}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, ProgressItem, Topic } from "../api";
+import Icon from "./Icon";
 import {
   GOAL_OPTIONS,
   goalStore,
@@ -38,14 +39,14 @@ function GoalRing({ done, goal }: { done: number; goal: number }) {
         strokeLinecap="round"
         strokeDasharray={c}
         strokeDashoffset={c * (1 - p)}
-        className={`transition-[stroke-dashoffset] duration-700 ${met ? "stroke-gold" : "stroke-accent"}`}
+        className="stroke-accent transition-[stroke-dashoffset] duration-emphasis"
       />
       <text
         x="36"
         y="36"
         dy="0.35em"
         textAnchor="middle"
-        className="rotate-90 fill-ink text-[17px] font-semibold"
+        className="rotate-90 fill-ink text-body font-semibold"
         style={{ transformOrigin: "36px 36px" }}
       >
         {met ? "★" : `${done}/${goal}`}
@@ -57,10 +58,8 @@ function GoalRing({ done, goal }: { done: number; goal: number }) {
 /** Signed-in header for Home: today's goal, the streak, the week, and one tap back into the last topic. */
 export default function Momentum({
   items,
-  name,
 }: {
   items: ProgressItem[];
-  name: string;
 }) {
   const [goal, setGoal] = useState(goalStore.get);
   const [resume, setResume] = useState<{
@@ -104,14 +103,14 @@ export default function Momentum({
         <div className="flex items-center gap-5">
           <GoalRing done={today} goal={goal} />
           <div className="min-w-0">
-            <h2 className="text-[22px] font-semibold leading-snug">
+            <h2 className="text-title font-semibold leading-heading">
               {today === 0
-                ? `Ready when you are, ${name.split(" ")[0]}`
+                ? "Ready when you are"
                 : left === 0
                   ? "Daily goal reached"
                   : `${left} more ${left === 1 ? "step" : "steps"} today`}
             </h2>
-            <p className="mt-1 text-[16px] text-muted">
+            <p className="mt-1 text-body text-muted">
               {s.current > 0 ? (
                 <>
                   <span aria-hidden className="text-gold">
@@ -129,21 +128,34 @@ export default function Momentum({
         </div>
 
         <div
-          className="flex items-end justify-between gap-1.5"
+          className="flex items-end justify-between gap-2"
           aria-label="Steps per day, last 7 days"
         >
           {week.map((d, i) => (
             <div
               key={d.key}
-              className="flex flex-1 flex-col items-center gap-1.5"
+              className="flex flex-1 flex-col items-center gap-2"
             >
+              {/* Each day is a gauge that fills towards the goal, like the ring. Amount is length, not a lighter
+                  or darker colour: no tint of the accent passes 3:1 on the card and still differs from the
+                  full accent. A met day also gets a check, so it never depends on colour alone. The fill stops
+                  at the goal: past it, the exact count is in the tooltip (docs/decisions.md D11). */}
               <div
                 title={`${d.count} ${d.count === 1 ? "step" : "steps"}`}
-                className={`h-9 w-full max-w-[40px] rounded-lg transition-colors ${d.count >= goal ? "bg-gold" : d.count > 0 ? "bg-accent" : "bg-track"}
+                className={`relative flex h-9 w-full max-w-[40px] items-end overflow-hidden rounded-control bg-track
                      ${i === 6 ? "ring-2 ring-ink/15 ring-offset-2 ring-offset-surface" : ""}`}
-              />
+              >
+                {d.count > 0 && (
+                  <span
+                    className="flex w-full items-center justify-center bg-accent text-on-accent transition-[height] duration-emphasis"
+                    style={{ height: `${Math.min(d.count / goal, 1) * 100}%` }}
+                  >
+                    {d.count >= goal && <Icon name="check" className="h-4 w-4" />}
+                  </span>
+                )}
+              </div>
               <span
-                className={`text-[13px] ${i === 6 ? "font-semibold text-ink" : "text-muted"}`}
+                className={`text-caption ${i === 6 ? "font-semibold text-ink" : "text-muted"}`}
               >
                 {i === 6
                   ? "Today"
@@ -153,14 +165,14 @@ export default function Momentum({
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-[15px] text-muted">
+        <div className="flex flex-wrap items-center gap-2 text-callout text-muted">
           Daily goal
           {GOAL_OPTIONS.map((g) => (
             <button
               key={g}
               onClick={() => chooseGoal(g)}
               aria-pressed={goal === g}
-              className={`min-h-[44px] rounded-full px-3.5 font-medium transition-colors ${goal === g ? "bg-ink text-white" : "bg-track text-ink hover:bg-line"}`}
+              className="filter-chip"
             >
               {g} {g === 1 ? "step" : "steps"}
             </button>
@@ -172,13 +184,13 @@ export default function Momentum({
         {resume && next ? (
           <>
             <div>
-              <p className="text-[15px] text-muted">
+              <p className="text-callout text-muted">
                 Continue {resume.topic.name}
               </p>
-              <h3 className="mt-1 text-[22px] font-semibold leading-snug">
+              <h3 className="mt-1 text-title font-semibold leading-heading">
                 {next.title}
               </h3>
-              <p className="mt-1 text-[15px] text-muted">
+              <p className="mt-1 text-callout text-muted">
                 Step {next.stepNumber} of {resume.topic.lessons.length}
               </p>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-track">
@@ -200,15 +212,15 @@ export default function Momentum({
         ) : (
           <>
             <div>
-              <p className="text-[15px] text-muted">
+              <p className="text-callout text-muted">
                 {resume
                   ? `You finished ${resume.topic.name}`
                   : "Choose your next topic"}
               </p>
-              <h3 className="mt-1 text-[22px] font-semibold leading-snug">
+              <h3 className="mt-1 text-title font-semibold leading-heading">
                 Pick something new below
               </h3>
-              <p className="mt-1 text-[15px] text-muted">
+              <p className="mt-1 text-callout text-muted">
                 Choose a topic and continue at your own pace.
               </p>
             </div>

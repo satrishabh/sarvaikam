@@ -14,7 +14,8 @@ import sql from "highlight.js/lib/languages/sql";
 import typescript from "highlight.js/lib/languages/typescript";
 import xml from "highlight.js/lib/languages/xml";
 import yaml from "highlight.js/lib/languages/yaml";
-import { api, Category, Lesson, Topic } from "../api";
+import { api, ApiError, Category, Lesson, Topic } from "../api";
+import { failureKind } from "../errors";
 import { useAuth } from "../auth";
 import LessonAssets from "../components/LessonAssets";
 import QuickCheck from "../components/QuickCheck";
@@ -58,8 +59,8 @@ function CodeBlock({ children }: { children?: ReactNode }) {
     }
   };
   return (
-    <div className="not-prose my-6 overflow-hidden rounded-xl border border-line bg-code-surface">
-      <div className="flex min-h-11 items-center justify-between gap-3 border-b border-white/10 px-4 text-[11px] text-code-muted">
+    <div className="code-panel not-prose my-6 overflow-hidden rounded-card border border-line bg-code-surface">
+      <div className="flex min-h-11 items-center justify-between gap-3 border-b border-code-ink/10 px-4 text-caption text-code-muted">
         <span>Code example</span>
         <button
           className="min-h-11 px-2 font-medium text-code-accent"
@@ -76,14 +77,14 @@ function CodeBlock({ children }: { children?: ReactNode }) {
         tabIndex={0}
         role="region"
         aria-label="Scrollable code example"
-        className="!m-0 overflow-x-auto !rounded-none !bg-transparent !p-5 text-[13px] leading-relaxed text-white"
+        className="!m-0 overflow-x-auto !rounded-none !bg-transparent !p-5 text-caption leading-reading text-code-ink"
       >
         {children}
       </pre>
-      <p className="px-5 pb-3 text-xs !text-code-muted lg:hidden">
+      <p className="px-5 pb-3 text-caption !text-code-muted lg:hidden">
         Swipe sideways to read long lines of code.
       </p>
-      {status && <p className="px-5 pb-3 text-xs text-code-accent">{status}</p>}
+      {status && <p className="px-5 pb-3 text-caption text-code-accent">{status}</p>}
     </div>
   );
 }
@@ -111,6 +112,7 @@ export default function LessonPage() {
   const [saving, setSaving] = useState(false);
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState("");
+  const [errorStatus, setErrorStatus] = useState(0);
   const [saveError, setSaveError] = useState("");
   const {
     preferences,
@@ -162,7 +164,9 @@ export default function LessonPage() {
         if (active) setLesson(data);
       })
       .catch((cause) => {
-        if (active) setError(cause.message);
+        if (!active) return;
+        setError(cause.message);
+        setErrorStatus(cause instanceof ApiError ? cause.status : 0);
       });
     return () => {
       active = false;
@@ -297,41 +301,63 @@ export default function LessonPage() {
       setSaving(false);
     }
   };
-  if (error)
+  if (error) {
+    // Say what went wrong and offer the one step that fixes it: an outage is retried, a missing lesson is left,
+    // a locked one is opened by signing in. Offering "Sign in" during an outage sends people the wrong way.
+    const kind = failureKind(errorStatus);
+    const backToTopic = (primary: boolean) => (
+      <Link className={primary ? "btn" : "outline-btn"} to={`/topics/${topicSlug}`}>
+        Back to the topic
+      </Link>
+    );
     return (
       <div className="surface mx-auto max-w-2xl p-9">
-        <p className="eyebrow">LESSON UNAVAILABLE</p>
-        <h1 className="mt-3 text-3xl font-semibold">
-          Let’s find your next step.
+        <p className="eyebrow">
+          {kind === "missing" ? "LESSON NOT FOUND" : kind === "access" ? "ACCESS NEEDED" : "LESSON DIDN’T LOAD"}
+        </p>
+        <h1 className="mt-3 text-headline font-semibold">
+          {kind === "missing"
+            ? "This lesson isn’t here."
+            : kind === "access"
+              ? "This lesson needs access."
+              : "We couldn’t load this lesson."}
         </h1>
         <p className="mt-4 text-muted">{error}</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link className="btn" to={`/topics/${topicSlug}`}>
-            Back to the topic
-          </Link>
-          <Link className="outline-btn" to={user ? "/profile" : "/login"}>
-            {user ? "Check your access" : "Sign in"}
-          </Link>
-          <button
-            className="btn-quiet"
-            onClick={() => setAttempt((n) => n + 1)}
-          >
-            Retry lesson
-          </button>
+          {kind === "offline-or-server" && (
+            <button className="btn" onClick={() => setAttempt((n) => n + 1)}>
+              Try again
+            </button>
+          )}
+          {kind === "access" && (
+            <Link className="btn" to={user ? "/profile" : "/login"}>
+              {user ? "Check your access" : "Sign in"}
+            </Link>
+          )}
+          {backToTopic(kind === "missing")}
         </div>
       </div>
     );
+  }
   if (!lesson)
     return (
+      // The loaded lesson's grid (outline column + article), so the text lands where the placeholder was.
       <div
-        className="mx-auto max-w-read space-y-5"
+        className="reader-layout grid items-start gap-9 pb-24 lg:grid-cols-[230px_1fr] xl:gap-14"
         role="status"
         aria-label="Loading lesson"
       >
-        <div className="skeleton h-10 w-3/4" />
-        {[0, 1, 2, 3].map((n) => (
-          <div key={n} className="skeleton h-5" />
-        ))}
+        <div className="hidden space-y-3 lg:block">
+          {[0, 1, 2, 3, 4].map((n) => (
+            <div key={n} className="skeleton h-4" />
+          ))}
+        </div>
+        <div className="min-w-0 max-w-[68ch] space-y-5">
+          <div className="skeleton h-10 w-3/4" />
+          {[0, 1, 2, 3].map((n) => (
+            <div key={n} className="skeleton h-5" />
+          ))}
+        </div>
       </div>
     );
   const outline = outlineFromMarkdown(lesson.contentMd);
@@ -350,9 +376,9 @@ export default function LessonPage() {
           key={item.id}
           to={`/topics/${topicSlug}/${item.slug}`}
           aria-current={item.id === lesson.id ? "page" : undefined}
-          className={`flex min-h-11 items-start gap-2 rounded-lg p-2.5 text-xs ${item.id === lesson.id ? "bg-accent-soft font-semibold text-accent-strong" : "text-muted hover:bg-track"}`}
+          className={`flex min-h-11 items-start gap-2 rounded-control p-3 text-caption ${item.id === lesson.id ? "bg-accent-soft font-semibold text-accent-strong" : "text-muted hover:bg-track"}`}
         >
-          <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center font-mono text-[10px]">
+          <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center font-mono text-caption">
             {completedIds.includes(item.id) ? (
               <Icon name="check" className="h-3.5 w-3.5 text-accent" />
             ) : (
@@ -379,8 +405,8 @@ export default function LessonPage() {
         title="Lesson details"
         onClose={() => setDetailsOpen(false)}
       >
-        <p className="text-lg font-semibold">{lesson.topicName}</p>
-        <p className="mt-2 text-sm text-muted">
+        <p className="text-body font-semibold">{lesson.topicName}</p>
+        <p className="mt-2 text-callout text-muted">
           Lesson {lesson.stepNumber} of {lesson.totalSteps}. Choose a lesson to
           continue.
         </p>
@@ -411,22 +437,24 @@ export default function LessonPage() {
           syncFailed={preferencesSyncFailed}
         />
       </MobileSheet>
-      <aside className="hidden lg:sticky lg:top-28 lg:block">
+      {/* Sticky, so it must fit between the header and the reading bar: taller, its last links could be focused
+          but never scrolled into view. It scrolls itself instead; 4px padding keeps focus rings unclipped. */}
+      <aside className="hidden lg:sticky lg:top-28 lg:-m-1 lg:block lg:max-h-[calc(100dvh-12rem)] lg:overflow-y-auto lg:p-1">
         <Link
           to={`/topics/${topicSlug}`}
-          className="link inline-flex min-h-11 items-center gap-2 text-xs"
+          className="link inline-flex min-h-11 items-center gap-2 text-caption"
         >
           <Icon name="chevron" className="h-3 w-3 rotate-180" />
           Back to {lesson.topicName}
         </Link>
-        <p className="mt-6 text-[10px] font-semibold uppercase tracking-widest text-muted">
+        <p className="mt-6 text-caption font-semibold uppercase tracking-label text-muted">
           In this topic
         </p>
         {sequence}
         <LessonSearch markdown={lesson.contentMd} />
         <LessonOutline items={outline} />
         <Link
-          className="mt-7 flex items-center gap-2 rounded-xl border border-line bg-surface p-4 text-xs font-medium text-accent"
+          className="mt-7 flex items-center gap-2 rounded-card border border-line bg-surface p-4 text-caption font-medium text-accent"
           to={practiceLink}
         >
           <Icon name="target" className="h-4 w-4 shrink-0" />
@@ -441,31 +469,30 @@ export default function LessonPage() {
           </button>
           <button
             onClick={() => setSettingsOpen(true)}
-            aria-label="Reading settings"
             aria-haspopup="dialog"
           >
-            <span className="font-serif text-base">Aa</span>Reading settings
+            <span className="font-serif text-body" aria-hidden="true">Aa</span>Reading settings
           </button>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
+        <div className="flex flex-wrap items-center gap-3 text-caption text-muted">
           <span>
             Lesson {lesson.stepNumber} / {lesson.totalSteps}
           </span>
           <span className="h-1 w-1 rounded-full bg-line" />
-          <span className="flex items-center gap-1.5">
+          <span className="flex items-center gap-2">
             <Icon name="clock" className="h-3.5 w-3.5" />
             About {readingMinutes(lesson.contentMd)} min reading
           </span>
           <span className="badge">{stageName(lesson.stage)}{lesson.stage === "DEEP_DIVE" ? " · Optional" : ""}</span>
           {lesson.exclusive && <span className="badge">Exclusive</span>}
         </div>
-        <h1 className="mt-5 text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.15] tracking-tightest">
+        <h1 className="mt-5 text-section-title font-semibold tracking-display">
           {lesson.title}
         </h1>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
           <Link
             to={`/topics/${topicSlug}`}
-            className="text-xs font-medium text-accent"
+            className="text-caption font-medium text-accent"
           >
             {lesson.topicName}
           </Link>
@@ -473,7 +500,7 @@ export default function LessonPage() {
           <button
             onClick={() => setCardsOpen(true)}
             aria-haspopup="dialog"
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent"
+            className="inline-flex min-h-11 items-center gap-2 text-callout font-medium text-accent"
           >
             <Icon name="layers" className="h-4 w-4" />
             Swipe cards
@@ -482,24 +509,23 @@ export default function LessonPage() {
             <button
               onClick={() => void toggleBookmark()}
               aria-pressed={bookmarked}
-              className="inline-flex min-h-11 items-center gap-2 text-sm text-accent"
+              className="inline-flex min-h-11 items-center gap-2 text-callout text-accent"
             >
               <Icon name="check" className={bookmarked ? "h-4 w-4" : "hidden"} />
               {bookmarked ? "Saved for later" : "Save for later"}
             </button>
           )}
           <button
-            className="reader-desktop-settings hidden min-h-11 items-center gap-2 text-sm lg:inline-flex"
+            className="reader-desktop-settings hidden min-h-11 items-center gap-2 text-callout lg:inline-flex"
             onClick={() => setSettingsOpen(true)}
-            aria-label="Reading settings"
             aria-haspopup="dialog"
           >
-            <span className="font-serif text-lg">Aa</span>Reading settings
+            <span className="font-serif text-body" aria-hidden="true">Aa</span>Reading settings
           </button>
           </div>
         </div>
         {bookmarkError && (
-          <p role="alert" className="mt-4 text-sm text-accent-strong">
+          <p role="alert" className="mt-4 text-callout text-accent-strong">
             Could not update saved lessons: {bookmarkError}
           </p>
         )}
@@ -507,7 +533,7 @@ export default function LessonPage() {
           <a
             href={`#${resumeItem.id}`}
             onClick={() => setResumeId("")}
-            className="mt-5 flex min-h-11 items-center gap-2 rounded-xl bg-accent-soft p-4 text-sm font-medium text-accent-strong"
+            className="mt-5 flex min-h-11 items-center gap-2 rounded-card bg-accent-soft p-4 text-callout font-medium text-accent-strong"
           >
             <Icon name="chevron" className="h-4 w-4 shrink-0" />
             <span>Continue from “{resumeItem.text}”</span>
@@ -516,7 +542,7 @@ export default function LessonPage() {
         {saveError && (
           <div
             role="alert"
-            className="mt-5 rounded-xl bg-danger/5 p-4 text-sm text-danger"
+            className="mt-5 rounded-card bg-danger/5 p-4 text-callout text-danger"
           >
             <p>{saveError}</p>
             <button
@@ -537,7 +563,7 @@ export default function LessonPage() {
                 ? '"Playfair Display", Georgia, "Times New Roman", serif'
                 : "inherit",
           }}
-          className="reader-copy prose mt-8 max-w-none leading-[1.85] prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-ink prose-p:text-ink/90 prose-a:text-accent prose-strong:text-ink prose-code:rounded prose-code:bg-track prose-code:px-1 prose-code:font-normal prose-code:text-ink prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-xl prose-li:text-ink/90 prose-blockquote:border-accent prose-blockquote:font-normal prose-blockquote:text-muted prose-table:text-sm [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-white [&_img]:max-w-full"
+          className="reader-copy prose mt-8 max-w-none prose-headings:font-semibold prose-headings:tracking-heading prose-headings:text-ink prose-p:text-ink/90 prose-a:text-accent prose-strong:text-ink prose-code:rounded-control prose-code:bg-track prose-code:px-1 prose-code:font-normal prose-code:text-ink prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-card prose-li:text-ink/90 prose-blockquote:border-accent prose-blockquote:font-normal prose-blockquote:text-muted prose-table:text-callout [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-code-ink [&_img]:max-w-full"
         >
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
@@ -567,12 +593,12 @@ export default function LessonPage() {
         </div>
         <QuickCheck topicSlug={topicSlug} lessonSlug={lesson.slug} />
         <AssistantPanel lesson={{ title: lesson.title, topic: lesson.topicName, text: lesson.contentMd }} />
-        <section className="reader-reflection mt-10 rounded-2xl border border-accent/15 bg-accent-soft p-6">
-          <p className="text-sm font-medium">Before you move on</p>
-          <h2 className="mt-3 text-xl font-semibold">
+        <section className="reader-reflection mt-10 rounded-card border border-accent/15 bg-accent-soft p-6">
+          <p className="text-callout font-medium">Before you move on</p>
+          <h2 className="mt-3 text-title font-semibold">
             Explain one idea without your notes.
           </h2>
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-3 text-callout text-muted">
             What did you learn? Where would you use it? What assumption would
             change your answer? If something feels unclear, revisit the example
             before marking the lesson complete.
@@ -580,11 +606,11 @@ export default function LessonPage() {
         </section>
         <LessonAssets key={lesson.id} lessonId={lesson.id} />
         {!lesson.next && (
-          <section aria-labelledby="whats-next" className="mt-10 rounded-2xl border border-line bg-surface p-6">
-            <p className="text-sm font-medium text-muted">
+          <section aria-labelledby="whats-next" className="mt-10 rounded-card border border-line bg-surface p-6">
+            <p className="text-callout font-medium text-muted">
               Last lesson in {lesson.topicName}
             </p>
-            <h2 id="whats-next" className="mt-2 text-xl font-semibold">
+            <h2 id="whats-next" className="mt-2 text-title font-semibold">
               What’s next
             </h2>
             <div className="mt-5 flex flex-wrap gap-3">
@@ -612,7 +638,7 @@ export default function LessonPage() {
       </article>
       <div className="reading-controls fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 px-5 py-3 sm:px-8">
-          <div className="hidden max-w-[30%] text-xs lg:block">
+          <div className="hidden max-w-[30%] text-caption lg:block">
             <p className="truncate font-medium">{lesson.topicName}</p>
             <p className="text-muted">
               Lesson {lesson.stepNumber} of {lesson.totalSteps}
@@ -621,7 +647,7 @@ export default function LessonPage() {
           <div className="flex w-full items-center justify-between gap-2 lg:w-auto">
             {lesson.previous ? (
               <Link
-                className="btn-quiet px-3 text-xs"
+                className="btn-quiet btn-small"
                 to={`/topics/${topicSlug}/${lesson.previous.slug}`}
               >
                 <Icon name="chevron" className="h-4 w-4 rotate-180" />
@@ -630,7 +656,7 @@ export default function LessonPage() {
             ) : (
               <Link
                 to={`/topics/${topicSlug}`}
-                className="btn-quiet px-3 text-xs"
+                className="btn-quiet btn-small"
               >
                 Overview
               </Link>
@@ -642,8 +668,8 @@ export default function LessonPage() {
                 aria-pressed={completed}
                 className={
                   completed
-                    ? "outline-btn px-4 text-xs text-accent"
-                    : "btn px-4 text-xs"
+                    ? "outline-btn btn-small"
+                    : "btn btn-small"
                 }
               >
                 {completed && <Icon name="check" className="h-4 w-4" />}
@@ -656,13 +682,13 @@ export default function LessonPage() {
                       : "Mark complete"}
               </button>
             ) : (
-              <Link to="/login" className="btn-quiet px-3 text-xs text-accent">
+              <Link to="/login" className="outline-btn btn-small">
                 Sign in to save
               </Link>
             )}
             {lesson.next ? (
               <Link
-                className="btn-quiet px-3 text-xs"
+                className="btn-quiet btn-small"
                 to={`/topics/${topicSlug}/${lesson.next.slug}`}
               >
                 <span>Next</span>
@@ -670,7 +696,7 @@ export default function LessonPage() {
               </Link>
             ) : nextTopic ? (
               <Link
-                className="btn-quiet px-3 text-xs"
+                className="btn-quiet btn-small"
                 to={`/topics/${nextTopic.topic.slug}`}
                 aria-label={`Finish topic and go to ${nextTopic.topic.name}`}
               >
@@ -679,7 +705,7 @@ export default function LessonPage() {
               </Link>
             ) : (
               <Link
-                className="btn-quiet px-3 text-xs"
+                className="btn-quiet btn-small"
                 to={`/topics/${topicSlug}`}
               >
                 Finish topic

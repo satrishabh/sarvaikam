@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { claimDevice, clearPersonalData, isPersonalKey, pendingLogout } = require("../../.cache/learning-tests/sessionSync.js");
+const { claimDevice, clearPersonalData, isPersonalKey, pendingLogout, signedInHere } = require("../../.cache/learning-tests/sessionSync.js");
 
 function memoryStore(entries = {}) {
   const data = new Map(Object.entries(entries));
@@ -47,4 +47,14 @@ test("an unfinished server sign-out is remembered for the next load", () => {
   pendingLogout.clear(store);
   assert.equal(pendingLogout.get(store), false);
   assert.equal(isPersonalKey("sarvaikam.reader.v1"), false);
+});
+
+test("a device remembers that someone is signed in until they sign out", () => {
+  const store = memoryStore({});
+  assert.equal(signedInHere(store), false);
+  claimDevice("u1", store);
+  assert.equal(signedInHere(store), true);
+  clearPersonalData(store);
+  assert.equal(signedInHere(store), false);
+  assert.equal(signedInHere(null), false);
 });
