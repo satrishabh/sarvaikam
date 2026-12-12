@@ -61,7 +61,7 @@
            focus:border-accent;
   }
   .link {
-    @apply font-medium text-accent hover:text-accent-strong;
+    @apply font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:text-accent-strong hover:decoration-accent-strong;
   }
   .field {
     @apply flex flex-col gap-2 text-callout font-medium;
@@ -386,6 +386,8 @@ html[data-reader-theme] .reading-controls {
 }
 .reader-copy a {
   color: var(--reader-accent);
+  /* Colour alone is not a signifier (WCAG 1.4.1): links in running text are underlined. */
+  text-decoration-line: underline;
   text-underline-offset: 3px;
 }
 .reader-copy blockquote {

@@ -30,7 +30,7 @@ const copy: Record<Kind, { title: string; body: ReactNode }> = {
         <p>[How long each record is kept, and how to delete it, to be added before publication.]</p>
         <h2>Contact</h2>
         <p>
-          Questions about this policy: <Link to="/contact">contact page</Link>.
+          Questions about this policy: <Link className="link" to="/contact">contact page</Link>.
         </p>
       </>
     ),
@@ -45,7 +45,7 @@ const copy: Record<Kind, { title: string; body: ReactNode }> = {
         </p>
         <h2>Contact</h2>
         <p>
-          See the <Link to="/contact">contact page</Link>.
+          See the <Link className="link" to="/contact">contact page</Link>.
         </p>
       </>
     ),
