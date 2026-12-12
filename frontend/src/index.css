@@ -75,7 +75,7 @@
   /* Static labels are flat filled rectangles with no outline. On this site an outlined or fully rounded pill means
      "you can press this" (filter chips, quiet buttons), so a label must never share that look (Gestalt similarity). */
   .badge {
-    @apply inline-flex items-center rounded-control bg-track px-3 py-1 text-caption font-medium text-muted;
+    @apply inline-flex items-center rounded-control bg-track px-2 py-1 text-caption font-medium text-muted;
   }
   .skeleton {
     @apply animate-pulse rounded-control bg-track;
