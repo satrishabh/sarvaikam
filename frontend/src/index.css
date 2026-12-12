@@ -84,7 +84,7 @@
     @apply mb-7 flex flex-wrap items-end justify-between gap-5;
   }
   .page-stack {
-    @apply space-y-14 sm:space-y-20;
+    @apply flex flex-col gap-14 sm:gap-20;
   }
   .path-card {
     @apply relative block overflow-hidden rounded-card border border-line bg-surface p-6 transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:border-accent/30 hover:shadow-xl hover:shadow-ink/5 sm:p-7;

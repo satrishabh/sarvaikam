@@ -90,7 +90,7 @@ export default function HomePage() {
         </a>
       </section>
       <section className="soft-panel relative isolate hidden overflow-hidden rounded-card p-7 text-ink sm:p-12 lg:block lg:p-14">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
+        <div className="grid items-start gap-12 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <p className="flex items-center gap-2 text-caption font-semibold uppercase tracking-label text-accent">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />A WORKSPACE
