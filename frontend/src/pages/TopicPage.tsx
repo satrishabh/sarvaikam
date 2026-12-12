@@ -5,6 +5,7 @@ import { useAuth } from "../auth";
 import Icon from "../components/Icon";
 import { LoadState, ProgressBar } from "../components/LearningUI";
 import { groupedLessons, orderedLessons, lessonStage } from "../learning";
+import { markerClass } from "../progressMarker";
 
 export default function TopicPage() {
   const { topicSlug = "" } = useParams();
@@ -132,13 +133,7 @@ export default function TopicPage() {
                 const finished = done.has(lesson.id);
                 const locked = lesson.exclusive && !mayReadExclusive;
                 const upNext = !finished && next?.id === lesson.id && !!user;
-                // Only the lesson to open next gets the accent fill, so it pops out of the list at a glance.
-                // Finished lessons are quiet: the gold reserved for completion, on a soft fill.
-                const marker = finished
-                  ? "border-gold bg-gold-soft text-warning"
-                  : upNext
-                    ? "border-accent bg-accent text-on-accent"
-                    : "border-line bg-canvas text-muted";
+                const marker = markerClass(finished ? "finished" : upNext ? "next" : "todo");
                 return (
                   <li key={lesson.id}>
                     <Link

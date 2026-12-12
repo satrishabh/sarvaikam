@@ -8,6 +8,7 @@ import {
 } from "../components/LearningUI";
 import { useSkills } from "../components/SkillMap";
 import { followPath, pathTopics, readFollowedPath, topicState } from "../learning";
+import { markerClass, markerState } from "../progressMarker";
 import useLearningPaths from "../useLearningPaths";
 import useCatalogue from "../useCatalogue";
 
@@ -65,9 +66,11 @@ export default function PathsPage() {
             (n, t) => n + (doneByTopic.get(t.slug) ?? 0),
             0,
           );
-          const next = topics.find(
-            (t) => (doneByTopic.get(t.slug) ?? 0) < t.lessonCount,
-          );
+          // Carry on where the learner is: a topic already begun, else the first one not finished.
+          const left = (t: (typeof topics)[number]) => t.lessonCount - (doneByTopic.get(t.slug) ?? 0);
+          const next =
+            topics.find((t) => left(t) > 0 && left(t) < t.lessonCount) ??
+            topics.find((t) => left(t) > 0);
           return (
             <section
               id={path.slug}
@@ -158,8 +161,11 @@ export default function PathsPage() {
                   </p>
                   <ol className="mt-6 divide-y divide-line">
                     {topics.map((topic, i) => {
-                      const complete =
-                        (doneByTopic.get(topic.slug) ?? 0) >= topic.lessonCount;
+                      const topicDone = doneByTopic.get(topic.slug) ?? 0;
+                      // The fill marks where to carry on, so only on a path already begun.
+                      const state = signedIn
+                        ? markerState(topicDone, topic.lessonCount, done > 0 && next?.slug === topic.slug)
+                        : "todo";
                       return (
                         <li key={topic.slug}>
                           <Link
@@ -167,9 +173,9 @@ export default function PathsPage() {
                             to={`/topics/${topic.slug}`}
                           >
                             <span
-                              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-caption font-semibold ${complete && signedIn ? "border-accent bg-accent text-on-accent" : "border-line bg-canvas text-muted"}`}
+                              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-caption font-semibold ${markerClass(state)}`}
                             >
-                              {complete && signedIn ? (
+                              {state === "finished" ? (
                                 <Icon name="check" className="h-4 w-4" />
                               ) : (
                                 String(i + 1).padStart(2, "0")
@@ -180,6 +186,7 @@ export default function PathsPage() {
                                 {topic.name}
                               </span>
                               <span className="mt-1 block text-caption text-muted">
+                                {state === "next" && <span className="font-semibold text-accent">Up next · </span>}
                                 {topic.lessonCount} lessons
                                 {signedIn && !progressError && !progressLoading
                                   ? ` · ${topicState(doneByTopic.get(topic.slug) ?? 0, topic.lessonCount)}`

@@ -100,7 +100,11 @@ the wrong place.
 **Solution.** Give only the next item the strong mark (an accent fill). Make finished items quiet but distinct
 (gold ring and check).
 
-**Where.** Topic lesson list (L27).
+**Where.** `progressMarker.ts`, used by the topic lesson list, the path sequences and the skills map (L27, L38).
+Every list uses the same four looks: next, started, finished, and not started. "Next" also carries the words "Up next".
+
+**Found by this document.** Before L38, the solid accent circle meant "up next" on topic pages and "finished" on
+the paths and skills pages.
 
 ### 8. Amount as length
 

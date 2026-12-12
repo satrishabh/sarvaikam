@@ -4,6 +4,7 @@ import { api, Category, ProgressItem } from "../api";
 import { useAuth } from "../auth";
 import { weekCountByTopic } from "../engagement";
 import { progressPercent, topicState } from "../learning";
+import { markerClass, markerState } from "../progressMarker";
 import { ProgressBar } from "./LearningUI";
 import Icon from "./Icon";
 
@@ -166,7 +167,7 @@ function SubjectCard({
               className="group flex min-h-[72px] items-center gap-3 py-3"
             >
               <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${t.done === t.total && t.total > 0 ? "border-accent bg-accent text-on-accent" : t.done > 0 ? "border-accent bg-accent-soft text-accent" : "border-line text-muted"}`}
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${markerClass(markerState(t.done, t.total, false))}`}
               >
                 {t.done === t.total && t.total > 0 ? (
                   <Icon name="check" className="h-3.5 w-3.5" />

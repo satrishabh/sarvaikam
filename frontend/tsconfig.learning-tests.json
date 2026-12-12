@@ -11,6 +11,7 @@
   "include": [
     "src/learning.ts",
     "src/errors.ts",
+    "src/progressMarker.ts",
     "src/authoring.ts",
     "src/practice.ts",
     "src/readerPreferences.ts",
