@@ -23,7 +23,7 @@ const { chromium } = playwright();
 
 const s = sample(data);
 const PAGES = ["/", "/paths/", s.topic, s.lesson, "/practice/", "/interview-prep/", "/skills/", "/reels/", "/settings/",
-  "/design-system/", s.assistant, "/login/", "/privacy/", "/contact/",
+  "/design-system/", "/accessibility/", s.assistant, "/login/", "/privacy/", "/contact/",
   ...(process.env.AUDIT_SIGNED_IN === "1" ? ["/profile/"] : [])];
 const VIEWS = [["desk", 1280, 900], ["320", 320, 640]];
 const AXE = process.env.AXE_PATH ? join(process.env.AXE_PATH, "axe.min.js") : null;

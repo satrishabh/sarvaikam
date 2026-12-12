@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
 import { useAuth } from "./auth";
+import { onAppearanceChange } from "./appearance";
 import {
   devicePrefersDark,
   effectiveTheme,
@@ -35,7 +36,8 @@ export default function useReaderPreferences() {
       .catch(() => setSyncFailed(true));
   }, [user?.id]); // Runs when the signed-in account changes, not on every settings change.
 
-  // Tracks the device's light or dark setting, so the Device theme follows it while the page is open.
+  // Tracks the site's appearance and the device's light or dark setting, so the Device theme follows both while
+  // the page is open.
   const [prefersDark, setPrefersDark] = useState(devicePrefersDark);
   useEffect(() => {
     let query: MediaQueryList | null = null;
@@ -44,9 +46,13 @@ export default function useReaderPreferences() {
     } catch {
       return;
     }
-    const update = () => setPrefersDark(query!.matches);
+    const update = () => setPrefersDark(devicePrefersDark());
     query.addEventListener("change", update);
-    return () => query?.removeEventListener("change", update);
+    const stop = onAppearanceChange(update);
+    return () => {
+      query?.removeEventListener("change", update);
+      stop();
+    };
   }, []);
 
   // A signed-in-only theme falls back to White for signed-out readers, on every page that uses this hook.

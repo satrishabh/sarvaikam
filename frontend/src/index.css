@@ -484,6 +484,10 @@ html[data-reader-theme] .reading-controls .outline-btn {
   .app-header-inner > a > span {
     font-size: var(--text-body);
   }
+  /* With enlarged text a small phone can't fit the logo, "Learn" and two header buttons; the label goes first. */
+  :root[data-text] .app-header-inner .brand-sub {
+    display: none;
+  }
   .app-header-inner .workspace-nav {
     padding-inline: 8px;
   }
@@ -780,6 +784,13 @@ html[data-reader-theme] .code-panel :focus-visible {
 }
 .app-header-inner > div > button {
   min-width: 44px;
+}
+/* Sarvaikam only: a signed-out lesson page fits the logo, Sign in and two icon buttons. Under 400px "Learn" goes,
+   so nothing scrolls sideways at 320px (1.4.10). */
+@media (max-width: 399px) {
+  .app-header-inner .brand-sub {
+    display: none;
+  }
 }
 .sheet-heading {
   padding-left: max(24px, env(safe-area-inset-left));

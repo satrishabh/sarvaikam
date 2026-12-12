@@ -558,7 +558,8 @@ export default function LessonPage() {
         <div
           id="lesson-body"
           style={{
-            fontSize: preferences.size,
+            // In rem, so the site-wide text size (Settings, Accessibility) enlarges the lesson too.
+            fontSize: `${preferences.size / 16}rem`,
             lineHeight: preferences.spacing === "comfortable" ? 1.85 : 1.65,
             fontFamily:
               preferences.font === "serif"

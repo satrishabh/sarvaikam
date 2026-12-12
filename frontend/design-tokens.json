@@ -89,12 +89,12 @@
         "mono": { "$type": "fontFamily", "$value": ["\"IBM Plex Mono\"", "ui-monospace", "\"SF Mono\"", "\"Cascadia Code\"", "Menlo", "monospace"] }
       },
       "size": {
-        "caption": { "$type": "dimension", "$value": "13px" },
-        "callout": { "$type": "dimension", "$value": "15px" },
-        "body": { "$type": "dimension", "$value": "17px" },
-        "title": { "$type": "dimension", "$value": "22px" },
-        "headline": { "$type": "dimension", "$value": "28px" },
-        "display": { "$type": "dimension", "$value": "40px" },
+        "caption": { "$type": "dimension", "$value": "0.8125rem", "$description": "13px at the browser default. Type is in rem so the reader's text size (browser setting or Settings, Text size) scales every page." },
+        "callout": { "$type": "dimension", "$value": "0.9375rem", "$description": "15px at the browser default." },
+        "body": { "$type": "dimension", "$value": "1.0625rem", "$description": "17px at the browser default." },
+        "title": { "$type": "dimension", "$value": "1.375rem", "$description": "22px at the browser default." },
+        "headline": { "$type": "dimension", "$value": "1.75rem", "$description": "28px at the browser default." },
+        "display": { "$type": "dimension", "$value": "2.5rem", "$description": "40px at the browser default." },
         "hero": { "$type": "dimension", "$value": "clamp(2.5rem, 5vw, 4.25rem)", "$description": "Marketing hero headline (home, sign-in). Fluid: 40px on phones to 68px.", "$extensions": { "com.sarvaikam": { "lineHeight": "display" } } },
         "page-title": { "$type": "dimension", "$value": "clamp(2rem, 6vw, 3.5rem)", "$description": "The h1 of a page (paths, skills, topic, practice, interview prep). Fluid: 32px to 56px.", "$extensions": { "com.sarvaikam": { "lineHeight": "display" } } },
         "section-title": { "$type": "dimension", "$value": "clamp(1.75rem, 4vw, 2.5rem)", "$description": "Lesson titles, card decks and reels. Fluid: 28px to 40px.", "$extensions": { "com.sarvaikam": { "lineHeight": "heading" } } }

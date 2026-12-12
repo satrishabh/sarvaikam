@@ -5,6 +5,7 @@ import ReaderSettings from "../components/ReaderSettings";
 import useReaderPreferences from "../useReaderPreferences";
 import { confirmAction } from "../components/ConfirmDialog";
 import BackLink from "../components/BackLink";
+import AppearanceSettings from "../components/AppearanceSettings";
 
 const shortcuts: [string, string][] = [
   ["→ or ↑", "Next section in the swipe deck"],
@@ -54,12 +55,25 @@ export default function SettingsPage() {
       <header>
         <BackLink />
         <p className="eyebrow mt-4">Settings</p>
-        <h1 className="mt-2 text-headline font-semibold">Reading, shortcuts and account</h1>
+        <h1 className="mt-2 text-headline font-semibold">Accessibility, reading, shortcuts and account</h1>
         <p className="mt-2 text-muted">Changes apply straight away and follow your account when you are signed in.</p>
       </header>
 
+      <section className="surface p-6" aria-labelledby="settings-access">
+        <h2 id="settings-access" className="text-title font-semibold">Accessibility</h2>
+        <p className="mt-2 text-callout text-muted">
+          Colours and text size for every page.{" "}
+          <Link className="link" to="/accessibility">
+            How this site is made accessible
+          </Link>
+        </p>
+        <div className="mt-5">
+          <AppearanceSettings />
+        </div>
+      </section>
+
       <section className="surface p-6" aria-labelledby="settings-reading">
-        <h2 id="settings-reading" className="text-title font-semibold">Reading and appearance</h2>
+        <h2 id="settings-reading" className="text-title font-semibold">Reading lessons</h2>
         <div className="mt-5">
           <ReaderSettings
             value={{ ...preferences, theme }}

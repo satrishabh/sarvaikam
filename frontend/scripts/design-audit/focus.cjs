@@ -7,7 +7,7 @@ const { start, routeLearn, sample, playwright } = require("./server.cjs");
 const { chromium } = playwright();
 
 const sampled = sample(data);
-const pages = ["/", "/paths/", sampled.topic, sampled.lesson, "/practice/", "/interview-prep/", "/skills/", "/settings/", "/design-system/", sampled.assistant];
+const pages = ["/", "/paths/", sampled.topic, sampled.lesson, "/practice/", "/interview-prep/", "/skills/", "/settings/", "/design-system/", "/accessibility/", sampled.assistant];
 const TABS = 60;
 
 function inspect() {
