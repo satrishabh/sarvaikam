@@ -5,7 +5,7 @@ const [dist, data] = process.argv.slice(2);
 const { start, routeLearn, sample, playwright } = require("./server.cjs");
 const { chromium } = playwright();
 const sampled = sample(data);
-const pages = { topic: sampled.topic, practice: "/practice/", lesson: sampled.lesson, paths: "/paths/", skills: "/skills/" };
+const pages = { topic: sampled.topic, practice: "/practice/", lesson: sampled.lesson, paths: "/paths/", skills: "/skills/", assistant: sampled.assistant };
 
 start(dist, data).then(async ({ port, close }) => {
   const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
@@ -13,6 +13,9 @@ start(dist, data).then(async ({ port, close }) => {
     const ctx = await browser.newContext({ viewport, reducedMotion: "reduce" });
     await ctx.route("**/sw.js", (r) => r.abort());
     await ctx.route("**/api/**", async (r) => { await new Promise((ok) => setTimeout(ok, 1500)); return r.continue(); });
+    // The assistant page reads its lesson from the Learn site: answer it locally, just as slowly.
+    await routeLearn(ctx, data);
+    await ctx.route("https://learn.sarvaikam.com/data/**", async (r) => { await new Promise((ok) => setTimeout(ok, 1500)); return r.fallback(); });
     await ctx.addInitScript(() => {
       window.__cls = 0;
       new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; })

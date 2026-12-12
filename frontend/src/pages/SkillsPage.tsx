@@ -4,6 +4,8 @@ import SkillMap, { useSkills } from "../components/SkillMap";
 import Icon from "../components/Icon";
 import { LoadState } from "../components/LearningUI";
 import useCatalogue from "../useCatalogue";
+import { useAuth } from "../auth";
+import { signedInHere } from "../sessionSync";
 
 export default function SkillsPage() {
   const { categories, error, retry } = useCatalogue();
@@ -15,6 +17,11 @@ export default function SkillsPage() {
     progressLoading,
     reloadProgress,
   } = useSkills(categories ?? []);
+  const { ready } = useAuth();
+  // Until the session check finishes, a learner signed in on this device gets the stats placeholder, not a sign-in
+  // prompt that vanishes (and moves the map up) a moment later. Anyone else sees the prompt straight away, as before.
+  const [returning] = useState(() => signedInHere());
+  const expectStats = signedIn || (!ready && returning);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const shown = useMemo(
@@ -78,7 +85,7 @@ export default function SkillsPage() {
           <Icon name="arrow" className="h-4 w-4" />
         </Link>
       </header>
-      {!signedIn && (
+      {!expectStats && (
         <div className="surface flex flex-wrap items-center justify-between gap-5 p-6">
           <div>
             <h2 className="font-semibold">
@@ -91,6 +98,17 @@ export default function SkillsPage() {
           <Link className="btn" to="/login">
             Sign in to save progress
           </Link>
+        </div>
+      )}
+      {expectStats && progressLoading && (
+        <div aria-hidden="true" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((n) => (
+            <div key={n} className="surface p-5">
+              <div className="skeleton h-4 w-3/4" />
+              <div className="skeleton mt-3 h-8 w-12" />
+              <div className="skeleton mt-2 h-4 w-2/3" />
+            </div>
+          ))}
         </div>
       )}
       {signedIn && !progressError && !progressLoading && (
