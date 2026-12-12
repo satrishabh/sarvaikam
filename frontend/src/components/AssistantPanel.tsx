@@ -150,7 +150,7 @@ export default function AssistantPanel({ mode = "learn", lesson }: { mode?: "lea
           </div>
         )}
         {note && <p className="text-sm text-muted">{note}</p>}
-        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+        {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       </div>
       <form onSubmit={ask} className="mt-5 space-y-3">
         <label className="sr-only" htmlFor={`assistant-input-${mode}`}>Your question</label>
