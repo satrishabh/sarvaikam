@@ -3,6 +3,7 @@ import type { PracticeQuestion } from './practice';
 import type { LearningPath } from './learning';
 import type { LessonHit } from './search';
 import type { QuickCheckQuestion } from './quickCheck';
+import { errorMessage, plainMessage } from './errors';
 
 export interface Reel {
   slug: string; courseSlug: string; courseName: string; lessonSlug: string;
@@ -113,11 +114,10 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (token) headers.set('Authorization', `Bearer ${token}`);
   let res: Response;
   try { res = await fetch(path, { ...init, headers }); }
-  catch { throw new ApiError('You appear to be offline. Check your connection and try again.', 0); }
+  catch { throw new ApiError(plainMessage(0), 0); }
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    const msg = Array.isArray(body.message) ? body.message.join(', ') : body.message ?? body.error;
-    throw new ApiError(msg ?? `Request failed (${res.status})`, res.status);
+    throw new ApiError(errorMessage(res.status, body), res.status);
   }
   return res.status === 204 ? (undefined as T) : res.json();
 }

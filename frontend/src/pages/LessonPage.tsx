@@ -14,7 +14,8 @@ import sql from "highlight.js/lib/languages/sql";
 import typescript from "highlight.js/lib/languages/typescript";
 import xml from "highlight.js/lib/languages/xml";
 import yaml from "highlight.js/lib/languages/yaml";
-import { api, Category, Lesson, Topic } from "../api";
+import { api, ApiError, Category, Lesson, Topic } from "../api";
+import { failureKind } from "../errors";
 import { useAuth } from "../auth";
 import LessonAssets from "../components/LessonAssets";
 import QuickCheck from "../components/QuickCheck";
@@ -111,6 +112,7 @@ export default function LessonPage() {
   const [saving, setSaving] = useState(false);
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState("");
+  const [errorStatus, setErrorStatus] = useState(0);
   const [saveError, setSaveError] = useState("");
   const {
     preferences,
@@ -162,7 +164,9 @@ export default function LessonPage() {
         if (active) setLesson(data);
       })
       .catch((cause) => {
-        if (active) setError(cause.message);
+        if (!active) return;
+        setError(cause.message);
+        setErrorStatus(cause instanceof ApiError ? cause.status : 0);
       });
     return () => {
       active = false;
@@ -297,30 +301,44 @@ export default function LessonPage() {
       setSaving(false);
     }
   };
-  if (error)
+  if (error) {
+    // Say what went wrong and offer the one step that fixes it: an outage is retried, a missing lesson is left,
+    // a locked one is opened by signing in. Offering "Sign in" during an outage sends people the wrong way.
+    const kind = failureKind(errorStatus);
+    const backToTopic = (primary: boolean) => (
+      <Link className={primary ? "btn" : "outline-btn"} to={`/topics/${topicSlug}`}>
+        Back to the topic
+      </Link>
+    );
     return (
       <div className="surface mx-auto max-w-2xl p-9">
-        <p className="eyebrow">LESSON UNAVAILABLE</p>
+        <p className="eyebrow">
+          {kind === "missing" ? "LESSON NOT FOUND" : kind === "access" ? "ACCESS NEEDED" : "LESSON DIDN’T LOAD"}
+        </p>
         <h1 className="mt-3 text-headline font-semibold">
-          Let’s find your next step.
+          {kind === "missing"
+            ? "This lesson isn’t here."
+            : kind === "access"
+              ? "This lesson needs access."
+              : "We couldn’t load this lesson."}
         </h1>
         <p className="mt-4 text-muted">{error}</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link className="btn" to={`/topics/${topicSlug}`}>
-            Back to the topic
-          </Link>
-          <Link className="outline-btn" to={user ? "/profile" : "/login"}>
-            {user ? "Check your access" : "Sign in"}
-          </Link>
-          <button
-            className="btn-quiet"
-            onClick={() => setAttempt((n) => n + 1)}
-          >
-            Retry lesson
-          </button>
+          {kind === "offline-or-server" && (
+            <button className="btn" onClick={() => setAttempt((n) => n + 1)}>
+              Try again
+            </button>
+          )}
+          {kind === "access" && (
+            <Link className="btn" to={user ? "/profile" : "/login"}>
+              {user ? "Check your access" : "Sign in"}
+            </Link>
+          )}
+          {backToTopic(kind === "missing")}
         </div>
       </div>
     );
+  }
   if (!lesson)
     return (
       // The loaded lesson's grid (outline column + article), so the text lands where the placeholder was.

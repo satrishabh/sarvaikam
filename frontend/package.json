@@ -17,7 +17,7 @@
     "prebuild": "npm run tokens && npm run lint:colors && npm run lint:type && npm run lint:radius && npm run lint:spacing && npm run lint:focus && npm run lint:motion && npm run lint:buttons",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test:learning": "tsc -p tsconfig.learning-tests.json && node --test tests/learning.test.cjs tests/reading.test.cjs tests/authoring.test.cjs tests/session.test.cjs tests/seo.test.cjs tests/assistant.test.cjs tests/navigation.test.cjs"
+    "test:learning": "tsc -p tsconfig.learning-tests.json && node --test tests/learning.test.cjs tests/reading.test.cjs tests/authoring.test.cjs tests/session.test.cjs tests/seo.test.cjs tests/assistant.test.cjs tests/navigation.test.cjs tests/errors.test.cjs"
   },
   "dependencies": {
     "@fontsource/archivo": "5.3.0",
