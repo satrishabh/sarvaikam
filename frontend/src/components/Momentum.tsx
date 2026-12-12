@@ -58,10 +58,8 @@ function GoalRing({ done, goal }: { done: number; goal: number }) {
 /** Signed-in header for Home: today's goal, the streak, the week, and one tap back into the last topic. */
 export default function Momentum({
   items,
-  name,
 }: {
   items: ProgressItem[];
-  name: string;
 }) {
   const [goal, setGoal] = useState(goalStore.get);
   const [resume, setResume] = useState<{
@@ -107,7 +105,7 @@ export default function Momentum({
           <div className="min-w-0">
             <h2 className="text-title font-semibold leading-heading">
               {today === 0
-                ? `Ready when you are, ${name.split(" ")[0]}`
+                ? "Ready when you are"
                 : left === 0
                   ? "Daily goal reached"
                   : `${left} more ${left === 1 ? "step" : "steps"} today`}

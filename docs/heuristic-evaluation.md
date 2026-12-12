@@ -28,7 +28,7 @@ testing (Lesson 33) and metrics (Lesson 34) do that.
 | 5 | Error prevention | Holds | none |
 | 6 | Recognition rather than recall | Holds | none |
 | 7 | Flexibility and efficiency of use | Holds | Shortcuts are listed only in Settings (1) |
-| 8 | Aesthetic and minimalist design | Open question | Home is long: 7 sections, 5,087px on desktop, 7,530px on a phone (2) |
+| 8 | Aesthetic and minimalist design | Partly addressed in L41 | Home is long: 7 sections, 5,087px on desktop, 7,530px on a phone (2). Returning learners now see their next step first (`docs/capstone-home.md`); whether the lower sections earn their place still needs data |
 | 9 | Help users recognise, diagnose and recover from errors | Fixed in L32 | none |
 | 10 | Help and documentation | Partly | No help page on how Sarvaikam works (2) |
 

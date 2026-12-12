@@ -5,6 +5,7 @@
 //   /api/content/<path>  -> <data>/<path>.json   (search answers [], admin and asset calls 404)
 //   /api/auth/*          -> signed out (401), or a signed-in learner when AUDIT_SIGNED_IN=1
 //   /api/progress/*      -> no progress, no bookmarks; with AUDIT_PROGRESS=1 too, a learner part-way through
+//                           (who has also chosen a path and a daily goal, so onboarding is done)
 //   /api/assistant/usage -> enabled with 5 of 20 questions used (signed in only)
 //   https://learn.sarvaikam.com/data/* (the assistant page's lesson fetch) -> <data>, through routeLearn(context)
 //
@@ -19,7 +20,9 @@ const signedIn = process.env.AUDIT_SIGNED_IN === "1";
 const user = {
   id: "audit-learner", email: "learner@example.com", name: "Audit Learner", role: "USER", permissions: [],
   businessStatus: "NONE", organization: "", businessWebsite: "", businessReason: "", reviewNote: "", reviewedAt: null,
-  disabled: false, createdAt: "2026-01-01T00:00:00Z", readerPreferences: null, learningPreferences: null,
+  disabled: false, createdAt: "2026-01-01T00:00:00Z", readerPreferences: null,
+  // A learner with progress has been through onboarding.
+  learningPreferences: process.env.AUDIT_PROGRESS === "1" ? { path: "cloud", dailyGoal: 3 } : null,
 };
 
 function playwright() {
@@ -68,7 +71,8 @@ function progress(data) {
   if (process.env.AUDIT_PROGRESS !== "1") return [];
   const topics = JSON.parse(readFileSync(join(data, "categories.json"), "utf8")).flatMap((c) => c.topics);
   const lessons = (slug) => JSON.parse(readFileSync(join(data, "topics", `${slug}.json`), "utf8")).lessons;
-  const plan = [[topics[0].slug, 1], ["kubernetes", 0.5], [topics[1].slug, 0]];
+  // Kubernetes first, so it holds the most recent completions: the learner is part-way through it.
+  const plan = [["kubernetes", 0.5], [topics[0].slug, 1], [topics[1].slug, 0]];
   // Days ago for each completion, so the last week shows every state against the default goal of 3:
   // today 1, yesterday 3, 3 days ago 4, 4 days ago 2, 6 days ago 1; the rest earlier.
   const daysAgo = [0, 1, 1, 1, 3, 3, 3, 3, 4, 4, 6];

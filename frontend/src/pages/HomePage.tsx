@@ -14,6 +14,8 @@ import useLearningPaths from "../useLearningPaths";
 import useCatalogue from "../useCatalogue";
 import LessonResults from "../components/LessonResults";
 import Onboarding from "../components/Onboarding";
+import { useAuth } from "../auth";
+import { signedInHere } from "../sessionSync";
 
 export default function HomePage() {
   const { paths, error: pathsError, retry: retryPaths } = useLearningPaths();
@@ -27,6 +29,12 @@ export default function HomePage() {
     progressError,
     reloadProgress,
   } = useSkills(categories ?? []);
+  const { ready } = useAuth();
+  // Home has two audiences with different jobs (L41). A newcomer needs to know what this is and where to start: the
+  // hero. A returning learner needs to carry on: their progress and Continue come first. A device that signed in
+  // before gets the learner's layout straight away, so the hero never flashes and gets replaced.
+  const learner = !!user || (!ready && signedInHere());
+  const firstName = user?.name.split(" ")[0];
   const [query, setQuery] = useState("");
   const [subject, setSubject] = useState("all");
   const [visible, setVisible] = useState(9);
@@ -61,19 +69,44 @@ export default function HomePage() {
   return (
     <div className="page-stack">
       <Onboarding paths={paths} categories={categories} />
+      {learner ? (
+        <div>
+          <h1 className="text-section-title font-semibold tracking-display">
+            {firstName ? `Welcome back, ${firstName}.` : "Welcome back."}
+          </h1>
+          <div className="mt-5">
+            {progressError ? (
+              <div role="alert" className="surface flex flex-wrap items-center gap-4 p-5">
+                <p className="flex-1 text-callout text-muted">{progressError}</p>
+                <button className="outline-btn" onClick={reloadProgress}>
+                  Reload progress
+                </button>
+              </div>
+            ) : user && ready && !progressLoading ? (
+              <Momentum items={items} />
+            ) : (
+              // Momentum's shape while the session and progress load: the Continue card first on phones.
+              <div className="grid gap-4 md:grid-cols-[1.1fr_1fr]" aria-hidden="true">
+                <div className="skeleton h-[270px]" />
+                <div className="skeleton order-first h-[207px] md:order-none md:h-[270px]" />
+              </div>
+            )}
+          </div>
+          <a href="#topics" className="mobile-search mt-5 lg:hidden">
+            <Icon name="search" />
+            <span>Find a topic in the library</span>
+            <Icon name="chevron" className="ml-auto h-4 w-4" />
+          </a>
+        </div>
+      ) : (
+        <>
       <section className="mobile-start lg:hidden">
-        <p className="text-callout text-muted">
-          {user
-            ? `Welcome back, ${user.name.split(" ")[0]}.`
-            : "Your engineering notebook"}
-        </p>
+        <p className="text-callout text-muted">Your engineering notebook</p>
         <h1 className="reveal mt-2 text-section-title font-semibold tracking-display">
           What will you learn next?
         </h1>
         <p className="reveal mt-3 text-body text-muted" style={{ animationDelay: "120ms" }}>
-          {user
-            ? "Build a skill, work through a lesson, or practise an interview question."
-            : "Read it like a story. Swipe through each section. Explain it out loud until it sticks."}
+          Read it like a story. Swipe through each section. Explain it out loud until it sticks.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3">
           <Link to="/paths" className="btn">
@@ -233,6 +266,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+        </>
+      )}
 
       <Link
         to="/topics/forward-deployed-engineer"
@@ -251,26 +286,12 @@ export default function HomePage() {
             you will face with real customers. Eight lessons.
           </p>
         </div>
-        <span className="btn w-fit">
+        {/* For a returning learner, Continue is the one primary action on the screen (docs/patterns.md 7). */}
+        <span className={learner ? "outline-btn w-fit" : "btn w-fit"}>
           Start the course
           <Icon name="arrow" className="h-4 w-4" />
         </span>
       </Link>
-
-      {user && !progressLoading && !progressError && (
-        <Momentum items={items} name={user.name} />
-      )}
-      {progressError && (
-        <div
-          role="alert"
-          className="surface flex flex-wrap items-center gap-4 p-5"
-        >
-          <p className="flex-1 text-callout text-muted">{progressError}</p>
-          <button className="outline-btn" onClick={reloadProgress}>
-            Reload progress
-          </button>
-        </div>
-      )}
 
       <section>
         <SectionHeading
