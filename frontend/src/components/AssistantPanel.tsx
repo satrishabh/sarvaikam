@@ -156,7 +156,7 @@ export default function AssistantPanel({ mode = "learn", lesson }: { mode?: "lea
         <label className="sr-only" htmlFor={`assistant-input-${mode}`}>Your question</label>
         <textarea
           id={`assistant-input-${mode}`}
-          className="w-full rounded-control border border-line bg-surface p-3"
+          className="input resize-y py-3"
           rows={3}
           maxLength={12000}
           value={draft}

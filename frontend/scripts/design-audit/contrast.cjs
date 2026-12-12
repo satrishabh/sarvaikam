@@ -60,27 +60,36 @@ function measure() {
     seen.add(el);
     if (el.closest("[aria-hidden=true], .sr-only, script, style, noscript, svg, [disabled], :disabled, mark")) continue;
     const cs = getComputedStyle(el);
-    if (cs.visibility === "hidden" || cs.display === "none") continue;
+    check(el, cs, cs.color, t.textContent);
+  }
+  // Placeholders aren't text nodes: measure their ::placeholder colour against the field (WCAG 1.4.3 applies).
+  for (const el of document.querySelectorAll("input[placeholder], textarea[placeholder]")) {
+    if (el.value || el.disabled) continue;
+    check(el, getComputedStyle(el), getComputedStyle(el, "::placeholder").color, `placeholder: ${el.placeholder}`);
+  }
+  return out;
+
+  function check(el, cs, color, text) {
+    if (cs.visibility === "hidden" || cs.display === "none") return;
     const box = el.getBoundingClientRect();
-    if (box.width < 2 || box.height < 2) continue;
+    if (box.width < 2 || box.height < 2) return;
     let opacity = 1;
     for (let n = el; n; n = n.parentElement) opacity *= parseFloat(getComputedStyle(n).opacity);
-    if (opacity < 0.05) continue;
+    if (opacity < 0.05) return;
     const { bg, image } = background(el);
-    let fg = parse(cs.color);
-    if (!fg) continue;
+    let fg = parse(color);
+    if (!fg) return;
     fg = over([fg[0], fg[1], fg[2], fg[3] * opacity], bg);
     const r = ratio(fg, bg);
     const size = parseFloat(cs.fontSize);
     const bold = parseInt(cs.fontWeight, 10) >= 700;
     const large = size >= 24 || (bold && size >= 18.66);
     const need = large ? 3 : 4.5;
-    if (r >= need) continue;
+    if (r >= need) return;
     const cls = (el.getAttribute("class") || "").split(/\s+/).filter(Boolean).slice(0, 5).join(".");
     const hex = (c) => "#" + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
-    out.push({ key: `${el.tagName.toLowerCase()}${cls ? "." + cls : ""}`, text: t.textContent.trim().slice(0, 36), ratio: +r.toFixed(2), need, fg: hex(fg), bg: hex(bg), image });
+    out.push({ key: `${el.tagName.toLowerCase()}${cls ? "." + cls : ""}`, text: text.trim().slice(0, 36), ratio: +r.toFixed(2), need, fg: hex(fg), bg: hex(bg), image });
   }
-  return out;
 }
 
 start(dist, data).then(async ({ port, close }) => {
