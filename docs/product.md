@@ -21,6 +21,9 @@ for exact values. This document says why they are what they are.
 
 ![Sarvaikam brand sheet: the lockup, the reversed mark, the app icon, six colours and two typefaces](brand/brand-sheet.png)
 
+> **Changed 2026-12-13:** the brand colours are now burgundy, black and white. Forest green and Ember orange
+> are retired (`docs/decisions.md`, D18). 1.6 and 1.7 describe the new set; 1.1 is the record of what we found.
+
 ### 1.1 What we found
 
 Before this part, Sarvaikam looked like three different organisations depending on where you met it:
@@ -117,9 +120,9 @@ Files, in `docs/brand/`:
 
 | File | Use |
 | --- | --- |
-| `mark.svg` | The mark in Forest, on light backgrounds. |
-| `mark-reverse.svg` | The mark in white, on Forest or on photographs dark enough for 3:1 contrast. |
-| `app-icon.svg` | App icon, favicon and social avatar: a Forest square with white peaks and a Gold sun. The only place the sun is a different colour from the peaks. |
+| `mark.svg` | The mark in Black, on light backgrounds. |
+| `mark-reverse.svg` | The mark in white, on Black or on photographs dark enough for 3:1 contrast. |
+| `app-icon.svg` | App icon, favicon and social avatar: a Black square with white peaks and a Gold sun. The only place the sun is a different colour from the peaks. |
 
 **Lockup.** Mark, then the wordmark "Sarvaikam" in Archivo SemiBold, then (optionally) the product name in Archivo
 Regular, Ink muted, at about half the size. The gap between mark and wordmark is a quarter of the mark's height.
@@ -131,12 +134,13 @@ units). Around a lockup, use the height of the capital S.
 **Smallest size.** Mark alone: 16px (favicon). Lockup: mark at 24px or larger, or the wordmark falls below
 comfortable reading size.
 
-**Don't:** recolour the mark (other than Forest, white, or the Gold sun in the app icon); rotate, stretch, outline
-or add a shadow; put the mark on Ember or Gold; set the wordmark in another typeface or in lower case; add a full
+**Don't:** recolour the mark (other than Black, white, or the Gold sun in the app icon); rotate, stretch, outline
+or add a shadow; put the mark on Burgundy or Gold; set the wordmark in another typeface or in lower case; add a full
 stop after the name.
 
 **Retired:** the petal-and-star badge (`frontend/public/logo-mark.png`) and the lower-case "sarvaikam." wordmark.
-They stay in the code until the change in 1.10 lands.
+The app no longer uses the badge (its tab shows `favicon.svg`, the app icon); the website still uses the wordmark
+until Part 3.
 
 ### 1.7 Colour
 
@@ -144,19 +148,23 @@ Six colours carry the brand. Each has one job, so that colour itself means somet
 
 | Name | Token | Hex | Job | Contrast |
 | --- | --- | --- | --- | --- |
-| Forest | `brand` | `#10231E` | The logo, the app icon, brand fills | 16.4:1 with white |
-| Ember | `accent` | `#A74412` | The primary action and progress. Nothing else. | 6.0:1 with white, either way round |
-| Gold | `gold` | `#E0A945` | Completed lessons, and the sun in the app icon. Nothing else. | 7.8:1 on Forest; **only 2.1:1 on white, so never text or a thin line on white** |
-| Ink | `ink` | `#252932` | Text | 14.2:1 on Canvas |
-| Ink muted | `ink-muted` | `#59616D` | Secondary text | 6.3:1 on white |
-| Canvas | `canvas` | `#FCFCFD` | Page background | — |
+| Black | `brand` | `#111214` | The logo, the app icon, brand fills | 18.7:1 with white |
+| Burgundy | `accent` | `#7B1E3A` | The primary action and progress. Nothing else. | 10.1:1 with white, either way round; **only 1.9:1 on Black, so never Burgundy on Black** |
+| Gold | `gold` | `#E0A945` | Completed lessons, and the sun in the app icon. Nothing else. | 8.9:1 on Black; **only 2.1:1 on white, so never text or a thin line on white** |
+| Ink | `ink` | `#17181B` | Text | 17.8:1 on white |
+| Ink muted | `ink-muted` | `#5B5D63` | Secondary text | 6.6:1 on white |
+| White | `canvas` | `#FFFFFF` | Page background | — |
+
+In the dark theme Burgundy is too dark to read on a near-black page, so the accent becomes a dusty rose
+(`#DD8DA3`, 7.9:1) with dark text on rose buttons. Errors are scarlet (`danger`, `#C42B1C`), far enough in hue
+from Burgundy that an error never reads as the primary action.
 
 The design tokens hold the rest (surfaces, lines, success, warning and danger, dark and high-contrast themes, the
 reader's page colours and the code-panel colours). Those are interface colours, not brand colours: don't use them in
 a logo, a slide or a social post.
 
-**Retired:** the website's purple `#6a5af5`, lime `#d6ff72`, coral `#ff765f` and paper `#f6f3eb`; the badge's navy
-and teal.
+**Retired:** Forest `#10231E` and Ember `#A74412` (2026-12-13); the website's purple `#6a5af5`, lime `#d6ff72`,
+coral `#ff765f` and paper `#f6f3eb`; the badge's navy and teal.
 
 ### 1.8 Type
 
@@ -184,18 +192,18 @@ Sizes, line heights and letter spacing are in the tokens (`font.size`, `font.lin
 
 ### 1.10 Bringing the product in line
 
-Not yet done. Each is a small change:
+Each is a small change. 1, 2 and the colour half of 6 were done on 2026-12-13 with the burgundy change.
 
-1. App favicon: replace `logo-mark.png` with `app-icon.svg` in `frontend/index.html`. Regenerate
-   `frontend/public/icons/icon-192.png` and `icon-512.png` from `app-icon.svg`, since a dark square fills a phone's
-   home-screen mask better than the current dark mark on white.
-2. App address-bar colour: `#F6F7F9` in `index.html` and the manifest matches no token. Use Canvas.
+1. **Done.** App favicon: `favicon.svg` (the app icon) and a 64px PNG replace `logo-mark.png` in
+   `frontend/index.html`; `icon-192.png` and `icon-512.png` are re-rendered as the Black square.
+2. **Done.** App address-bar colour: White (`#FFFFFF`) in light mode and `#0B0B0C` in dark, matching Canvas.
 3. App title: "Learn. Build. Prepare. | Sarvaikam" → "Sarvaikam Learn: learn trending tech, step by step".
 4. Website (`website/`): move to the tokens (its pages already load `tokens.css`, generated from them, but
    `styles.css` defines its own palette), Archivo, the title-case wordmark and `app-icon.svg` as favicon. This is
    Part 3's job.
 5. Headings: fold the `display` font stack into Archivo.
 6. Learn's static site (`satrishabh/learn`) has its own copy of this frontend and needs the same changes.
+   Colours, favicon and icons are done there too; the title and the heading font are not.
 
 ### 1.11 Open decisions for the founder
 
