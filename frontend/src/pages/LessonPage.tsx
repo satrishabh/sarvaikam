@@ -469,10 +469,9 @@ export default function LessonPage() {
           </button>
           <button
             onClick={() => setSettingsOpen(true)}
-            aria-label="Reading settings"
             aria-haspopup="dialog"
           >
-            <span className="font-serif text-body">Aa</span>Reading settings
+            <span className="font-serif text-body" aria-hidden="true">Aa</span>Reading settings
           </button>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-caption text-muted">
@@ -519,10 +518,9 @@ export default function LessonPage() {
           <button
             className="reader-desktop-settings hidden min-h-11 items-center gap-2 text-callout lg:inline-flex"
             onClick={() => setSettingsOpen(true)}
-            aria-label="Reading settings"
             aria-haspopup="dialog"
           >
-            <span className="font-serif text-body">Aa</span>Reading settings
+            <span className="font-serif text-body" aria-hidden="true">Aa</span>Reading settings
           </button>
           </div>
         </div>

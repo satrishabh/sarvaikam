@@ -6,6 +6,7 @@ import Icon from "../components/Icon";
 import { LoadState, ProgressBar } from "../components/LearningUI";
 import { groupedLessons, orderedLessons, lessonStage } from "../learning";
 import { markerClass } from "../progressMarker";
+import { applyPageMeta, defaultDescription } from "../seo";
 
 export default function TopicPage() {
   const { topicSlug = "" } = useParams();
@@ -31,6 +32,17 @@ export default function TopicPage() {
       active = false;
     };
   }, [topicSlug, attempt]);
+  // Its own tab title, also when opened straight from a search or a shared link (WCAG 2.4.2).
+  useEffect(() => {
+    if (!topic) return;
+    document.title = `${topic.name} | Sarvaikam`;
+    applyPageMeta({
+      title: document.title,
+      description: topic.summary || defaultDescription(),
+      url: `${window.location.origin}/topics/${topic.slug}`,
+      structuredData: null,
+    });
+  }, [topic]);
   useEffect(() => {
     let active = true;
     setDone(new Set());

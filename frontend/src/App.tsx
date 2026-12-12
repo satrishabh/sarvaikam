@@ -93,6 +93,8 @@ export default function App() {
   }, []);
   // Title, canonical URL and share metadata follow the path only: jumping to a #section keeps a lesson's own.
   useEffect(() => {
+    // "/paths/" renders the same page as "/paths", so it gets the same title and canonical URL (WCAG 2.4.2).
+    const path = location.pathname.replace(/(.)\/+$/, "$1");
     const title =
       (
         {
@@ -111,12 +113,13 @@ export default function App() {
           "/login": "Sign in",
           "/admin": "Content studio",
           "/admin/users": "Profile management",
+          "/assistant": "Ask Claude",
         } as Record<string, string>
-      )[location.pathname] ?? "Learn";
+      )[path] ?? "Learn";
     document.title = `${title} | Sarvaikam`;
     // One canonical URL per page (no query or hash), so shared and tracked links don't split search ranking.
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const url = new URL(location.pathname, window.location.origin).href;
+    const url = new URL(path, window.location.origin).href;
     if (canonical) canonical.href = url;
     // Site defaults; a page with its own content (a lesson) replaces them once it has loaded.
     applyPageMeta({ title: document.title, description: SITE_DESCRIPTION, url, structuredData: null });
@@ -229,7 +232,7 @@ export default function App() {
         <div className="app-header-inner mx-auto flex min-h-[76px] max-w-[1240px] items-center gap-5 px-5 sm:px-8">
           <Link
             to="/"
-            aria-label="Sarvaikam home"
+            aria-label="Sarvaikam Learn, home"
             className="mr-auto flex min-h-11 shrink-0 items-center gap-3 lg:mr-3"
           >
             <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className="h-8 w-8 text-brand">
@@ -237,7 +240,7 @@ export default function App() {
               <circle cx="30" cy="8" r="3" fill="currentColor" />
             </svg>
             <span className="flex items-baseline gap-2 text-title font-semibold tracking-heading">
-              Sarvaikam
+              Sarvaikam{" "}
               <span className="text-caption font-medium text-muted">Learn</span>
             </span>
           </Link>
@@ -259,9 +262,9 @@ export default function App() {
               <NavLink
                 to="/profile"
                 className="workspace-nav"
-                aria-label="Your account"
+                aria-label="My account"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-accent">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-accent" aria-hidden="true">
                   {user.name.charAt(0).toUpperCase()}
                 </span>
                 <span className="hidden sm:inline">My account</span>
