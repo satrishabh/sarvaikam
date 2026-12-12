@@ -4,7 +4,7 @@
 //   <data> is the output of Learn's content build:  node scripts/build-content.mjs --out <data>  (in satrishabh/learn)
 //   /api/content/<path>  -> <data>/<path>.json   (search answers [], admin and asset calls 404)
 //   /api/auth/*          -> signed out (401), or a signed-in learner when AUDIT_SIGNED_IN=1
-//   /api/progress/*      -> no progress, no bookmarks
+//   /api/progress/*      -> no progress, no bookmarks; with AUDIT_PROGRESS=1 too, a learner part-way through
 //   /api/assistant/usage -> enabled with 5 of 20 questions used (signed in only)
 //   https://learn.sarvaikam.com/data/* (the assistant page's lesson fetch) -> <data>, through routeLearn(context)
 //
@@ -52,12 +52,28 @@ function api(path, data, res) {
   }
   if (path.startsWith("/api/progress/")) {
     if (!signedIn) return json(res, 401, { message: "Sign in" });
-    return json(res, 200, /\/topics\//.test(path) ? { completedLessonIds: [] } : []);
+    const done = progress(data);
+    const topic = /\/topics\/([^/]+)$/.exec(path);
+    if (topic) return json(res, 200, { completedLessonIds: done.filter((d) => d.topicSlug === topic[1]).map((d) => d.lessonId) });
+    return json(res, 200, path === "/api/progress/me" ? done : []);
   }
   if (path === "/api/assistant/usage") {
     return signedIn ? json(res, 200, { enabled: true, model: "claude", used: 5, limit: 20, engineering: false }) : json(res, 401, {});
   }
   return json(res, 404, { message: "Not found" });
+}
+
+/** Completed lessons when AUDIT_PROGRESS=1: the first topic finished, kubernetes half done, one lesson in the second. */
+function progress(data) {
+  if (process.env.AUDIT_PROGRESS !== "1") return [];
+  const topics = JSON.parse(readFileSync(join(data, "categories.json"), "utf8")).flatMap((c) => c.topics);
+  const lessons = (slug) => JSON.parse(readFileSync(join(data, "topics", `${slug}.json`), "utf8")).lessons;
+  const plan = [[topics[0].slug, 1], ["kubernetes", 0.5], [topics[1].slug, 0]];
+  return plan.flatMap(([slug, share]) => {
+    const all = lessons(slug);
+    const n = share === 0 ? 1 : Math.ceil(all.length * share);
+    return all.slice(0, n).map((l, i) => ({ lessonId: l.id, topicSlug: slug, completedAt: `2026-12-${String(1 + i).padStart(2, "0")}T09:00:00Z` }));
+  });
 }
 
 /** Starts the server on a free port. Resolves to { port, origin, close }. */

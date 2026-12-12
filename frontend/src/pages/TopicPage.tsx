@@ -131,6 +131,14 @@ export default function TopicPage() {
               {stage.lessons.map((lesson, i) => {
                 const finished = done.has(lesson.id);
                 const locked = lesson.exclusive && !mayReadExclusive;
+                const upNext = !finished && next?.id === lesson.id && !!user;
+                // Only the lesson to open next gets the accent fill, so it pops out of the list at a glance.
+                // Finished lessons are quiet: the gold reserved for completion, on a soft fill.
+                const marker = finished
+                  ? "border-gold bg-gold-soft text-warning"
+                  : upNext
+                    ? "border-accent bg-accent text-on-accent"
+                    : "border-line bg-canvas text-muted";
                 return (
                   <li key={lesson.id}>
                     <Link
@@ -138,7 +146,7 @@ export default function TopicPage() {
                       className={`group flex items-center gap-4 p-5 transition-colors hover:bg-canvas sm:p-6 ${next?.id === lesson.id ? "bg-accent-soft/40" : ""}`}
                     >
                       <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-caption font-semibold ${finished ? "border-accent bg-accent text-on-accent" : "border-line bg-canvas text-muted"}`}
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-caption font-semibold ${marker}`}
                       >
                         {finished ? (
                           <Icon name="check" className="h-4 w-4" />
@@ -151,12 +159,8 @@ export default function TopicPage() {
                           {lesson.title}
                         </span>
                         <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-caption text-muted">
-                          <span>
-                            {finished
-                              ? "Complete"
-                              : next?.id === lesson.id && user
-                                ? "Up next"
-                                : "Lesson"}
+                          <span className={upNext ? "font-semibold text-accent" : undefined}>
+                            {finished ? "Complete" : upNext ? "Up next" : "Lesson"}
                           </span>
                           {lesson.exclusive && (
                             <span>
