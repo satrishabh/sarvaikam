@@ -13,9 +13,10 @@ import {
 import useLearningPaths from "../useLearningPaths";
 import useCatalogue from "../useCatalogue";
 import LessonResults from "../components/LessonResults";
-import Onboarding from "../components/Onboarding";
+import Onboarding, { OnboardingPlaceholder } from "../components/Onboarding";
 import { useAuth } from "../auth";
 import { signedInHere } from "../sessionSync";
+import { needsOnboarding, readFollowedPath, readOnboardingSkipped } from "../learning";
 
 export default function HomePage() {
   const { paths, error: pathsError, retry: retryPaths } = useLearningPaths();
@@ -33,7 +34,14 @@ export default function HomePage() {
   // Home has two audiences with different jobs (L41). A newcomer needs to know what this is and where to start: the
   // hero. A returning learner needs to carry on: their progress and Continue come first. A device that signed in
   // before gets the learner's layout straight away, so the hero never flashes and gets replaced.
-  const learner = !!user || (!ready && signedInHere());
+  // A new account that has not chosen a path yet is still a newcomer: it gets the hero, then the setup card, not
+  // "Welcome back" over an empty progress block. While the card shows, it lists every path, so the page's own
+  // paths grid would say the same thing twice.
+  const [skipped, setSkipped] = useState(readOnboardingSkipped);
+  const choosing = needsOnboarding(user, skipped) && !pathsError && !error && (!paths || paths.length > 0);
+  // Before the session check finishes, a device that signed in and has a chosen (or skipped) path is a returning
+  // learner's; one without is most likely a new account, so it gets the hero from the first paint.
+  const learner = (!!user && !choosing) || (!ready && signedInHere() && (!!readFollowedPath() || !!skipped));
   const firstName = user?.name.split(" ")[0];
   const [query, setQuery] = useState("");
   const [subject, setSubject] = useState("all");
@@ -68,7 +76,8 @@ export default function HomePage() {
   );
   return (
     <div className="page-stack">
-      <Onboarding paths={paths} categories={categories} />
+      {/* A newcomer meets what Sarvaikam is before a form: the hero, then the setup card (it used to come first,
+          with the headline about 1,000px down). A returning learner sees their progress first. */}
       {learner ? (
         <div>
           <h1 className="text-section-title font-semibold tracking-display">
@@ -109,9 +118,15 @@ export default function HomePage() {
           Read it like a story. Swipe through each section. Explain it out loud until it sticks.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3">
-          <Link to="/paths" className="btn">
-            Find a path
-          </Link>
+          {choosing ? (
+            <a href="#onboarding" className="btn">
+              Choose your path
+            </a>
+          ) : (
+            <Link to="/paths" className="btn">
+              Find a path
+            </Link>
+          )}
           <Link to="/practice" className="outline-btn">
             Practice
           </Link>
@@ -141,10 +156,17 @@ export default function HomePage() {
               loud until it sticks.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link className="btn" to="/paths">
-                Find your learning path
-                <Icon name="arrow" className="h-4 w-4" />
-              </Link>
+              {choosing ? (
+                <a className="btn" href="#onboarding">
+                  Choose your path
+                  <Icon name="arrow" className="h-4 w-4" />
+                </a>
+              ) : (
+                <Link className="btn" to="/paths">
+                  Find your learning path
+                  <Icon name="arrow" className="h-4 w-4" />
+                </Link>
+              )}
               <Link
                 className="outline-btn"
                 to="/practice"
@@ -268,6 +290,18 @@ export default function HomePage() {
       </section>
         </>
       )}
+      {/* While the session check runs, a device with no chosen path most likely belongs to a new account: hold the
+          card's space after the hero, so it doesn't push the page down when the account arrives. */}
+      {!ready && signedInHere() && !readFollowedPath() && !skipped ? (
+        <OnboardingPlaceholder />
+      ) : (
+        <Onboarding
+          paths={paths}
+          categories={categories}
+          failed={!!pathsError || !!error}
+          onSkip={() => setSkipped(readOnboardingSkipped())}
+        />
+      )}
 
       <Link
         to="/topics/forward-deployed-engineer"
@@ -286,13 +320,15 @@ export default function HomePage() {
             you will face with real customers. Eight lessons.
           </p>
         </div>
-        {/* For a returning learner, Continue is the one primary action on the screen (docs/patterns.md 7). */}
-        <span className={learner ? "outline-btn w-fit" : "btn w-fit"}>
+        {/* Secondary for everyone: a newcomer's one primary action is choosing a path, a learner's is Continue
+            (docs/patterns.md 7). */}
+        <span className="outline-btn w-fit">
           Start the course
           <Icon name="arrow" className="h-4 w-4" />
         </span>
       </Link>
 
+      {!choosing && (
       <section>
         <SectionHeading
           kicker="A DIRECTION, NOT A GUESS"
@@ -318,6 +354,7 @@ export default function HomePage() {
           <LoadState error={error || pathsError} retry={() => { retry(); retryPaths(); }} />
         )}
       </section>
+      )}
 
       <section className="grid overflow-hidden rounded-card border border-line bg-surface lg:grid-cols-[.9fr_1.1fr]">
         <div className="bg-accent-soft/50 p-7 sm:p-9">
