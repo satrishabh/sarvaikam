@@ -489,10 +489,12 @@ export default function LessonPage() {
         <h1 className="mt-5 text-section-title font-semibold tracking-display">
           {lesson.title}
         </h1>
+        {/* On phones this row was hidden whole, and "Swipe cards" (added to it later) could never be opened there,
+            though the deck is made for touch. Only the topic link is hidden now; "Lesson details" has it. */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
           <Link
             to={`/topics/${topicSlug}`}
-            className="text-caption font-medium text-accent"
+            className="text-caption font-medium text-accent max-lg:hidden"
           >
             {lesson.topicName}
           </Link>

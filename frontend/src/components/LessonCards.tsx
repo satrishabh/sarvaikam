@@ -222,12 +222,17 @@ export default function LessonCards({
           ))}
         </div>
         <div className="flex items-center justify-between gap-3">
-          <button className="btn-quiet" onClick={() => go(-1)} disabled={index === 0}>
+          <button className="btn-quiet" onClick={() => go(-1)} disabled={index === 0} aria-keyshortcuts="ArrowLeft">
             Back
           </button>
-          <p className="text-caption text-muted">Swipe right or up to continue</p>
+          {/* The hint names the input in hand: a swipe on a touch screen, the keys where there is a mouse and a
+              keyboard. The keys used to be listed only in Settings (docs/heuristic-evaluation.md, heuristic 7). */}
+          <p className="text-caption text-muted [@media(pointer:fine)]:hidden">Swipe right or up to continue</p>
+          <p className="hidden text-caption text-muted [@media(pointer:fine)]:block">
+            <kbd className="kbd">→</kbd> next · <kbd className="kbd">←</kbd> back · <kbd className="kbd">Esc</kbd> close
+          </p>
           {index < last ? (
-            <button className="btn" onClick={() => go(1)}>
+            <button className="btn" onClick={() => go(1)} aria-keyshortcuts="ArrowRight">
               Next
             </button>
           ) : (

@@ -145,6 +145,10 @@
   .btn-danger {
     @apply btn-quiet text-danger;
   }
+  /* A key on the keyboard, in running text or a list of shortcuts. */
+  .kbd {
+    @apply rounded-control border border-line bg-canvas px-1 font-mono text-caption text-ink;
+  }
   .outline-btn[aria-pressed="true"] {
     @apply text-accent;
   }
@@ -652,9 +656,6 @@ html[data-reader-theme] .reading-controls .outline-btn {
     top: calc(60px + env(safe-area-inset-top));
     z-index: 20;
     background: var(--reader-page);
-  }
-  .reader-article > .border-y {
-    display: none;
   }
   .reader-copy {
     margin-top: 24px;
