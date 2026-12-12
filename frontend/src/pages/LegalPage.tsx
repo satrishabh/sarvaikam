@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import BackLink from "../components/BackLink";
 
 type Kind = "privacy" | "terms" | "contact";
 
@@ -67,7 +68,8 @@ export default function LegalPage({ kind }: { kind: Kind }) {
   const { title, body } = copy[kind];
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-[720px] px-5 py-12 leading-reading sm:px-8">
-      <h1 className="text-headline font-semibold">{title}</h1>
+      <BackLink />
+      <h1 className="mt-4 text-headline font-semibold">{title}</h1>
       <div className="mt-6 space-y-4 text-body">{body}</div>
     </main>
   );

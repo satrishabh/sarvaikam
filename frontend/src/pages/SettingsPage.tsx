@@ -4,6 +4,7 @@ import { useAuth } from "../auth";
 import ReaderSettings from "../components/ReaderSettings";
 import useReaderPreferences from "../useReaderPreferences";
 import { confirmAction } from "../components/ConfirmDialog";
+import BackLink from "../components/BackLink";
 
 const shortcuts: [string, string][] = [
   ["→ or ↑", "Next section in the swipe deck"],
@@ -51,7 +52,8 @@ export default function SettingsPage() {
   return (
     <div className="page-stack">
       <header>
-        <p className="eyebrow">Settings</p>
+        <BackLink />
+        <p className="eyebrow mt-4">Settings</p>
         <h1 className="mt-2 text-headline font-semibold">Reading, shortcuts and account</h1>
         <p className="mt-2 text-muted">Changes apply straight away and follow your account when you are signed in.</p>
       </header>
