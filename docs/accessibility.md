@@ -105,7 +105,9 @@ How each criterion is known to hold:
   Titles and canonical URLs now ignore a trailing slash, topic pages set their own title, and the assistant is in
   the title map.
 - **2.5.3.** The logo, the reader's settings button, the five page-colour cards and the account link were named
-  differently from the words they show. A speech user saying "click White" got nothing. Each is now named by its
+  differently from the words they show. A speech user who said the words they saw, "click Sarvaikam Learn" or
+  "click My account", got nothing: those were named "Sarvaikam home" and "Your account". The page-colour cards'
+  names began with the visible label ("White page"), so they were a weaker mismatch. Each is now named by its
   visible words, and decorative "Aa" samples and initials are hidden from assistive tech.
 - **nginx.** `/design-system` was missing from the route list, so a direct visit got HTTP 404 with the page drawn
   on top. `tests/routes.test.cjs` now fails when an app route is missing from nginx.
