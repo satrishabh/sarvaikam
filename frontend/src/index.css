@@ -435,6 +435,13 @@ html[data-reader-theme] .reading-controls .outline-btn {
     /* Keeps a focused control above the floating bottom bar (WCAG 2.4.11). */
     scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom));
   }
+  /* Onboarding pins its action row above the tab bar, so a focused path card must clear both. The row reports its
+     own height, which grows when its buttons wrap (Onboarding.tsx). */
+  html:has(.onboarding-actions) {
+    scroll-padding-bottom: calc(
+      max(12px, env(safe-area-inset-bottom)) + 90px + var(--onboarding-actions-h, 72px)
+    );
+  }
   .app-shell {
     padding-bottom: calc(104px + env(safe-area-inset-bottom));
   }

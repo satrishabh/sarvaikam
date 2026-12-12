@@ -15,6 +15,22 @@ import {
 import Icon from "./Icon";
 
 /**
+ * Publishes the pinned action row's height as --onboarding-actions-h, so the page's scroll padding keeps a focused
+ * path card above the row however its buttons wrap (index.css). At 360px they wrap to two lines, and a fixed padding
+ * left the focused radio fully hidden behind the row.
+ */
+function publishRowHeight(row: HTMLDivElement | null) {
+  if (!row || typeof ResizeObserver === "undefined") return;
+  const root = document.documentElement.style;
+  const observer = new ResizeObserver(() => root.setProperty("--onboarding-actions-h", `${row.offsetHeight}px`));
+  observer.observe(row);
+  return () => {
+    observer.disconnect();
+    root.removeProperty("--onboarding-actions-h");
+  };
+}
+
+/**
  * First-run card for a signed-in learner: choose a path and a daily goal, save both to the account, and start
  * the path's first topic. "Skip for now" hides it on this device; the account can still choose later.
  */
@@ -81,7 +97,8 @@ export default function Onboarding({
                       <input
                         type="radio"
                         name="onboarding-path"
-                        className="mt-1"
+                        // Focus scrolls only this small radio into view; the margin brings the rest of its card up too.
+                        className="mt-1 scroll-mb-20"
                         checked={path === p.slug}
                         onChange={() => setPath(p.slug)}
                       />
@@ -99,8 +116,11 @@ export default function Onboarding({
             ))}
           </div>
         </fieldset>
-        <div className="space-y-7 lg:sticky lg:top-28">
-          <fieldset>
+        {/* Below lg the wrapper is display: contents, so the action row's containing block is the whole form and it can
+            stay pinned above the floating tab bar while the paths scroll. On a phone the list is about 1.5 screens long,
+            and without this Start learning and Skip for now were 1.8 to 2.2 screens down (docs/capstone-home.md). */}
+        <div className="space-y-7 max-lg:contents lg:sticky lg:top-28">
+          <fieldset className="max-lg:mt-7">
             <legend className="font-medium">2. How many lessons a day?</legend>
             <div className="mt-3 flex flex-wrap gap-3">
               {GOAL_OPTIONS.map((g) => (
@@ -119,7 +139,7 @@ export default function Onboarding({
               {error}
             </p>
           )}
-          <div className="flex flex-wrap items-center gap-3">
+          <div ref={publishRowHeight} className="onboarding-actions flex flex-wrap items-center gap-3 max-lg:sticky max-lg:bottom-[calc(max(12px,env(safe-area-inset-bottom))_+_70px)] max-sm:gap-2 max-lg:z-10 max-lg:-mx-6 max-lg:border-t max-lg:border-accent/20 max-lg:bg-accent-soft max-lg:px-6 max-lg:py-3 sm:max-lg:-mx-8 sm:max-lg:px-8">
             <button type="submit" className="btn" disabled={!path || saving}>
               {saving ? "Saving…" : "Start learning"}
               <Icon name="arrow" className="h-4 w-4" />
