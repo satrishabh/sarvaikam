@@ -502,7 +502,7 @@ call. Until then, every step below is verified locally with the site probe and s
 | Step | What | Status |
 | --- | --- | --- |
 | W1 | Honest basics: drafts hidden from search and dropped from the sitemap; "© 2026 Sarvaikam™" in the footer; the AIO card says where it really goes ("Sign in to AIO") | **Done 2026-12-13.** Probe: 0 axe failures, 0 overflow, 0 CSP errors, all 4 pages at 1440, 980, 390 and 320px |
-| W2 | The new header and footer on every page (3.3). The footer's small print is set at 0.58rem (about 9px); raise it to the caption size (13px) | Next |
+| W2 | The new header and footer on every page (3.3). The footer's small print is set at 0.58rem (about 9px); raise it to the caption size (13px) | **Done 2026-12-13.** Every page now has the header (Learn · AIO · About, **Start learning**) and the footer. Small print is 13px and footer links are 15px with 44px targets. On phones the navigation wraps to a second row instead of being hidden, as it was before. Until W4 and W5 add their pages, AIO and About point to the home page's sections and the footer lists only pages that exist. `website/check-site.mjs` (in CI as the `website` job) keeps the copies identical and checks links, anchors, titles, the Dockerfile and the sitemap. Probe: 0 problems |
 | W3 | Home reworked (3.4), with the proof line and a check that its numbers match Learn's catalogue. The AIO card is filled with Burgundy, which 1.7 reserves for the primary action and progress: make it Black, the brand fill | |
 | W4 | AIO page | Needs the founder's answer on access |
 | W5 | About page | Needs the founder's answers on the name and what to publish |

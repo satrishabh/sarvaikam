@@ -25,6 +25,16 @@ jobs:
       - run: npm run test:learning
       - run: npm run build
 
+  # The organisation site (website/): plain HTML with no build, so this checks what a build would catch.
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node website/check-site.mjs
+
   # Visual regression: renders the same pages from the base branch and this pull request on this one machine and
   # compares them pixel by pixel (frontend/scripts/design-audit/visual.cjs). It reports what changed in the job
   # summary and uploads before/after/diff images; it doesn't fail, because a visual change is often the point.

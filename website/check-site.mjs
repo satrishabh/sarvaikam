@@ -1,0 +1,64 @@
+// Checks the organisation site (docs/product.md, Part 3). No dependencies: node website/check-site.mjs
+// The site has no build step, so each page carries its own copy of the header and footer. This keeps them identical
+// and catches the mistakes a static site makes silently: a dead internal link, a page the Docker image doesn't copy,
+// a sitemap that lists a draft or misses a published page.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const read = (f) => fs.readFileSync(path.join(dir, f), "utf8");
+const pages = fs.readdirSync(dir).filter((f) => f.endsWith(".html")).sort();
+const problems = [];
+const fail = (page, msg) => problems.push(`${page}: ${msg}`);
+
+const block = (html, tag) => (html.match(new RegExp(`<${tag} class="site-${tag}">[\\s\\S]*?</${tag}>`)) || [""])[0]
+  .replace(/ aria-current="page"/g, "");
+const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+
+const home = read("index.html");
+const titles = new Map();
+for (const page of pages) {
+  const html = read(page);
+  for (const tag of ["header", "footer"]) {
+    if (!block(html, tag)) fail(page, `no site-${tag}`);
+    else if (block(html, tag) !== block(home, tag)) fail(page, `site-${tag} differs from index.html's`);
+  }
+  const h1s = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1s !== 1) fail(page, `${h1s} h1 elements, expected 1`);
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
+  if (!title) fail(page, "no title");
+  else if (titles.has(title)) fail(page, `same title as ${titles.get(title)}`);
+  else titles.set(title, page);
+  if (!/<link rel="canonical" href="https:\/\/sarvaikam\.com\//.test(html)) fail(page, "no canonical URL");
+  if (!/<a class="skip-link" href="#main">/.test(html) || !/<main id="main"/.test(html)) fail(page, "no skip link to #main");
+
+  // Internal links must reach a file that exists and, with a fragment, an id on that page.
+  for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+    if (/^(https?:|mailto:)/.test(href) || href === "#") continue;
+    const [file, frag] = href.split("#");
+    const target = file === "" ? page : file === "/" ? "index.html" : file.replace(/^\//, "");
+    if (!fs.existsSync(path.join(dir, target))) { fail(page, `link to missing ${href}`); continue; }
+    if (frag && target.endsWith(".html") && !ids(read(target)).has(frag)) fail(page, `link to missing anchor ${href}`);
+  }
+}
+
+// The Docker image copies files by name, so a new page must be added there too.
+const copied = (read("Dockerfile").match(/^COPY (.+) \/usr\/share\/nginx\/html\/$/m) || [, ""])[1].split(/\s+/);
+for (const page of pages) if (!copied.includes(page)) fail("Dockerfile", `does not copy ${page}`);
+
+// The sitemap lists exactly the pages that search engines may index.
+const listed = new Set([...read("sitemap.xml").matchAll(/<loc>https:\/\/sarvaikam\.com\/([^<]*)<\/loc>/g)]
+  .map((m) => m[1] || "index.html"));
+for (const page of pages) {
+  const noindex = /<meta name="robots" content="noindex/.test(read(page));
+  if (noindex && listed.has(page)) fail("sitemap.xml", `lists ${page}, which is noindex`);
+  if (!noindex && !listed.has(page)) fail("sitemap.xml", `misses ${page}`);
+}
+for (const page of listed) if (!pages.includes(page)) fail("sitemap.xml", `lists ${page}, which doesn't exist`);
+
+if (problems.length) {
+  console.error(problems.map((p) => `✗ ${p}`).join("\n"));
+  process.exit(1);
+}
+console.log(`✓ ${pages.length} pages: same header and footer, one h1, unique titles, links resolve, Dockerfile and sitemap match`);
