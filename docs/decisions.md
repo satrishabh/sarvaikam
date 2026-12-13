@@ -176,5 +176,6 @@ would also have worked.
 - **Also changed:** the reader's White and Dark pages, the favicon (the retired petal badge is gone), the app icons,
   the address-bar colour, the manifest and the offline page.
 - **Also changed here:** the brand sheet, `mark.svg`, `app-icon.svg` and `docs/product.md` 1.6, 1.7 and 1.10.
-- **Revisit when:** the website (`website/`) moves onto the tokens (product.md Part 3). Its pages load the
-  regenerated `tokens.css`, but `styles.css` still defines its own palette, so it looks the same until then.
+- **Website (2026-12-13, later):** `website/styles.css` now takes its colours from `tokens.css` too, with Archivo,
+  the title-case wordmark and the app icon as favicon (product.md 1.10, item 4). On its black section the accent
+  is the dark theme's rose, for the same reason as dark mode.

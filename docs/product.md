@@ -139,8 +139,8 @@ or add a shadow; put the mark on Burgundy or Gold; set the wordmark in another t
 stop after the name.
 
 **Retired:** the petal-and-star badge (`frontend/public/logo-mark.png`) and the lower-case "sarvaikam." wordmark.
-The app no longer uses the badge (its tab shows `favicon.svg`, the app icon); the website still uses the wordmark
-until Part 3.
+Neither the app nor the website uses them any more: both tabs show the app icon, and both headers show the Black
+mark with "Sarvaikam" in Archivo.
 
 ### 1.7 Colour
 
@@ -192,15 +192,18 @@ Sizes, line heights and letter spacing are in the tokens (`font.size`, `font.lin
 
 ### 1.10 Bringing the product in line
 
-Each is a small change. 1, 2 and the colour half of 6 were done on 2026-12-13 with the burgundy change.
+Each is a small change. 1, 2, 4 and the colour half of 6 were done on 2026-12-13 with the burgundy change.
 
 1. **Done.** App favicon: `favicon.svg` (the app icon) and a 64px PNG replace `logo-mark.png` in
    `frontend/index.html`; `icon-192.png` and `icon-512.png` are re-rendered as the Black square.
 2. **Done.** App address-bar colour: White (`#FFFFFF`) in light mode and `#0B0B0C` in dark, matching Canvas.
 3. App title: "Learn. Build. Prepare. | Sarvaikam" → "Sarvaikam Learn: learn trending tech, step by step".
-4. Website (`website/`): move to the tokens (its pages already load `tokens.css`, generated from them, but
-   `styles.css` defines its own palette), Archivo, the title-case wordmark and `app-icon.svg` as favicon. This is
-   Part 3's job.
+4. **Done.** Website (`website/`): `styles.css` takes its colours from `tokens.css` (Black, Burgundy, White; the
+   dark theme's rose on the black section, where Burgundy is 1.9:1), Archivo and IBM Plex Mono are served from
+   `website/fonts` (the CSP gained `font-src 'self'`), the wordmark is "Sarvaikam" in title case beside the Black
+   mark, and the favicon is `app-icon.svg`. The axe scan found 8 contrast failures on the home page before and
+   none after, on all four pages at 1440, 980, 390 and 320px. What the site says and which pages it has is still
+   Part 3.
 5. Headings: fold the `display` font stack into Archivo.
 6. Learn's static site (`satrishabh/learn`) has its own copy of this frontend and needs the same changes.
    Colours, favicon and icons are done there too; the title and the heading font are not.
