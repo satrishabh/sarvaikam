@@ -135,5 +135,3 @@ How each criterion is known to hold:
 - **Authoring:** alt text for lesson images, captions or transcripts for uploaded video, and `lang` on passages in
   another language.
 - **Sign-in session length** in the identity service (2.2.1).
-- **Contact route for the statement:** the accessibility statement is published at `/accessibility` (2026-12-13) and
-  sends people to the contact page, which has no address yet. The owner needs to add one.

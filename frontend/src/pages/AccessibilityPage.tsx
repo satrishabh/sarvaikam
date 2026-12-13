@@ -81,11 +81,11 @@ export default function AccessibilityPage() {
       <section aria-labelledby="access-report" className="space-y-3 text-body leading-reading">
         <h2 id="access-report" className="text-title font-semibold">Tell us about a barrier</h2>
         <p>
-          If something on the site is hard or impossible for you to use, please tell us through the{" "}
-          <Link className="link" to="/contact">
-            contact page
-          </Link>: what you were trying to do, the page, and the device or assistive
-          technology you use.
+          If something on the site is hard or impossible for you to use, please email{" "}
+          <a className="link" href="mailto:sarvaikam@gmail.com">
+            sarvaikam@gmail.com
+          </a>{" "}
+          with what you were trying to do, the page, and the device or assistive technology you use.
         </p>
         <p className="text-caption text-muted">Statement last reviewed on 13 December 2026.</p>
       </section>

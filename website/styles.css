@@ -29,6 +29,7 @@ a:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; border-
 .legal-page { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; line-height: 1.6; }
 .legal-page h1 { font-size: 2rem; }
 .legal-page h2 { font-size: 1.2rem; margin-top: 2rem; }
+.legal-page a { text-decoration: underline; text-underline-offset: .15em; }
 ::selection { color: var(--night); background: var(--lime); }
 
 .site-header {

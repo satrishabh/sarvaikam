@@ -56,9 +56,17 @@ const copy: Record<Kind, { title: string; body: ReactNode }> = {
     body: (
       <>
         <p>
-          <strong>Draft.</strong> The support contact has not been added yet.
+          Email{" "}
+          <a className="link" href="mailto:sarvaikam@gmail.com">
+            sarvaikam@gmail.com
+          </a>{" "}
+          with a question about Sarvaikam Learn, your account or your privacy, or to tell us about
+          something on the site you could not use.
         </p>
-        <p>[Support email to be added before publication]</p>
+        <p>
+          If something went wrong, say what you were trying to do, the page, and the device or
+          assistive technology you use.
+        </p>
       </>
     ),
   },
