@@ -10,7 +10,7 @@ partner who needs our logo. It has three parts. Each is designed and written one
 | --- | --- | --- |
 | 1. [Brand identity](#part-1--brand-identity) | Name, purpose, voice, logo, colour, type | **v1, 2026-12-13** |
 | 2. [Trademark](#part-2--trademark) | What to register, in which classes, and how to protect it | **v1, 2026-12-13**: a plan, not yet filed |
-| 3. Website | What sarvaikam.com is for, its pages, and how it carries the brand | After part 2 |
+| 3. [Website](#part-3--website) | What sarvaikam.com is for, its pages, and how it carries the brand | **v1 plan, 2026-12-13**: built step by step (3.9) |
 
 Where this document and the code disagree, the code's design tokens (`frontend/design-tokens.json`) are the source
 for exact values. This document says why they are what they are.
@@ -66,8 +66,8 @@ Brand architecture, as it stands:
 | Name | What it is | Where |
 | --- | --- | --- |
 | Sarvaikam | The organisation and the master brand | sarvaikam.com |
-| Sarvaikam Learn | Step-by-step learning paths, practice and interview preparation | learn.sarvaikam.com (static), app.sarvaikam.com (signed in) |
-| AIO by Sarvaikam | From a GitHub repository to running code: CI, security checks, Kubernetes deploys | linked from sarvaikam.com |
+| Sarvaikam Learn | Step-by-step learning paths, practice and interview preparation | learn.sarvaikam.com (static, free, no sign-up) |
+| AIO by Sarvaikam | From a GitHub repository to running code: CI, security checks, Kubernetes deploys | app.sarvaikam.com (sign-in; its page is titled "AIO Platform") |
 
 ### 1.3 Purpose, promise and lines
 
@@ -358,3 +358,154 @@ Checked 2026-12-13:
   [SARVAIKA PRIVATE LIMITED](https://www.quickcompany.in/company/sarvaika-private-limited).
 - Dates of use: this repository's git history; the domain's registration record (RDAP, Verisign).
 - Official search, not yet run: [IP India public search](https://tmrsearch.ipindia.gov.in/tmrpublicsearch/).
+
+---
+
+## Part 3 — Website
+
+Status: plan v1, 2026-12-13. The site is built in the steps listed in 3.9, one at a time; each step is measured and
+committed on its own.
+
+sarvaikam.com is the organisation's front door. The code is in `website/`: plain HTML and CSS served by nginx, no
+JavaScript, with its own Docker image (`website/README.md`).
+
+### 3.1 What we found
+
+**The live site is behind the code.** Checked on 2026-12-13:
+
+| Address | What it serves | Problem |
+| --- | --- | --- |
+| sarvaikam.com | The home page in the old purple theme, with the lower-case "sarvaikam." wordmark | The Part 1 restyle (commit 28f064f) is on an unmerged branch, so the public site still shows the retired identity. |
+| sarvaikam.com/privacy.html, /terms.html, /contact.html | 404 | The sitemap lists all three, so search engines are told about pages that don't exist. |
+| www.sarvaikam.com | A 301 redirect to sarvaikam.com | Correct. |
+| learn.sarvaikam.com | Sarvaikam Learn, titled "Learn. Build. Prepare. \| Sarvaikam" | The title is Part 1.10, item 3. |
+| app.sarvaikam.com | AIO's sign-in page, titled "AIO Platform" | The home page's "Explore AIO" sends a newcomer straight to a sign-in form, with nothing explaining AIO first. |
+
+**What the code says.** The home page has four parts: a hero with a preview of a real Terraform path, "Why we're
+here", "Start where you are" (two cards: Learn and AIO) and a closing call to action. The copy is good and already
+follows the voice in 1.5. What's missing or wrong:
+
+- **Nothing proves the claim.** The page never says how much there is to learn (50 topics, 354 lessons, 9
+  learning paths) or that Learn is free with no sign-up, which is the strongest reason to click.
+- **Decorative words compete with real ones.** "LEARN ↗ BY DOING", "REAL TOPIC REAL FIRST STEPS" and "LEARN MAKE
+  SHARE" are decoration. Screen readers skip two of them but read "REAL TOPIC REAL FIRST STEPS" aloud as content,
+  and all three compete visually with the heading. 1.5 says calm.
+- **No one is behind it.** There's no About page, no name, no place: nothing that tells a visitor or a partner
+  who runs Sarvaikam. For a new organisation that is the first trust question.
+- **The draft legal pages are open to search engines.** Privacy and Terms say "Draft — pending review" but are
+  marked `index, follow` (the audit flagged this in `docs/platform-blueprint.md`, 1.2).
+- **Name and trademark:** the footer reads "© 2026 SARVAIKAM" in capitals, and there's no ™ (2.7).
+- **No accessibility statement and no branded 404 page**, though the app has both.
+- **No share image.** Links shared on WhatsApp, LinkedIn or X show no picture.
+
+**What is already right:** the page is light (94 KB before compression, fonts included, and no JavaScript), it has
+a strict Content Security Policy, the axe scan passes at four widths (1.10, item 4), and www redirects to the bare
+domain.
+
+### 3.2 What the site is for
+
+In order of importance:
+
+1. **Say what Sarvaikam is within five seconds:** the tagline, one sentence, two products.
+2. **Send people to Learn.** Most visitors are newcomers (1.4), and Learn is free and open. That makes "Start
+   learning" the one primary action on every page.
+3. **Explain AIO before asking for a sign-in.**
+4. **Earn trust:** who runs it, how to reach them, what happens to your data, how accessible it is.
+5. **Be the brand's public record:** the name used consistently with ™, dated (2.3), plus a brand page for anyone
+   who needs our logo.
+
+**How we'll know it works** (once analytics exists, 3.7): the share of visitors who go on to Learn, measured as
+sarvaikam.com in Learn's referrers; a largest contentful paint under 1.5 s on a mid-range phone; zero axe failures.
+
+### 3.3 Site map
+
+| Page | Address | Purpose | Status |
+| --- | --- | --- | --- |
+| Home | `/` | Jobs 1–3 | Exists; reworked in W3 |
+| AIO | `/aio.html` | What AIO does, who it's for, how to get access; then the sign-in link | New (W4) |
+| About | `/about.html` | Purpose, the name and its meaning (1.2), who runs Sarvaikam, contact | New (W5) |
+| Accessibility | `/accessibility.html` | WCAG 2.2 AA statement for this site, known gaps, how to report | New (W6) |
+| Brand | `/brand.html` | Logo downloads, colours, how to write the name: Part 1 for outsiders | New (W6) |
+| Contact | `/contact.html` | sarvaikam@gmail.com and what to include | Exists |
+| Privacy, Terms | `/privacy.html`, `/terms.html` | Legal | Exist as drafts; hidden from search until reviewed (W1) |
+| Not found | `/404.html` | A branded 404 with a way back | New (W6) |
+
+Learn stays at learn.sarvaikam.com and AIO's product at app.sarvaikam.com. The organisation site links to them and
+doesn't copy them.
+
+**Navigation:** Learn · AIO · About, plus one button: **Start learning** (→ learn.sarvaikam.com).
+**Footer:** the purpose line; Learn, AIO, About, Accessibility, Brand, Privacy, Terms, Contact; "© 2026 Sarvaikam™".
+
+### 3.4 Home, section by section
+
+| # | Section | Says | Changes from today |
+| --- | --- | --- | --- |
+| 1 | Hero | Heading "Technology, in more hands." Lead: "We make it easier to learn technology and put it to use, from a first question to a skill you can practise and a project you can ship." Primary button **Start learning, free** (Learn). Secondary link "How AIO works" (`/aio.html`). Beside it, the existing preview of a real Terraform path. | The button names the benefit ("free"). The decorative stickers and the "LEARN MAKE SHARE" strip are removed. |
+| 2 | Proof | "50 topics · 354 lessons · 9 learning paths · Free, no sign-up" | New. The numbers come from Learn's catalogue and are checked by a script (W3), so they can't go stale. |
+| 3 | Two ways in | The two cards as today, Learn ("Turn questions into skills.") and AIO ("From GitHub to running code."). Learn's card names three real paths: Java and Spring, Gen AI Engineering, Cloud Platform Engineering. | AIO's link goes to `/aio.html`, not the sign-in. |
+| 4 | Why we're here | The purpose paragraph, shortened to three sentences | Shorter. Moved below the products: people come to find out what this is, then why. |
+| 5 | Closing | "Bring your curiosity. We'll make room for the rest." with **Start learning, free** | The button label matches the hero's. |
+
+### 3.5 The other pages
+
+- **AIO:** what it does in three steps (connect a GitHub repository → builds, security checks → deploy to
+  Kubernetes), who it's for, and whether it is open, by invitation or in preview (*founder to decide*). Then
+  **Sign in to AIO** (app.sarvaikam.com). The one screenshot is a real AIO screen.
+- **About:** the purpose; the name (*sarva* + *ekam*, once confirmed, 1.2); who runs Sarvaikam (*founder to decide
+  what to publish: a name, a city, a company name*); contact. Short: one screen.
+- **Accessibility:** modelled on the app's statement: the standard (WCAG 2.2 AA), how we tested (axe at four
+  widths, keyboard, a screen reader), known gaps, and how to report a problem. Dated.
+- **Brand:** the logo files from `docs/brand/`, the six colours, the two typefaces, how to write the name, and the
+  "don't" list from 1.6. Every download is SVG.
+- **404:** "This page isn't here." plus links to Home and Learn. nginx's `error_page 404` points at it.
+
+### 3.6 Rules for every page
+
+- **No JavaScript.** Everything works with HTML and CSS. The CSP stays `default-src 'none'`, with only what each
+  feature in 3.7 needs added.
+- **Weight:** under 150 KB per page before compression, fonts included. Today the home page is 94 KB.
+- **Fonts:** Archivo and IBM Plex Mono, served from `/fonts`, never from a third-party font service.
+- **Accessibility:** WCAG 2.2 AA. Zero axe failures at 1440, 980, 390 and 320px. No horizontal scrolling at
+  320px. Every page has a skip link and one `h1`.
+- **Search and sharing:** a unique title ("Page — Sarvaikam"), description and canonical URL for every page; a
+  1200×630 share image built from the brand sheet; `Organization` structured data on Home (a JSON-LD data block, which
+  the CSP doesn't block because it isn't run); the sitemap lists only published pages; drafts carry `noindex`.
+- **Words:** the voice in 1.5. "Sarvaikam™" on its first mention on Home and in the footer; never ® until registered
+  (2.7).
+
+### 3.7 Analytics
+
+Today the site has none, and the privacy page says so. The plan is Cloudflare Web Analytics, once sarvaikam.com's
+DNS moves to Cloudflare (decided 2026-12-12, not yet done). It sets no cookies and collects no personal data. Turning
+it on needs three changes in the same step:
+
+1. **CSP:** allow its script and its reporting endpoint: `script-src https://static.cloudflareinsights.com;
+   connect-src https://cloudflareinsights.com`. Without these, the strict policy silently blocks it.
+2. **Privacy page:** replace "runs no analytics scripts" with what Cloudflare Web Analytics collects.
+3. **The "no JavaScript" rule** gets one written exception: this script, which runs after the page has loaded.
+
+### 3.8 Hosting and domains
+
+| Address | Served by | Keep |
+| --- | --- | --- |
+| sarvaikam.com | This site's image (the `sarvaikam-home` project on AIO) | Yes. The home of the brand. |
+| www.sarvaikam.com | A 301 redirect to sarvaikam.com | Yes |
+| learn.sarvaikam.com | GitHub Pages | Yes |
+| app.sarvaikam.com | AIO | Yes |
+
+A change reaches the public site only once it is merged to the branch that AIO deploys. Today the Part 1 restyle is
+in the stacked pull requests #23 and #24, which is why the live site is out of date. Merging them is the founder's
+call. Until then, every step below is verified locally with the site probe and shipped when the stack merges.
+
+### 3.9 Build plan
+
+| Step | What | Status |
+| --- | --- | --- |
+| W1 | Honest basics: drafts hidden from search and dropped from the sitemap; "© 2026 Sarvaikam™" in the footer; the AIO card says where it really goes | Next |
+| W2 | The new header and footer on every page (3.3) | |
+| W3 | Home reworked (3.4), with the proof line and a check that its numbers match Learn's catalogue | |
+| W4 | AIO page | Needs the founder's answer on access |
+| W5 | About page | Needs the founder's answers on the name and what to publish |
+| W6 | Accessibility, Brand and 404 pages | |
+| W7 | Share image, structured data, per-page metadata | |
+| W8 | Analytics (3.7) | After the DNS move |
