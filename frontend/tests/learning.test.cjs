@@ -8,6 +8,7 @@ const {
   topicState,
   groupedLessons,
   orderedLessons,
+  pathsByGoal,
 } = require("../../.cache/learning-tests/learning.js");
 
 test("levels preserve lessons and sequence while keeping deep dives optional", () => {
@@ -238,4 +239,18 @@ test("onboarding shows once per account until a path is chosen or it is skipped 
   assert.equal(needsOnboarding(fresh, "u1"), false, "skipped here");
   assert.equal(needsOnboarding(fresh, "someone-else"), true, "another account skipped");
   assert.equal(needsOnboarding({ id: "u1", learningPreferences: { path: "gen-ai", dailyGoal: 3 } }, ""), false);
+});
+
+test("paths group by goal in first-appearance order, and paths without a goal share one unnamed group", () => {
+  const paths = [
+    { slug: "gen-ai", goal: "Build with AI" },
+    { slug: "cloud", goal: "Ship and run systems" },
+    { slug: "ai-ml", goal: "Build with AI" },
+    { slug: "old-a" },
+    { slug: "old-b", goal: "  " },
+  ];
+  assert.deepEqual(
+    pathsByGoal(paths).map(([goal, group]) => [goal, group.map((p) => p.slug)]),
+    [["Build with AI", ["gen-ai", "ai-ml"]], ["Ship and run systems", ["cloud"]], ["", ["old-a", "old-b"]]],
+  );
 });

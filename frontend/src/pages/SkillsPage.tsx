@@ -4,6 +4,8 @@ import SkillMap, { useSkills } from "../components/SkillMap";
 import Icon from "../components/Icon";
 import { LoadState } from "../components/LearningUI";
 import useCatalogue from "../useCatalogue";
+import { useAuth } from "../auth";
+import { signedInHere } from "../sessionSync";
 
 export default function SkillsPage() {
   const { categories, error, retry } = useCatalogue();
@@ -15,6 +17,11 @@ export default function SkillsPage() {
     progressLoading,
     reloadProgress,
   } = useSkills(categories ?? []);
+  const { ready } = useAuth();
+  // Until the session check finishes, a learner signed in on this device gets the stats placeholder, not a sign-in
+  // prompt that vanishes (and moves the map up) a moment later. Anyone else sees the prompt straight away, as before.
+  const [returning] = useState(() => signedInHere());
+  const expectStats = signedIn || (!ready && returning);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const shown = useMemo(
@@ -47,6 +54,8 @@ export default function SkillsPage() {
         })),
     [skills, query, filter],
   );
+  // shown is grouped by subject; the announcement counts the topics inside.
+  const shownTopics = shown.reduce((n, subject) => n + subject.topics.length, 0);
   const done = skills.reduce((n, s) => n + s.done, 0);
   const total = skills.reduce((n, s) => n + s.total, 0);
   const active = skills
@@ -63,12 +72,12 @@ export default function SkillsPage() {
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
           <p className="eyebrow">YOUR SKILL WORKSPACE</p>
-          <h1 className="mt-4 text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-tight tracking-tightest">
+          <h1 className="mt-4 text-page-title font-semibold tracking-display">
             Progress you can
             <br />
             actually use.
           </h1>
-          <p className="mt-4 text-lg text-muted">
+          <p className="page-lead mt-4 text-body text-muted">
             Every subject, every topic, and a clear way forward. Pick up where
             you left off or choose something new.
           </p>
@@ -78,19 +87,30 @@ export default function SkillsPage() {
           <Icon name="arrow" className="h-4 w-4" />
         </Link>
       </header>
-      {!signedIn && (
+      {!expectStats && (
         <div className="surface flex flex-wrap items-center justify-between gap-5 p-6">
           <div>
             <h2 className="font-semibold">
               This is your map of the learning library.
             </h2>
-            <p className="mt-1 text-sm text-muted">
+            <p className="mt-1 text-callout text-muted">
               Sign in to see your own completed lessons and topics in progress.
             </p>
           </div>
           <Link className="btn" to="/login">
             Sign in to save progress
           </Link>
+        </div>
+      )}
+      {expectStats && progressLoading && (
+        <div aria-hidden="true" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((n) => (
+            <div key={n} className="surface p-5">
+              <div className="skeleton h-4 w-3/4" />
+              <div className="skeleton mt-3 h-8 w-12" />
+              <div className="skeleton mt-2 h-4 w-2/3" />
+            </div>
+          ))}
         </div>
       )}
       {signedIn && !progressError && !progressLoading && (
@@ -128,18 +148,18 @@ export default function SkillsPage() {
             },
           ].map((stat) => (
             <div key={stat.label} className="surface p-5">
-              <p className="text-xs font-medium text-muted">{stat.label}</p>
-              <p className="mt-3 text-3xl font-semibold tabular-nums tracking-tight">
+              <p className="text-caption font-medium text-muted">{stat.label}</p>
+              <p className="mt-3 text-headline font-semibold tabular-nums tracking-heading">
                 {stat.value}
               </p>
-              <p className="mt-2 text-xs text-muted">{stat.detail}</p>
+              <p className="mt-2 text-caption text-muted">{stat.detail}</p>
             </div>
           ))}
         </section>
       )}
       {progressError && (
         <div role="alert" className="surface p-6">
-          <p className="text-sm text-muted">{progressError}</p>
+          <p className="text-callout text-muted">{progressError}</p>
           <button className="outline-btn mt-4" onClick={reloadProgress}>
             Reload saved progress
           </button>
@@ -149,10 +169,10 @@ export default function SkillsPage() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">SUBJECTS & TOPICS</p>
-            <h2 className="mt-2 text-2xl font-semibold">
+            <h2 className="mt-2 text-title font-semibold">
               Your next step is on the map.
             </h2>
-            <p className="mt-2 text-sm text-muted">
+            <p className="mt-2 text-callout text-muted">
               Completion tracks lessons you marked done. It is not a skill
               assessment.
             </p>
@@ -194,12 +214,19 @@ export default function SkillsPage() {
             ))}
           </div>
         )}
+        {/* Announced as the list filters, so screen reader users hear what the search found (as on the home page). */}
+        {categories && !progressLoading && !progressError && (
+          <p role="status" className="mb-5 text-caption text-muted">
+            {shownTopics} {shownTopics === 1 ? "topic" : "topics"}
+            {query.trim() ? ` matching “${query.trim()}”` : " on your map"}
+          </p>
+        )}
         {!categories ? (
           <LoadState error={error} retry={retry} />
         ) : progressLoading ? (
           <LoadState />
         ) : progressError ? (
-          <p className="surface p-6 text-sm text-muted">
+          <p className="surface p-6 text-callout text-muted">
             Reload your progress to see your map accurately.
           </p>
         ) : shown.length ? (
@@ -207,14 +234,14 @@ export default function SkillsPage() {
         ) : (
           <div className="surface p-10 text-center">
             <Icon name="chart" className="mx-auto h-8 w-8 text-accent" />
-            <h3 className="mt-4 text-xl font-semibold">
+            <h3 className="mt-4 text-title font-semibold">
               {filter === "complete"
                 ? "Your first finished topic is ahead."
                 : filter === "active"
                   ? "Ready to start a topic?"
                   : "No topics match this view."}
             </h3>
-            <p className="mt-2 text-sm text-muted">
+            <p className="mt-2 text-callout text-muted">
               {filter === "active" || filter === "complete"
                 ? "Choose a path and mark your first lesson complete to start shaping your map."
                 : "Try a different search or show all topics."}

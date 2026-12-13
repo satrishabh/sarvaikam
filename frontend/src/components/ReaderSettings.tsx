@@ -67,7 +67,6 @@ export default function ReaderSettings({
                 className="reader-option theme-swatch"
                 disabled={!available}
                 aria-pressed={value.theme === item.value}
-                aria-label={`${item.label} page${available ? "" : ", sign in to unlock"}`}
                 style={
                   {
                     "--swatch-page": item.page,
@@ -79,7 +78,8 @@ export default function ReaderSettings({
                 <span className="theme-swatch-sample" aria-hidden="true">
                   Aa
                 </span>
-                <span className="theme-swatch-label">{item.label}</span>
+                {/* Named by what it shows, so a speech user can say "White" (WCAG 2.5.3); the comma is a pause. */}
+                <span className="theme-swatch-label">{item.label}<span className="sr-only">,</span></span>
                 <span className="theme-swatch-note">
                   {available ? item.note : "Sign in to unlock"}
                 </span>
@@ -103,7 +103,7 @@ export default function ReaderSettings({
           ))}
         </div>
       </fieldset>
-      <p role="status" className="text-sm text-muted">
+      <p role="status" className="text-callout text-muted">
         {!saved
           ? "Preferences apply for this visit. This browser could not save them."
           : !signedIn

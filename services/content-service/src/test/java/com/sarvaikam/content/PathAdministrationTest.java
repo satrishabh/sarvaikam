@@ -21,7 +21,7 @@ class PathAdministrationTest {
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("admin", "", List.of(new SimpleGrantedAuthority("content.manage"))));
     }
     PathRequest request(List<String> topics) {
-        return new PathRequest("gen-ai", "Gen AI", "Build applications", "Description", "spark", "violet", 1, topics, List.of("Build a project"));
+        return new PathRequest("gen-ai", "Gen AI", "Build applications", "Build with AI", "Description", "spark", "violet", 1, topics, List.of("Build a project"));
     }
     @Test void aUserWithoutPermissionCannotChangeThePath() {
         assertThrows(ResponseStatusException.class, () -> controller.save(request(List.of("python"))));
@@ -43,7 +43,7 @@ class PathAdministrationTest {
         when(db.queryForObject(anyString(), eq(Boolean.class), anyString())).thenReturn(true);
         controller.save(request(List.of("llms", "python")));
         var order = inOrder(db);
-        order.verify(db).update(contains("INSERT INTO learning_paths"), eq("gen-ai"), eq("Gen AI"), eq("Build applications"), eq("Description"), eq("spark"), eq("violet"), eq(1));
+        order.verify(db).update(contains("INSERT INTO learning_paths"), eq("gen-ai"), eq("Gen AI"), eq("Build applications"), eq("Build with AI"), eq("Description"), eq("spark"), eq("violet"), eq(1));
         order.verify(db).update(contains("DELETE FROM learning_path_topics"), eq("gen-ai"));
         order.verify(db).update(contains("DELETE FROM learning_path_outcomes"), eq("gen-ai"));
         order.verify(db).update(contains("INSERT INTO learning_path_topics"), eq("gen-ai"), eq("llms"), eq(1));

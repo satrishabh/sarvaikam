@@ -4,6 +4,7 @@ import { api, Category, ProgressItem } from "../api";
 import { useAuth } from "../auth";
 import { weekCountByTopic } from "../engagement";
 import { progressPercent, topicState } from "../learning";
+import { markerClass, markerState } from "../progressMarker";
 import { ProgressBar } from "./LearningUI";
 import Icon from "./Icon";
 
@@ -128,20 +129,20 @@ function SubjectCard({
           <Icon name={icon} className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="text-base font-semibold leading-snug">
+          <h3 className="text-body font-semibold leading-heading">
             {subject.name}
           </h3>
-          <p className="mt-0.5 text-xs text-muted">
+          <p className="mt-0.5 text-caption text-muted">
             {subject.topics.length} {subject.topics.length === 1 ? "topic" : "topics"} · {subject.total} {subject.total === 1 ? "lesson" : "lessons"}
           </p>
         </div>
         {signedIn && (
-          <span className="text-xl font-semibold tabular-nums">{percent}%</span>
+          <span className="text-title font-semibold tabular-nums">{percent}%</span>
         )}
       </div>
       {signedIn ? (
         <div className="mt-5">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-caption text-muted">
             <span>
               {subject.done} of {subject.total} lessons complete
             </span>
@@ -154,7 +155,7 @@ function SubjectCard({
           />
         </div>
       ) : (
-        <p className="mt-5 rounded-lg bg-canvas px-3 py-2 text-xs text-muted">
+        <p className="mt-5 rounded-control bg-canvas px-3 py-2 text-caption text-muted">
           Explore a topic below. Sign in to save your progress.
         </p>
       )}
@@ -166,7 +167,7 @@ function SubjectCard({
               className="group flex min-h-[72px] items-center gap-3 py-3"
             >
               <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${t.done === t.total && t.total > 0 ? "border-accent bg-accent text-white" : t.done > 0 ? "border-accent bg-accent-soft text-accent" : "border-line text-muted"}`}
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${markerClass(markerState(t.done, t.total, false))}`}
               >
                 {t.done === t.total && t.total > 0 ? (
                   <Icon name="check" className="h-3.5 w-3.5" />
@@ -178,10 +179,10 @@ function SubjectCard({
                 )}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium group-hover:text-accent">
+                <span className="block text-callout font-medium group-hover:text-accent">
                   {t.name}
                 </span>
-                <span className="mt-0.5 block text-xs text-muted">
+                <span className="mt-0.5 block text-caption text-muted">
                   {signedIn
                     ? `${topicState(t.done, t.total)} · ${t.done}/${t.total} lessons`
                     : `${t.total} lessons`}
@@ -194,7 +195,7 @@ function SubjectCard({
       </ul>
       {subject.topics.length > 2 && (
         <button
-          className="mt-2 min-h-11 w-full rounded-lg border border-line text-xs font-semibold hover:bg-canvas"
+          className="mt-2 min-h-11 w-full rounded-control border border-line text-caption font-semibold hover:bg-canvas"
           aria-expanded={expanded}
           aria-controls={`subject-${subject.slug}`}
           onClick={() => setExpanded(!expanded)}
@@ -228,7 +229,7 @@ export default function SkillMap({
   if (!shown.length)
     return (
       <div className="surface p-8">
-        <h3 className="text-lg font-semibold">
+        <h3 className="text-body font-semibold">
           Your map starts with one topic.
         </h3>
         <p className="mt-2 text-muted">

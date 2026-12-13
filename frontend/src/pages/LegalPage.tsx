@@ -30,7 +30,7 @@ const copy: Record<Kind, { title: string; body: ReactNode }> = {
         <p>[How long each record is kept, and how to delete it, to be added before publication.]</p>
         <h2>Contact</h2>
         <p>
-          Questions about this policy: <Link to="/contact">contact page</Link>.
+          Questions about this policy: <Link className="link" to="/contact">contact page</Link>.
         </p>
       </>
     ),
@@ -45,7 +45,7 @@ const copy: Record<Kind, { title: string; body: ReactNode }> = {
         </p>
         <h2>Contact</h2>
         <p>
-          See the <Link to="/contact">contact page</Link>.
+          See the <Link className="link" to="/contact">contact page</Link>.
         </p>
       </>
     ),
@@ -66,9 +66,9 @@ const copy: Record<Kind, { title: string; body: ReactNode }> = {
 export default function LegalPage({ kind }: { kind: Kind }) {
   const { title, body } = copy[kind];
   return (
-    <main id="main" tabIndex={-1} className="mx-auto max-w-[720px] px-5 py-12 leading-relaxed sm:px-8">
-      <h1 className="text-3xl font-semibold">{title}</h1>
-      <div className="mt-6 space-y-4 text-base">{body}</div>
+    <main id="main" tabIndex={-1} className="mx-auto max-w-[720px] px-5 py-12 leading-reading sm:px-8">
+      <h1 className="text-headline font-semibold">{title}</h1>
+      <div className="mt-6 space-y-4 text-body">{body}</div>
     </main>
   );
 }

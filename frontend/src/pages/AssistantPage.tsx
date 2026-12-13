@@ -43,8 +43,8 @@ export default function AssistantPage() {
   const next = `/assistant${target ? `?lesson=${target.topic}/${target.slug}` : ""}`;
   return (
     <section className="mx-auto max-w-3xl">
-      <p className="text-sm font-medium text-muted">Ask Claude</p>
-      <h1 className="mt-2 text-3xl font-semibold">{lesson?.title ?? "Ask about a lesson"}</h1>
+      <p className="eyebrow">Ask Claude</p>
+      <h1 className="mt-2 text-headline font-semibold">{lesson?.title ?? "Ask about a lesson"}</h1>
       {target && (
         <p className="mt-3">
           <a className="link" href={target.page}>Back to the lesson on Learn</a>

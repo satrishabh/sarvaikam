@@ -21,8 +21,8 @@ public class PathLoader implements ApplicationRunner {
         try (var in = new ClassPathResource("engineering-paths.json").getInputStream()) {
             for (var path : mapper.readValue(in, PathView[].class)) {
                 // Database edits remain authoritative after the initial insertion.
-                int added = db.update("INSERT INTO learning_paths(slug, name, subtitle, description, icon, tone, priority) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING",
-                    path.slug(), path.name(), path.subtitle(), path.description(), path.icon(), path.tone(), path.priority());
+                int added = db.update("INSERT INTO learning_paths(slug, name, subtitle, goal, description, icon, tone, priority) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING",
+                    path.slug(), path.name(), path.subtitle(), path.goal(), path.description(), path.icon(), path.tone(), path.priority());
                 if (added == 0) continue;
                 int position = 0;
                 for (var topic : path.topics()) db.update("INSERT INTO learning_path_topics(path_slug, topic_slug, position) VALUES (?, ?, ?)", path.slug(), topic, ++position);

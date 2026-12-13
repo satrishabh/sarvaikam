@@ -5,6 +5,7 @@ import { can } from "./api";
 import { goalStore } from "./engagement";
 import { followPath } from "./learning";
 import { applyPageMeta, defaultDescription } from "./seo";
+import { inMoreSheet, navCurrent } from "./navigation";
 import Icon from "./components/Icon";
 import MobileSheet from "./components/MobileSheet";
 import HomePage from "./pages/HomePage";
@@ -17,6 +18,7 @@ const SkillsPage = lazy(() => import("./pages/SkillsPage"));
 const TopicPage = lazy(() => import("./pages/TopicPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+const DesignSystemPage = lazy(() => import("./pages/DesignSystemPage"));
 const BusinessAccessPage = lazy(() =>
   import("./pages/ProfilePage").then((module) => ({
     default: module.BusinessAccessPage,
@@ -32,7 +34,7 @@ const AssistantPage = lazy(() => import("./pages/AssistantPage"));
 const SITE_DESCRIPTION = defaultDescription();
 
 const navigation = [
-  { to: "/", name: "Overview", icon: "book" },
+  { to: "/", name: "Home", icon: "book" },
   { to: "/paths", name: "Learning paths", icon: "layers" },
   { to: "/reels", name: "Reels", icon: "play" },
   { to: "/interview-prep", name: "Interview prep", icon: "target" },
@@ -91,6 +93,8 @@ export default function App() {
   }, []);
   // Title, canonical URL and share metadata follow the path only: jumping to a #section keeps a lesson's own.
   useEffect(() => {
+    // "/paths/" renders the same page as "/paths", so it gets the same title and canonical URL (WCAG 2.4.2).
+    const path = location.pathname.replace(/(.)\/+$/, "$1");
     const title =
       (
         {
@@ -103,17 +107,19 @@ export default function App() {
           "/privacy": "Privacy",
           "/terms": "Terms",
           "/contact": "Contact",
+          "/design-system": "Design system",
           "/profile": "Your profile",
           "/profile/business": "Business access",
           "/login": "Sign in",
           "/admin": "Content studio",
           "/admin/users": "Profile management",
+          "/assistant": "Ask Claude",
         } as Record<string, string>
-      )[location.pathname] ?? "Learn";
+      )[path] ?? "Learn";
     document.title = `${title} | Sarvaikam`;
     // One canonical URL per page (no query or hash), so shared and tracked links don't split search ranking.
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const url = new URL(location.pathname, window.location.origin).href;
+    const url = new URL(path, window.location.origin).href;
     if (canonical) canonical.href = url;
     // Site defaults; a page with its own content (a lesson) replaces them once it has loaded.
     applyPageMeta({ title: document.title, description: SITE_DESCRIPTION, url, structuredData: null });
@@ -190,15 +196,15 @@ export default function App() {
   const links = (
     <>
       {navigation.map((item) => (
-        <NavLink
+        <Link
           key={item.to}
-          end={item.to === "/"}
           to={item.to}
+          aria-current={navCurrent(location.pathname, item.to)}
           className="workspace-nav"
         >
           <Icon name={item.icon} className="h-4 w-4" />
           {item.name}
-        </NavLink>
+        </Link>
       ))}
       {can(user, "content.manage") && (
         <NavLink to="/admin" end className="workspace-nav">
@@ -226,16 +232,16 @@ export default function App() {
         <div className="app-header-inner mx-auto flex min-h-[76px] max-w-[1240px] items-center gap-5 px-5 sm:px-8">
           <Link
             to="/"
-            aria-label="Sarvaikam home"
-            className="mr-auto flex shrink-0 items-center gap-2.5 lg:mr-3"
+            aria-label="Sarvaikam Learn, home"
+            className="mr-auto flex min-h-11 shrink-0 items-center gap-3 lg:mr-3"
           >
             <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className="h-8 w-8 text-brand">
               <path d="M7 25 17 7l5 9-7 12H7Zm13 6 9-15 5 9-4 6H20Z" fill="currentColor" />
               <circle cx="30" cy="8" r="3" fill="currentColor" />
             </svg>
-            <span className="flex items-baseline gap-1.5 text-xl font-semibold tracking-tight">
-              Sarvaikam
-              <span className="text-xs font-medium text-muted">Learn</span>
+            <span className="flex items-baseline gap-2 text-title font-semibold tracking-heading">
+              Sarvaikam{" "}
+              <span className="text-caption font-medium text-muted">Learn</span>
             </span>
           </Link>
           <nav
@@ -256,20 +262,20 @@ export default function App() {
               <NavLink
                 to="/profile"
                 className="workspace-nav"
-                aria-label="Your account"
+                aria-label="My account"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-accent">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-accent" aria-hidden="true">
                   {user.name.charAt(0).toUpperCase()}
                 </span>
                 <span className="hidden sm:inline">My account</span>
               </NavLink>
             ) : (
-              <Link to="/login" className="btn px-4">
+              <Link to="/login" className="btn">
                 Sign in
               </Link>
             )}
             <button
-              className={`btn-quiet px-2 lg:hidden ${isReader ? "" : "hidden"}`}
+              className={`btn-quiet btn-icon lg:hidden ${isReader ? "" : "hidden"}`}
               aria-label={open ? "Close navigation" : "Open navigation"}
               aria-expanded={open}
               aria-controls="mobile-nav"
@@ -287,7 +293,7 @@ export default function App() {
         title="Your learning workspace"
         onClose={() => setOpen(false)}
       >
-        <p className="mb-5 text-sm text-muted">
+        <p className="mb-5 text-callout text-muted">
           {user
             ? `Signed in as ${user.name}`
             : "Learn at your pace. Sign in to save progress."}
@@ -307,7 +313,7 @@ export default function App() {
             Settings
           </NavLink>
         </nav>
-        <div className="mt-6 border-t border-line pt-5 text-sm">
+        <div className="mt-6 border-t border-line pt-5 text-callout">
           <p className="font-semibold">Learning details</p>
           <p className="mt-2 text-muted">
             Your lesson completion is saved to your account. Practice drafts
@@ -330,12 +336,12 @@ export default function App() {
         id="main-content"
         ref={mainRef}
         tabIndex={-1}
-        className="app-main outline-none mx-auto w-full max-w-[1240px] flex-1 px-5 py-9 sm:px-8 sm:py-12"
+        className={"app-main outline-none mx-auto w-full max-w-[1240px] flex-1 px-5 py-9 sm:px-8 sm:py-12" /* allow-no-outline: the skip link focuses main from code; it is never a Tab stop */}
       >
         <Suspense
           fallback={
             <div role="status" className="space-y-5 py-8">
-              <p className="text-sm text-muted">Loading your workspace…</p>
+              <p className="text-callout text-muted">Loading your workspace…</p>
               <div className="skeleton h-12 w-2/3" />
               <div className="skeleton h-48" />
             </div>
@@ -358,6 +364,7 @@ export default function App() {
             <Route path="/assistant" element={<AssistantPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/design-system" element={<DesignSystemPage />} />
             <Route path="/profile/business" element={<BusinessAccessPage />} />
             <Route path="/admin/users" element={<UsersPage />} />
             <Route path="/privacy" element={<LegalPage kind="privacy" />} />
@@ -382,16 +389,7 @@ export default function App() {
             <Link
               key={item.to}
               to={item.to}
-              aria-current={
-                (
-                  item.to === "/interview-prep"
-                    ? location.pathname === item.to ||
-                      location.pathname === "/practice"
-                    : location.pathname === item.to
-                )
-                  ? "page"
-                  : undefined
-              }
+              aria-current={navCurrent(location.pathname, item.to)}
             >
               <Icon name={item.icon} className="h-5 w-5" />
               <span>{item.label}</span>
@@ -401,6 +399,7 @@ export default function App() {
             onClick={() => setOpen(true)}
             aria-label="More workspace options"
             aria-haspopup="dialog"
+            aria-current={inMoreSheet(location.pathname) ? "true" : undefined}
           >
             <Icon name="menu" className="h-5 w-5" />
             <span>More</span>
@@ -417,13 +416,13 @@ export default function App() {
               </svg>
               Sarvaikam
             </Link>
-            <p className="mt-2 text-xs text-muted">
+            <p className="mt-2 text-caption text-muted">
               Build understanding. Practise deliberately. Keep moving.
             </p>
           </div>
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted"
+            className="flex flex-wrap gap-x-6 gap-y-3 text-callout text-muted"
           >
             <Link className="hover:text-accent" to="/paths">
               Learning paths
@@ -442,6 +441,9 @@ export default function App() {
             </Link>
             <Link className="hover:text-accent" to="/contact">
               Contact
+            </Link>
+            <Link className="hover:text-accent" to="/design-system">
+              Design system
             </Link>
             {user ? (
               <button
@@ -477,7 +479,7 @@ function NotFound() {
   return (
     <div className="py-24 text-center">
       <p className="eyebrow">404 / A SMALL DETOUR</p>
-      <h1 className="mt-3 text-4xl font-semibold">This page doesn’t exist.</h1>
+      <h1 className="mt-3 text-display font-semibold">This page doesn’t exist.</h1>
       <Link className="btn mt-7" to="/">
         Back to learning
       </Link>

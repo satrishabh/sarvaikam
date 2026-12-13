@@ -25,6 +25,51 @@ jobs:
       - run: npm run test:learning
       - run: npm run build
 
+  # Visual regression: renders the same pages from the base branch and this pull request on this one machine and
+  # compares them pixel by pixel (frontend/scripts/design-audit/visual.cjs). It reports what changed in the job
+  # summary and uploads before/after/diff images; it doesn't fail, because a visual change is often the point.
+  frontend-visual:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: head
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.base_ref }}
+          path: base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: "*/frontend/package-lock.json"
+      - name: Build the base branch and this change
+        run: |
+          for side in base head; do
+            (cd "$side/frontend" && npm ci --no-audit --no-fund && npm run build)
+          done
+      - name: Install the browser
+        working-directory: head/frontend
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1.65.2
+          npx playwright install --with-deps chromium
+      - name: Compare screenshots
+        working-directory: head/frontend
+        run: node scripts/design-audit/visual.cjs ../../base/frontend/dist dist scripts/design-audit/fixture ../../visual-diff
+      - name: Report
+        if: always()
+        run: cat visual-diff/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      # Reports, never fails (docs/decisions.md D1). The images are kept while a review runs (D4); re-run to recreate.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-diff
+          path: visual-diff
+          if-no-files-found: ignore
+          retention-days: 14
+
   auth-service:
     runs-on: ubuntu-latest
     defaults:

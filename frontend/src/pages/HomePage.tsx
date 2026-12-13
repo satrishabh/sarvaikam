@@ -14,6 +14,8 @@ import useLearningPaths from "../useLearningPaths";
 import useCatalogue from "../useCatalogue";
 import LessonResults from "../components/LessonResults";
 import Onboarding from "../components/Onboarding";
+import { useAuth } from "../auth";
+import { signedInHere } from "../sessionSync";
 
 export default function HomePage() {
   const { paths, error: pathsError, retry: retryPaths } = useLearningPaths();
@@ -27,6 +29,12 @@ export default function HomePage() {
     progressError,
     reloadProgress,
   } = useSkills(categories ?? []);
+  const { ready } = useAuth();
+  // Home has two audiences with different jobs (L41). A newcomer needs to know what this is and where to start: the
+  // hero. A returning learner needs to carry on: their progress and Continue come first. A device that signed in
+  // before gets the learner's layout straight away, so the hero never flashes and gets replaced.
+  const learner = !!user || (!ready && signedInHere());
+  const firstName = user?.name.split(" ")[0];
   const [query, setQuery] = useState("");
   const [subject, setSubject] = useState("all");
   const [visible, setVisible] = useState(9);
@@ -61,25 +69,50 @@ export default function HomePage() {
   return (
     <div className="page-stack">
       <Onboarding paths={paths} categories={categories} />
+      {learner ? (
+        <div>
+          <h1 className="text-section-title font-semibold tracking-display">
+            {firstName ? `Welcome back, ${firstName}.` : "Welcome back."}
+          </h1>
+          <div className="mt-5">
+            {progressError ? (
+              <div role="alert" className="surface flex flex-wrap items-center gap-4 p-5">
+                <p className="flex-1 text-callout text-muted">{progressError}</p>
+                <button className="outline-btn" onClick={reloadProgress}>
+                  Reload progress
+                </button>
+              </div>
+            ) : user && ready && !progressLoading ? (
+              <Momentum items={items} />
+            ) : (
+              // Momentum's shape while the session and progress load: the Continue card first on phones.
+              <div className="grid gap-4 md:grid-cols-[1.1fr_1fr]" aria-hidden="true">
+                <div className="skeleton h-[270px]" />
+                <div className="skeleton order-first h-[207px] md:order-none md:h-[270px]" />
+              </div>
+            )}
+          </div>
+          <a href="#topics" className="mobile-search mt-5 lg:hidden">
+            <Icon name="search" />
+            <span>Find a topic in the library</span>
+            <Icon name="chevron" className="ml-auto h-4 w-4" />
+          </a>
+        </div>
+      ) : (
+        <>
       <section className="mobile-start lg:hidden">
-        <p className="text-sm text-muted">
-          {user
-            ? `Welcome back, ${user.name.split(" ")[0]}.`
-            : "Your engineering notebook"}
-        </p>
-        <h1 className="reveal mt-2 text-[clamp(1.9rem,7.5vw,2.6rem)] font-semibold leading-tight tracking-tightest">
+        <p className="text-callout text-muted">Your engineering notebook</p>
+        <h1 className="reveal mt-2 text-section-title font-semibold tracking-display">
           What will you learn next?
         </h1>
-        <p className="reveal mt-3 text-base text-muted" style={{ animationDelay: "120ms" }}>
-          {user
-            ? "Build a skill, work through a lesson, or practise an interview question."
-            : "Read it like a story. Swipe through each section. Explain it out loud until it sticks."}
+        <p className="reveal mt-3 text-body text-muted" style={{ animationDelay: "120ms" }}>
+          Read it like a story. Swipe through each section. Explain it out loud until it sticks.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3">
-          <Link to="/paths" className="btn px-3">
+          <Link to="/paths" className="btn">
             Find a path
           </Link>
-          <Link to="/practice" className="outline-btn px-3">
+          <Link to="/practice" className="outline-btn">
             Practice
           </Link>
         </div>
@@ -89,21 +122,21 @@ export default function HomePage() {
           <Icon name="chevron" className="ml-auto h-4 w-4" />
         </a>
       </section>
-      <section className="soft-panel relative isolate hidden overflow-hidden rounded-[24px] p-7 text-ink sm:p-12 lg:block lg:p-14">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
+      <section className="soft-panel relative isolate hidden overflow-hidden rounded-card p-7 text-ink sm:p-12 lg:block lg:p-14">
+        <div className="grid items-start gap-12 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.2em] text-accent">
+            <p className="flex items-center gap-2 text-caption font-semibold uppercase tracking-label text-accent">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />A WORKSPACE
               FOR YOUR NEXT CHAPTER
             </p>
-            <h1 className="reveal mt-6 max-w-xl text-[clamp(2.6rem,5vw,4.5rem)] font-semibold leading-[1.06] tracking-tightest text-ink">
+            <h1 className="reveal mt-6 max-w-xl text-hero font-semibold tracking-display text-ink">
               Learn deeply.
               <br />
               Build confidently.
               <br />
               <span className="text-accent">Interview clearly.</span>
             </h1>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-6 max-w-lg text-body leading-reading text-muted sm:text-body">
               Read it like a story. Swipe through each section. Explain it out
               loud until it sticks.
             </p>
@@ -113,14 +146,14 @@ export default function HomePage() {
                 <Icon name="arrow" className="h-4 w-4" />
               </Link>
               <Link
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 text-sm font-medium text-ink hover:bg-white/70"
+                className="outline-btn"
                 to="/practice"
               >
                 Try a practice session
                 <Icon name="play" className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-9 flex flex-wrap gap-5 border-t border-line pt-5 text-xs text-muted">
+            <div className="mt-9 flex flex-wrap gap-5 border-t border-line pt-5 text-caption text-muted">
               <span className="flex items-center gap-2">
                 <Icon name="book" className="h-4 w-4" />
                 {categories
@@ -139,14 +172,14 @@ export default function HomePage() {
           </div>
           <div className="relative mx-auto w-full max-w-[420px]">
             <div
-              className="reveal rounded-2xl border border-line bg-white/90 p-5 shadow-lg shadow-ink/5 sm:p-7"
+              className="reveal rounded-card border border-line bg-surface/90 p-5 shadow-lg shadow-ink/5 sm:p-7"
               style={{ animationDelay: "160ms" }}
             >
               <div className="flex items-center justify-between border-b border-line pb-5">
-                <span className="text-xs font-medium text-muted">
+                <span className="text-caption font-medium text-muted">
                   YOUR ENGINEERING JOURNEY
                 </span>
-                <span className="rounded-full bg-white/70 px-2 py-1 text-[10px] text-muted">
+                <span className="rounded-control bg-track px-2 py-1 text-caption text-muted">
                   A suggested approach
                 </span>
               </div>
@@ -182,95 +215,83 @@ export default function HomePage() {
                       />
                     )}
                     <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${i === 2 ? "bg-accent text-white" : "border border-line bg-white/70 text-accent"}`}
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-card ${i === 2 ? "bg-accent text-on-accent" : "border border-line bg-surface text-accent"}`}
                     >
                       <Icon name={item.icon} className="h-5 w-5" />
                     </span>
                     <div>
-                      <p className="text-[9px] font-semibold tracking-[.16em] text-muted">
+                      <p className="text-caption font-semibold tracking-label text-muted">
                         {item.tag}
                       </p>
-                      <h2 className="mt-1 text-base font-semibold text-ink">
+                      <h2 className="mt-1 text-body font-semibold text-ink">
                         {item.title}
                       </h2>
-                      <p className="mt-1 text-xs leading-relaxed text-muted">
+                      <p className="mt-1 text-caption leading-reading text-muted">
                         {item.detail}
                       </p>
                     </div>
                   </li>
                 ))}
               </ol>
-              <div className="mt-7 flex items-center gap-3 rounded-xl border border-line bg-white/70 p-3">
+              <div className="mt-7 flex items-center gap-3 rounded-card border border-line bg-surface p-3">
                 <Icon name="spark" className="h-5 w-5 text-accent" />
-                <p className="text-xs text-muted">
+                <p className="text-caption text-muted">
                   You choose the pace. We make the next step clear.
                 </p>
               </div>
             </div>
             <div
-              className="reveal mt-5 rounded-2xl border border-line bg-white/90 p-5 shadow-lg shadow-ink/5"
+              className="reveal mt-5 rounded-card border border-line bg-surface/90 p-5 shadow-lg shadow-ink/5"
               style={{ animationDelay: "320ms" }}
             >
-              <p className="text-xs font-medium text-muted">TRY IT · SWIPE A LESSON</p>
+              <p className="text-caption font-medium text-muted">TRY IT · SWIPE A LESSON</p>
               <div className="swipe-demo mt-4" aria-hidden>
                 <div className="swipe-under" />
                 <div className="swipe-card">
-                  <p className="text-[11px] font-semibold uppercase tracking-[.15em] text-accent">
+                  <p className="text-caption font-semibold uppercase tracking-label text-accent">
                     Section 2 of 6
                   </p>
-                  <p className="mt-2 text-base font-semibold text-ink">Your first configuration</p>
+                  <p className="mt-2 text-body font-semibold text-ink">Your first configuration</p>
                   <div className="mt-4 space-y-2">
-                    <span className="block h-2 w-full rounded bg-line" />
-                    <span className="block h-2 w-5/6 rounded bg-line" />
-                    <span className="block h-2 w-2/3 rounded bg-line" />
+                    <span className="block h-2 w-full rounded-control bg-line" />
+                    <span className="block h-2 w-5/6 rounded-control bg-line" />
+                    <span className="block h-2 w-2/3 rounded-control bg-line" />
                   </div>
                 </div>
               </div>
-              <p className="mt-4 text-xs text-muted">
+              <p className="mt-4 text-caption text-muted">
                 Swipe right or up to continue. Every section becomes a card.
               </p>
             </div>
           </div>
         </div>
       </section>
+        </>
+      )}
 
       <Link
         to="/topics/forward-deployed-engineer"
         className="surface group grid gap-5 p-6 transition-colors hover:border-accent/40 sm:grid-cols-[1fr_auto] sm:items-center sm:p-8"
       >
         <div>
-          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.18em] text-accent">
+          <p className="flex items-center gap-2 text-caption font-semibold uppercase tracking-label text-accent">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             New course
           </p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          <h2 className="mt-3 text-title font-semibold tracking-heading text-ink sm:text-headline">
             Forward Deployed Engineering
           </h2>
-          <p className="mt-2 max-w-xl text-sm text-muted sm:text-base">
+          <p className="mt-2 max-w-xl text-callout text-muted sm:text-body">
             Discovery, prototypes, evaluation, production handoff and the trade-offs
             you will face with real customers. Eight lessons.
           </p>
         </div>
-        <span className="btn w-fit">
+        {/* For a returning learner, Continue is the one primary action on the screen (docs/patterns.md 7). */}
+        <span className={learner ? "outline-btn w-fit" : "btn w-fit"}>
           Start the course
           <Icon name="arrow" className="h-4 w-4" />
         </span>
       </Link>
-
-      {user && !progressLoading && !progressError && (
-        <Momentum items={items} name={user.name} />
-      )}
-      {progressError && (
-        <div
-          role="alert"
-          className="surface flex flex-wrap items-center gap-4 p-5"
-        >
-          <p className="flex-1 text-sm text-muted">{progressError}</p>
-          <button className="outline-btn" onClick={reloadProgress}>
-            Reload progress
-          </button>
-        </div>
-      )}
 
       <section>
         <SectionHeading
@@ -279,7 +300,7 @@ export default function HomePage() {
           description="Explore Gen AI, AI / ML, cloud platform, full stack, backend, and forward deployed engineering, in that priority order."
           action={
             <Link
-              className="link inline-flex min-h-11 items-center gap-2 text-sm"
+              className="link inline-flex min-h-11 items-center gap-2 text-callout"
               to="/paths"
             >
               Explore the paths
@@ -298,15 +319,15 @@ export default function HomePage() {
         )}
       </section>
 
-      <section className="grid overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-[.9fr_1.1fr]">
+      <section className="grid overflow-hidden rounded-card border border-line bg-surface lg:grid-cols-[.9fr_1.1fr]">
         <div className="bg-accent-soft/50 p-7 sm:p-9">
           <p className="eyebrow">THE INTERVIEW WORKSHOP</p>
-          <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tightest">
+          <h2 className="mt-4 text-headline font-semibold leading-heading tracking-display">
             Good answers start
             <br />
             with better practice.
           </h2>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+          <p className="mt-4 max-w-md text-callout leading-reading text-muted">
             Think through a problem, write an answer, and review your reasoning.
             A little structure makes each session count.
           </p>
@@ -317,29 +338,29 @@ export default function HomePage() {
         </div>
         <div className="p-7 sm:p-9">
           <div className="flex items-center justify-between">
-            <span className="topic-tag">SYSTEM DESIGN</span>
-            <span className="flex items-center gap-1.5 text-xs text-muted">
+            <span className="badge">SYSTEM DESIGN</span>
+            <span className="flex items-center gap-2 text-caption text-muted">
               <Icon name="clock" className="h-4 w-4" />
               20-minute exercise
             </span>
           </div>
-          <h3 className="mt-5 text-2xl font-semibold">
+          <h3 className="mt-5 text-title font-semibold">
             How would you design a URL shortener?
           </h3>
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-3 text-callout text-muted">
             Start with the requirements. Consider identifiers, storage,
             redirects, and the trade-offs you would make.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {["Clarify", "Design", "Review"].map((s, i) => (
-              <span key={s} className="topic-tag">
+              <span key={s} className="badge">
                 0{i + 1} · {s}
               </span>
             ))}
           </div>
           <Link
             to="/practice?question=url-shortener"
-            className="link mt-6 inline-flex min-h-11 items-center gap-2 text-sm"
+            className="link mt-6 inline-flex min-h-11 items-center gap-2 text-callout"
           >
             Open the practice room
             <Icon name="arrow" className="h-4 w-4" />
@@ -365,7 +386,7 @@ export default function HomePage() {
               : "Explore each subject and its topics. Sign in when you’re ready to save your completed lessons."
           }
           action={
-            <Link to="/skills" className="outline-btn text-sm">
+            <Link to="/skills" className="outline-btn">
               Open full skill map
               <Icon name="arrow" className="h-4 w-4" />
             </Link>
@@ -374,11 +395,11 @@ export default function HomePage() {
         {categories && !progressLoading && !progressError ? (
           <SkillMap skills={previewSkills} signedIn={signedIn} limit={3} />
         ) : progressError ? (
-          <p className="surface p-6 text-sm text-muted">
+          <p className="surface p-6 text-callout text-muted">
             Reload your saved progress above to view your skill map accurately.
           </p>
         ) : (
-          <p className="surface p-6 text-sm text-muted">Your skill map appears here once the library loads.</p>
+          <p className="surface p-6 text-callout text-muted">Your skill map appears here once the library loads.</p>
         )}
       </section>
 
@@ -427,7 +448,7 @@ export default function HomePage() {
         </div>
         {categories ? (
           <>
-            <p role="status" className="mb-5 text-xs text-muted">
+            <p role="status" className="mb-5 text-caption text-muted">
               {topics.length} {topics.length === 1 ? "topic" : "topics"}
               {query ? ` matching “${query}”` : " to explore"}
             </p>
@@ -444,7 +465,7 @@ export default function HomePage() {
               </div>
             ) : (
               <div className="surface p-9 text-center">
-                <h3 className="text-xl font-semibold">
+                <h3 className="text-title font-semibold">
                   No topics match this search.
                 </h3>
                 <p className="mt-2 text-muted">
@@ -475,16 +496,16 @@ export default function HomePage() {
             <LessonResults query={query} />
           </>
         ) : (
-          <p className="surface p-6 text-sm text-muted">Topics appear here once the library loads.</p>
+          <p className="surface p-6 text-callout text-muted">Topics appear here once the library loads.</p>
         )}
       </section>
-      <section className="flex flex-wrap items-center justify-between gap-7 rounded-2xl border border-line bg-accent-soft p-7 sm:p-9">
+      <section className="flex flex-wrap items-center justify-between gap-7 rounded-card border border-line bg-accent-soft p-7 sm:p-9">
         <div>
           <p className="eyebrow">BETTER, TOGETHER</p>
-          <h2 className="mt-2 text-2xl font-semibold">
+          <h2 className="mt-2 text-title font-semibold">
             Build a learning habit across your team.
           </h2>
-          <p className="mt-2 max-w-xl text-sm text-muted">
+          <p className="mt-2 max-w-xl text-callout text-muted">
             Approved businesses receive exclusive learning content at no charge.
             Apply from your profile.
           </p>

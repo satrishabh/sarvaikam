@@ -54,6 +54,15 @@ export function claimDevice(userId: string, store: KeyValueStore | null = storag
   } catch { /* best effort */ }
 }
 
+/**
+ * Whether someone signed in on this device and hasn't signed out: a hint, before the session check finishes, that
+ * the page will be the signed-in one. Pages use it to show the right placeholder instead of a sign-in prompt
+ * that disappears a moment later. Never use it to decide access.
+ */
+export function signedInHere(store: KeyValueStore | null = storage()) {
+  try { return !!store?.getItem(OWNER_KEY); } catch { return false; }
+}
+
 /** A sign-out whose server call did not finish is retried on the next load, before any refresh. */
 export const pendingLogout = {
   get: (store: KeyValueStore | null = storage()) => { try { return store?.getItem(PENDING_LOGOUT_KEY) === '1'; } catch { return false; } },
