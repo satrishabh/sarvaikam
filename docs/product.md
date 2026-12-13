@@ -21,6 +21,9 @@ for exact values. This document says why they are what they are.
 
 ![Sarvaikam brand sheet: the lockup, the reversed mark, the app icon, six colours and two typefaces](brand/brand-sheet.png)
 
+The whole of this part on one page, with the product logos and the two ways AIO could join the brand:
+[`docs/brand/brand-guide.html`](brand/brand-guide.html). Open it in a browser.
+
 > **Changed 2026-12-13:** the brand colours are now burgundy, black and white. Forest green and Ember orange
 > are retired (`docs/decisions.md`, D18). 1.6 and 1.7 describe the new set; 1.1 is the record of what we found.
 
@@ -122,6 +125,7 @@ Files, in `docs/brand/`:
 | --- | --- |
 | `mark.svg` | The mark in Black, on light backgrounds. |
 | `mark-reverse.svg` | The mark in white, on Black or on photographs dark enough for 3:1 contrast. |
+| `brand-guide.html` | The brand guide: this part, drawn out on one page, with the product logos. |
 | `app-icon.svg` | App icon, favicon and social avatar: a Black square with white peaks and a Gold sun. The only place the sun is a different colour from the peaks. |
 
 **Lockup.** Mark, then the wordmark "Sarvaikam" in Archivo SemiBold, then (optionally) the product name in Archivo
