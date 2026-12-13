@@ -1,3 +1,5 @@
+import { siteIsDark } from "./appearance";
+
 export type ReaderTheme = "device" | "day" | "paper" | "slate" | "night";
 
 export interface ReaderPreferences {
@@ -35,12 +37,10 @@ export function effectiveTheme(theme: ReaderTheme, signedIn: boolean, prefersDar
   return themeAvailable(theme, signedIn) ? theme : "day";
 }
 
+// Whether the Device page theme shows Dark: the site's own appearance first (Settings, Accessibility), then the
+// device's light or dark setting.
 export function devicePrefersDark(): boolean {
-  try {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  } catch {
-    return false;
-  }
+  return siteIsDark();
 }
 const KEY = "sarvaikam.reader.v1";
 export const defaultReaderPreferences: ReaderPreferences = {

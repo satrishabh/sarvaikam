@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, AuditEntry, can, Permission, Role, RolePolicy, User, ProgressItem } from '../api';
 import { useAuth } from '../auth';
+import BackLink from '../components/BackLink';
 
 const permissionLabels: Record<Permission, [string, string]> = {
   'content.exclusive': ['Read exclusive lessons', 'Unlock business learning content without payment.'],
@@ -72,7 +73,7 @@ export default function UsersPage() {
     void act(async () => select(await api.updateAccess(selected.id, { role: newRole, disabled })), 'Account access updated.');
   };
   return <div className="space-y-7">
-    <header className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">WORKSPACE / PEOPLE</p><h1 className="mt-3 text-display font-semibold tracking-display">Profile management</h1><p className="mt-2 text-muted">Know your learners. Review businesses. Shape access.</p></div>{can(user, 'content.manage') && <Link className="outline-btn" to="/admin">Content studio</Link>}</header>
+    <header className="flex flex-wrap items-end justify-between gap-4"><div><BackLink /><p className="eyebrow mt-4">WORKSPACE / PEOPLE</p><h1 className="mt-3 text-display font-semibold tracking-display">Profile management</h1><p className="mt-2 text-muted">Know your learners. Review businesses. Shape access.</p></div>{can(user, 'content.manage') && <Link className="outline-btn" to="/admin">Content studio</Link>}</header>
     <nav className="flex flex-wrap gap-2 border-b border-line pb-4" aria-label="Profile management views">{(['users', ...(isAdmin ? ['roles', 'audit'] as const : [])] as const).map(t => <button key={t} className={tab === t ? 'btn' : 'btn-quiet'} aria-current={tab === t ? 'page' : undefined} onClick={() => { setTab(t); setSelected(null); setNotice(''); }} disabled={busy}>{t === 'users' ? 'People & applications' : t === 'roles' ? 'Role permissions' : 'Activity log'}</button>)}</nav>
     {error && <div role="alert" className="flex flex-wrap items-center gap-3 rounded-card border border-danger/20 bg-danger/5 p-4 text-body text-danger"><p className="flex-1">{error}</p><button className="btn-quiet" onClick={() => void load()}>Refresh view</button></div>}
     {notice && <p role="status" className="rounded-card bg-accent-soft p-4 text-body">{notice}</p>}

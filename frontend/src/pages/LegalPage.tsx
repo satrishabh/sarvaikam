@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import BackLink from "../components/BackLink";
 
 type Kind = "privacy" | "terms" | "contact";
 
@@ -55,9 +56,17 @@ const copy: Record<Kind, { title: string; body: ReactNode }> = {
     body: (
       <>
         <p>
-          <strong>Draft.</strong> The support contact has not been added yet.
+          Email{" "}
+          <a className="link" href="mailto:sarvaikam@gmail.com">
+            sarvaikam@gmail.com
+          </a>{" "}
+          with a question about Sarvaikam Learn, your account or your privacy, or to tell us about
+          something on the site you could not use.
         </p>
-        <p>[Support email to be added before publication]</p>
+        <p>
+          If something went wrong, say what you were trying to do, the page, and the device or
+          assistive technology you use.
+        </p>
       </>
     ),
   },
@@ -67,7 +76,8 @@ export default function LegalPage({ kind }: { kind: Kind }) {
   const { title, body } = copy[kind];
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-[720px] px-5 py-12 leading-reading sm:px-8">
-      <h1 className="text-headline font-semibold">{title}</h1>
+      <BackLink />
+      <h1 className="mt-4 text-headline font-semibold">{title}</h1>
       <div className="mt-6 space-y-4 text-body">{body}</div>
     </main>
   );

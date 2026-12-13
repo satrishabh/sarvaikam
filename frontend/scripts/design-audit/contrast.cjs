@@ -8,11 +8,12 @@ const { chromium } = playwright();
 
 const sampled = sample(data);
 const lesson = sampled.lesson;
-const appPages = ["/", "/paths/", sampled.topic, "/practice/", "/interview-prep/", "/skills/", "/reels/", "/settings/", "/design-system/", sampled.assistant];
-// [label, device scheme, reader theme or null, pages]
+const appPages = ["/", "/paths/", sampled.topic, "/practice/", "/interview-prep/", "/skills/", "/reels/", "/settings/", "/design-system/", "/accessibility/", sampled.assistant];
+// [label, device scheme, reader theme or null, pages]. "high contrast" is the site theme chosen in Settings.
 const runs = [
   ["light", "light", null, [...appPages, lesson]],
   ["dark", "dark", null, [...appPages, lesson]],
+  ["high contrast", "light", null, [...appPages, lesson]],
   ["reader White", "light", "day", [lesson, "/settings/"]],
   ["reader Dark", "light", "night", [lesson, "/settings/"]],
   ["reader Paper", "light", "paper", [lesson]],
@@ -99,6 +100,7 @@ start(dist, data).then(async ({ port, close }) => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: scheme, reducedMotion: "reduce" });
     await routeLearn(ctx, data);
     const page = await ctx.newPage();
+    if (label === "high contrast") await page.addInitScript(() => localStorage.setItem("sarvaikam.appearance.v1", JSON.stringify({ theme: "contrast", text: 100 })));
     if (reader) await page.addInitScript((t) => localStorage.setItem("sarvaikam.reader.v1", JSON.stringify({ size: 18, font: "sans", theme: t, spacing: "comfortable" })), reader);
     for (const path of pages) {
       await page.goto(`http://localhost:${port}${path}`, { waitUntil: "networkidle" });

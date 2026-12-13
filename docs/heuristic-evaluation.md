@@ -24,11 +24,11 @@ testing (Lesson 33) and metrics (Lesson 34) do that.
 | 1 | Visibility of system status | Holds | none |
 | 2 | Match between the system and the real world | Fixed in L32 | none |
 | 3 | User control and freedom | Holds | none |
-| 4 | Consistency and standards | Holds | Native `confirm()` dialogs don't look like the app (1) |
+| 4 | Consistency and standards | Fixed after L41 | none |
 | 5 | Error prevention | Holds | none |
 | 6 | Recognition rather than recall | Holds | none |
-| 7 | Flexibility and efficiency of use | Holds | Shortcuts are listed only in Settings (1) |
-| 8 | Aesthetic and minimalist design | Partly addressed in L41 | Home is long: 7 sections, 5,087px on desktop, 7,530px on a phone (2). Returning learners now see their next step first (`docs/capstone-home.md`); whether the lower sections earn their place still needs data |
+| 7 | Flexibility and efficiency of use | Fixed after L41 | none |
+| 8 | Aesthetic and minimalist design | Partly addressed in L41 and on 2026-12-13 | A new account's Home is 4,854px on desktop and 7,169px on a phone (was 5,343 and 9,123): it opens with the hero, and the paths grid that repeated the setup card waits until the card is gone (`docs/capstone-home.md`). Signed out it is 5,138 and 7,530px. Whether the lower sections earn their place still needs data (2) |
 | 9 | Help users recognise, diagnose and recover from errors | Fixed in L32 | none |
 | 10 | Help and documentation | Partly | No help page on how Sarvaikam works (2) |
 
@@ -66,9 +66,11 @@ and paths are grouped by what you want to do ("Build with AI", L20).
 - One label style (`.badge`, L30) and one eyebrow style (the "extra" consistency commit).
 - `/design-system` shows every role and component.
 
-Open finding (1): confirmations use the browser's `window.confirm()`, which looks different in every browser and
-nothing like the app. There are 9 uses, for example "Delete this reel?" and "Clear your saved notes for this
-question?". A shared confirm dialog would fix it.
+Fixed (was severity 1): confirmations used the browser's `window.confirm()`, which looks different in every browser
+and nothing like the app, for example "Delete this reel?" and "Clear your saved notes for this question?". All of
+them now ask through `confirmAction` (`src/components/ConfirmDialog.tsx`): the app's own dialog, with a title that
+asks the question, a button named after the action ("Clear notes", not "OK"), Cancel focused first and Escape to
+cancel. A test in `tests/routes.test.cjs` fails if `confirm(` comes back anywhere else in `src/`.
 
 ### 5. Error prevention: holds
 
@@ -87,14 +89,26 @@ be undone."
 - Keyboard shortcuts exist for reading.
 - Each lesson has search, and lessons have a swipe-card mode.
 
-Open finding (1): the shortcuts are listed only in Settings. A `?` shortcut, or a hint in the reading bar, would
-let people find them.
+Fixed (was severity 1): the shortcuts were listed only in Settings. The only keys are the swipe deck's, so the hint
+is in the deck: where the pointer is a mouse it reads "→ next · ← back · Esc close" (keys drawn with one `.kbd`
+style, shared with Settings), and on a touch screen it still says to swipe. Back and Next carry
+`aria-keyshortcuts`, so screen readers announce the keys too.
+
+Checking it found a worse problem (severity 3): on phones and tablets the deck could not be opened at all. The
+lesson's toolbar row was hidden below 1024px (2026-11-08), and "Swipe cards" was added to that row two days later,
+so the touch feature never had a way in on a touch screen. "Save for later" was hidden with it. The row shows on
+phones now, without the topic link, which "Lesson details" already offers. On Learn's build that costs 94px before
+the lesson text at 390×844.
 
 ### 8. Aesthetic and minimalist design: open question
 
 Home has seven sections: 5,087px tall on desktop and 7,530px on a phone. Each section is clean on its own (contrast,
 spacing and type are enforced). Whether learners use the lower sections is unknown. That is a question for Lesson 34
 (metrics), not something to cut on a guess.
+
+One cut needed no data (2026-12-13): while the setup card shows, it lists every path, and the paths grid below
+listed the same paths again. The grid now waits until the card is gone. With the hero first, a new account's Home is
+4,854px on desktop and 7,169px on a phone (was 5,343 and 9,123).
 
 ### 9. Help users recognise, diagnose and recover from errors: fixed in L32
 
@@ -123,5 +137,6 @@ complete, the daily goal and the assistant are each introduced only where they a
 | Finding | Severity | Where it goes |
 |---|---|---|
 | The two severity-2 findings (home length, a help page) | 2 | To be decided with data from Lessons 33–34 |
-| Shared confirm dialog | 1 | A small component in a later lesson |
-| Shortcut hint | 1 | A small component in a later lesson |
+| Shared confirm dialog | 1 | Fixed after Lesson 41 (`ConfirmDialog.tsx`) |
+| Shortcut hint | 1 | Fixed after Lesson 41 (hint in the swipe deck) |
+| Swipe deck unreachable on phones and tablets | 3 | Fixed after Lesson 41 (found while checking the hint) |

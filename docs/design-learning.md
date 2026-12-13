@@ -118,13 +118,18 @@ These are fixed here, and Learn has the same code:
       titles, and label-in-name on the logo, reading settings and page-colour cards (L40).
 ## To do
 
-- [ ] A newcomer's first phone screen has two filled buttons ("Find a path" and "Start the course").
-      See `capstone-home.md` section 7.
+- [x] A newcomer's first phone screen had two filled buttons. The course promo is secondary for everyone now, and a
+      new account sees the hero before the setup card (`capstone-home.md` section 7, follow-ups).
+- [x] On a phone, "Start learning" and "Skip for now" were 1.8 to 2.2 screens down the onboarding card. They are
+      pinned above the tab bar now (`capstone-home.md` section 7, follow-up).
 - [ ] Store quick-check results (spec in `metrics.md`), in a change where Go tests can run.
-- [ ] Manual accessibility checks: screen readers, the keyboard against the live backend, text-only zoom, and an
-      accessibility statement (`accessibility.md` "Open items").
-- [ ] Heuristic findings at severity 1: native `confirm()` dialogs, and a shortcut hint
-      (`heuristic-evaluation.md`).
+- [ ] Manual accessibility checks: screen readers, the keyboard against the live backend, and text-only zoom at
+      200% (`accessibility.md` "Open items"). The statement is published at `/accessibility` (2026-12-13); its
+      contact route needs an address.
+- [x] Severity-1 finding: the native `confirm()` dialogs now use the shared `ConfirmDialog`
+      (`heuristic-evaluation.md`, heuristic 4).
+- [x] Severity-1 finding: a shortcut hint. It is in the swipe deck, and checking it found the deck couldn't be
+      opened on phones or tablets at all (severity 3, fixed; `heuristic-evaluation.md`, heuristic 7).
 
 ## How to bring over a Learn lesson
 

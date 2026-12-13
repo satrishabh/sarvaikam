@@ -25,6 +25,14 @@ const paths: Record<string, string[]> = {
   play: ["m8 4 12 8-12 8z"],
   spark: ["m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"],
   user: ["M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8", "M4 21v-2a8 8 0 0 1 16 0v2"],
+  // The universal access figure in a circle.
+  access: [
+    "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20",
+    "M12 5.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5",
+    "M6.5 9.5 12 10.5l5.5-1",
+    "M12 10.5v3.5l-2.5 4.5",
+    "m12 14 2.5 4.5",
+  ],
 };
 
 export default function Icon({

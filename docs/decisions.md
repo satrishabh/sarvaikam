@@ -156,3 +156,26 @@ would also have worked.
 - **Bar:** don't ship backend code whose tests can't run here. Go isn't installed in this environment.
 - **Gave up:** the learning metric that matters most can't be measured yet.
 - **Revisit when:** someone works on the progress service with Go available. The spec is in `docs/metrics.md`.
+
+## Brand
+
+### D18. Burgundy, black and white replace Ember orange and Forest green (2026-12-13)
+
+- **Chosen by:** the owner, from the same pages rendered in four palettes (current orange, burgundy with the
+  Forest logo, burgundy with black and white, deep indigo). Burgundy `#7B1E3A` keeps the one-accent rule: the
+  primary action and progress only. The logo and text are near-black `#111214` / `#17181B`, the page is white, and
+  the neutrals lost their blue tint. Gold still means a completed lesson.
+- **Bar:** every pair that carries text or a control keeps WCAG AA. White on the burgundy button is 10.0:1 (orange
+  was 6.0:1).
+- **Gave up:**
+  - In dark mode burgundy can't be text on a near-black page, so the accent there is a dusty rose `#DD8DA3`
+    (7.9:1) with dark text on rose buttons. Dark mode reads rose, not burgundy.
+  - The error red sat 16 degrees of hue from burgundy. It moved to scarlet `#C42B1C` (5.7:1 on white; dark
+    `#FF8F73`), so an error never looks like the primary action.
+  - The Warm reader theme keeps its paper with a wine accent; Slate keeps its blue, because it is the cool-grey choice.
+- **Also changed:** the reader's White and Dark pages, the favicon (the retired petal badge is gone), the app icons,
+  the address-bar colour, the manifest and the offline page.
+- **Also changed here:** the brand sheet, `mark.svg`, `app-icon.svg` and `docs/product.md` 1.6, 1.7 and 1.10.
+- **Website (2026-12-13, later):** `website/styles.css` now takes its colours from `tokens.css` too, with Archivo,
+  the title-case wordmark and the app icon as favicon (product.md 1.10, item 4). On its black section the accent
+  is the dark theme's rose, for the same reason as dark mode.

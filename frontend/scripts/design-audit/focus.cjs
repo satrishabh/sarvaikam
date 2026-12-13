@@ -7,12 +7,15 @@ const { start, routeLearn, sample, playwright } = require("./server.cjs");
 const { chromium } = playwright();
 
 const sampled = sample(data);
-const pages = ["/", "/paths/", sampled.topic, sampled.lesson, "/practice/", "/interview-prep/", "/skills/", "/settings/", "/design-system/", sampled.assistant];
+const pages = ["/", "/paths/", sampled.topic, sampled.lesson, "/practice/", "/interview-prep/", "/skills/", "/settings/", "/design-system/", "/accessibility/", sampled.assistant];
 const TABS = 60;
 
 function inspect() {
-  const el = document.activeElement;
+  let el = document.activeElement;
   if (!el || el === document.body) return null;
+  // A visually hidden radio or checkbox inside a chip: the chip shows the focus ring (.filter-chip:has(...)).
+  const own = el.getBoundingClientRect();
+  if (own.width <= 1 && own.height <= 1 && el.closest("label")) el = el.closest("label");
   const parse = (c) => { const m = c && c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
   const over = (t, u) => [0, 1, 2].map((i) => t[i] * t[3] + u[i] * (1 - t[3])).concat(1);
   const lum = (c) => c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);

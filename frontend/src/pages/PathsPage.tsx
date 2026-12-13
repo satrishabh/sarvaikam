@@ -43,7 +43,7 @@ export default function PathsPage() {
       </header>
       <nav
         aria-label="Choose a learning path"
-        className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:scroll-px-0"
+        className="-mx-[16px] flex snap-x scroll-px-[16px] gap-3 overflow-x-auto px-[16px] pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:scroll-px-0"
       >
         {paths?.map((path) => (
           <a key={path.slug} className="outline-btn shrink-0 snap-start whitespace-nowrap" href={`#${path.slug}`}>
@@ -77,7 +77,8 @@ export default function PathsPage() {
               key={path.slug}
               className="overflow-hidden rounded-card border border-line bg-surface"
             >
-              <div className="grid lg:grid-cols-[.8fr_1.2fr]">
+              {/* minmax(0, 1fr): with enlarged text a long word ("Engineering") must wrap, not widen the card. */}
+              <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[.8fr_1.2fr]">
                 <div
                   className={`tone-${path.tone} border-b border-line bg-canvas p-7 sm:p-9 lg:border-b-0 lg:border-r`}
                 >
@@ -87,7 +88,7 @@ export default function PathsPage() {
                     </span>
                     <p className="eyebrow">PATH {String(path.priority).padStart(2, "0")}</p>
                   </div>
-                  <h2 className="mt-6 text-headline font-semibold leading-heading">
+                  <h2 className="mt-6 hyphens-auto break-words text-headline font-semibold leading-heading">
                     {path.name}
                   </h2>
                   <p className="mt-4 text-callout leading-reading text-muted">

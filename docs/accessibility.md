@@ -57,7 +57,7 @@ How each criterion is known to hold:
 | 1.4.1 Use of colour | Auto (L37 links probe), Code | Pass. Links are underlined in text. Progress states have a check or words as well as colour (L27, L28, L38). |
 | 1.4.2 Audio control | Code | Pass. Nothing plays sound. |
 | 1.4.3 Contrast (minimum) | Auto (`contrast.cjs`) | Pass in every theme. |
-| 1.4.4 Resize text | Auto (reflow at 320px), Person | 400% zoom reflows. Text-only zoom (browser font size) still needs a person to check. |
+| 1.4.4 Resize text | Auto (reflow at 320px; at 150% text on Learn's build of the same code), Person | 400% zoom reflows. Type is in rem since 2026-12-13, so the browser's font size and the site's own Text size (up to 150%) scale every page: 11 pages at 390 and 1280px, no sideways scroll, nothing clipped. 200% text-only zoom still needs a person. |
 | 1.4.5 Images of text | Code | Pass. Only the logo, which is exempt. |
 | 1.4.10 Reflow | Auto | Pass on 14 pages at 320px. |
 | 1.4.11 Non-text contrast | Auto (`focus.cjs`, L16) | Pass. |
@@ -97,6 +97,18 @@ How each criterion is known to hold:
 | 4.1.2 Name, role, value | Auto (axe) | Pass. |
 | 4.1.3 Status messages | Code, Person | Results, uploads and practice use `role="status"` or `aria-live`. **Person**: confirm with a screen reader that each is announced once. |
 
+## Added on 2026-12-13
+
+- **Appearance for the whole site:** Device, Light, Dark and High contrast colours, and text size at 100, 115, 130
+  or 150%, in Settings and behind an accessibility button in the header of every page. The high-contrast colours
+  existed in the tokens before, with no way to choose them. The choice is applied by `public/appearance.js` before
+  the page draws (a file, not an inline script, because the nginx CSP allows only 'self'). It is saved in the
+  browser, not on the account.
+- **Accessibility statement** at `/accessibility`, linked from the footer, the More sheet, Settings and the header
+  panel. nginx serves it as an app route.
+- **Back links** on pages outside the main navigation (Settings, Accessibility, the legal pages, the design system,
+  the content studio and profile management).
+
 ## Fixed in lesson 40
 
 - **2.4.2.** Twelve pages shared the title "Learn | Sarvaikam" when opened at their trailing-slash address
@@ -119,8 +131,7 @@ How each criterion is known to hold:
   bottom bar, Settings and the dialogs. Check reading order (1.3.2), link lists (2.4.4) and status announcements
   (4.1.3).
 - **Keyboard:** the whole flow against the live backend. The audits used mocked API responses.
-- **Text-only zoom:** set the browser's font size to 200%, with page zoom at 100% (1.4.4).
+- **Text-only zoom:** set the browser's font size to 200%, with page zoom at 100% (1.4.4). 150% is checked by script.
 - **Authoring:** alt text for lesson images, captions or transcripts for uploaded video, and `lang` on passages in
   another language.
 - **Sign-in session length** in the identity service (2.2.1).
-- **Publish an accessibility statement** with a contact route for reporting barriers.

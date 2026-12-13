@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import tokens from "../../design-tokens.json";
+import BackLink from "../components/BackLink";
 
 /**
  * The design system, drawn from its source: every colour, type, radius, spacing and motion role is read from
@@ -49,7 +50,8 @@ export default function DesignSystemPage() {
   return (
     <div className="page-stack">
       <header>
-        <p className="eyebrow">DESIGN SYSTEM</p>
+        <BackLink />
+        <p className="eyebrow mt-4">DESIGN SYSTEM</p>
         <h1 className="mt-4 text-page-title font-semibold tracking-display">The parts every page is built from</h1>
         <p className="mt-4 max-w-2xl text-body leading-reading text-muted">
           Each role has a name and a job. Pages pick roles by name; the build rejects raw values. This page is generated

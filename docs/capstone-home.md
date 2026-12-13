@@ -93,8 +93,42 @@ real learners, so it is written as an experiment (method in `docs/experiments.md
 
 ## 7. Left for later
 
-- On a phone, a newcomer's first screen still has two filled buttons ("Find a path" and the new course's "Start
-  the course"). This is the same problem as above, for the other audience. It belongs in a change with its own
-  measurements.
+- **Done (2026-12-13):** on a phone, a newcomer's first screen had two filled buttons ("Find a path" and the new
+  course's "Start the course"). The course promo is now a secondary button for everyone (follow-up below).
 - Whether the lower sections earn their place is still the open question from heuristic 8. It needs the section
   view metrics from `docs/metrics.md`.
+
+### Follow-up: the hero comes first (2026-12-13)
+
+- **Asked by the owner:** "the main page should be like a great main page". A new account (signed in, no path
+  chosen) opened with the setup form, then "Welcome back" over an empty progress block; the headline sat 860px down
+  on desktop and 1,232px on a phone.
+- **Change:** an account that has not chosen a path is still a newcomer, so it gets the hero first and the setup
+  card right after it. The hero's main button is "Choose your path", which jumps to the card and moves focus there.
+  While the card shows, the paths grid (the same paths again) is hidden. The course promo is a secondary button for
+  everyone, so each audience has one primary action. A returning learner's Home is unchanged, and so is a signed-out
+  visitor's (they never see the card).
+
+| Measure (new account, `probes/herofirst.cjs`) | Before | After |
+|---|---|---|
+| Headline from the top, desktop / phone | 860 / 1,232px | 225 / 115px |
+| Setup card from the top, desktop / phone | 124 / 84px | 1,095 / 383px (one tap on "Choose your path": 100 / 80px, focused) |
+| Page height, desktop / phone | 5,343 / 9,123px | 4,854 / 7,169px |
+| Layout shift while the account loads (`cls.cjs`, API held 1.5s), phone / desktop | 0.826 / 0.391 | 0.000 / 0.001 |
+
+- **Cost found by re-measuring:** Sarvaikam learns who the user is from the server, so Home first drew the
+  returning-learner layout for any device that had signed in, then swapped to the hero (0.142 / 0.288). A device
+  that has seen a chosen path (saved on every device the account signs in on) or a skip now gets the learner layout
+  at once; one without gets the hero and a placeholder that holds the card's space. A returning learner on a device
+  that has never loaded their account still gets the hero first and then their layout; that is the price of the
+  guess.
+
+### Follow-up: the phone onboarding actions (2026-12-13)
+
+- **Problem:** on a 390×844 phone "Start learning" and "Skip for now" sat 1.77 screens down the card, 2.14 and
+  2.21 at 360×740, so the next step was never in sight (heuristic 6, recognition rather than recall).
+- **Change:** the same idea as L24's sticky column on wide screens. Below `lg` the action row sticks to the bottom
+  of the form, just above the floating tab bar. It reports its height to the page's `scroll-padding-bottom`, and
+  each path radio has a bottom scroll margin, so a focused card is never hidden behind it.
+- **Measured on Learn's build of the same component** (`probes/onb2.cjs`): Start and Skip on screen at 0 → 5 of 5
+  scroll points (390, 360, 768); worst share of a focused path card hidden behind fixed bars 46% → 0%.

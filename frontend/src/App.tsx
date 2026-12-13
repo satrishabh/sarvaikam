@@ -8,6 +8,8 @@ import { applyPageMeta, defaultDescription } from "./seo";
 import { inMoreSheet, navCurrent } from "./navigation";
 import Icon from "./components/Icon";
 import MobileSheet from "./components/MobileSheet";
+import { ConfirmHost } from "./components/ConfirmDialog";
+import AppearanceSettings from "./components/AppearanceSettings";
 import HomePage from "./pages/HomePage";
 import LegalPage from "./pages/LegalPage";
 const AdminPage = lazy(() => import("./pages/AdminPage"));
@@ -19,6 +21,7 @@ const TopicPage = lazy(() => import("./pages/TopicPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const DesignSystemPage = lazy(() => import("./pages/DesignSystemPage"));
+const AccessibilityPage = lazy(() => import("./pages/AccessibilityPage"));
 const BusinessAccessPage = lazy(() =>
   import("./pages/ProfilePage").then((module) => ({
     default: module.BusinessAccessPage,
@@ -50,6 +53,7 @@ export default function App() {
     goalStore.set(chosen.dailyGoal);
   }, [user?.id, user?.learningPreferences?.path, user?.learningPreferences?.dailyGoal]);
   const [open, setOpen] = useState(false);
+  const [accessOpen, setAccessOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   // Sign-out always completes locally; the person who chose it goes home.
@@ -108,6 +112,8 @@ export default function App() {
           "/terms": "Terms",
           "/contact": "Contact",
           "/design-system": "Design system",
+          "/settings": "Settings",
+          "/accessibility": "Accessibility",
           "/profile": "Your profile",
           "/profile/business": "Business access",
           "/login": "Sign in",
@@ -241,7 +247,7 @@ export default function App() {
             </svg>
             <span className="flex items-baseline gap-2 text-title font-semibold tracking-heading">
               Sarvaikam{" "}
-              <span className="text-caption font-medium text-muted">Learn</span>
+              <span className="brand-sub text-caption font-medium text-muted">Learn</span>
             </span>
           </Link>
           <nav
@@ -251,6 +257,17 @@ export default function App() {
             {links}
           </nav>
           <div className="flex items-center gap-2">
+            {/* On every page and every width: colours, text size and the accessibility statement are one tap away. */}
+            <button
+              type="button"
+              className="btn-quiet btn-icon"
+              aria-label="Accessibility options"
+              title="Accessibility"
+              aria-haspopup="dialog"
+              onClick={() => setAccessOpen(true)}
+            >
+              <Icon name="access" />
+            </button>
             {/* Desktop only: on small screens Settings lives in the More sheet. */}
             <NavLink to="/settings" className="workspace-nav hidden lg:inline-flex">
               Settings
@@ -312,6 +329,10 @@ export default function App() {
             <Icon name="menu" className="h-4 w-4" />
             Settings
           </NavLink>
+          <NavLink to="/accessibility" className="workspace-nav">
+            <Icon name="access" className="h-4 w-4" />
+            Accessibility
+          </NavLink>
         </nav>
         <div className="mt-6 border-t border-line pt-5 text-callout">
           <p className="font-semibold">Learning details</p>
@@ -329,6 +350,15 @@ export default function App() {
           )}
         </div>
       </MobileSheet>
+      <MobileSheet open={accessOpen} title="Accessibility" onClose={() => setAccessOpen(false)}>
+        <AppearanceSettings />
+        <div className="mt-7 border-t border-line pt-5 text-callout">
+          <Link className="link" to="/accessibility" onClick={() => setAccessOpen(false)}>
+            How this site is made accessible
+          </Link>
+        </div>
+      </MobileSheet>
+      <ConfirmHost />
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {announcement}
       </p>
@@ -365,6 +395,7 @@ export default function App() {
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/design-system" element={<DesignSystemPage />} />
+            <Route path="/accessibility" element={<AccessibilityPage />} />
             <Route path="/profile/business" element={<BusinessAccessPage />} />
             <Route path="/admin/users" element={<UsersPage />} />
             <Route path="/privacy" element={<LegalPage kind="privacy" />} />
@@ -441,6 +472,9 @@ export default function App() {
             </Link>
             <Link className="hover:text-accent" to="/contact">
               Contact
+            </Link>
+            <Link className="hover:text-accent" to="/accessibility">
+              Accessibility
             </Link>
             <Link className="hover:text-accent" to="/design-system">
               Design system

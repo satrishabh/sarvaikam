@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { api, can, Category, Topic, LearningStage } from '../api';
 import { useAuth } from '../auth';
+import BackLink from '../components/BackLink';
 import LessonAssets from '../components/LessonAssets';
 import AssistantPanel from '../components/AssistantPanel';
 import ReelEditor from '../components/ReelEditor';
@@ -12,6 +13,7 @@ import PathEditor from '../components/PathEditor';
 import LessonComposer from '../components/LessonComposer';
 import { authoringSlug } from '../authoring';
 import { learningStages, stageName } from '../learning';
+import { confirmAction } from '../components/ConfirmDialog';
 
 const empty = { slug: '', title: '', stepNumber: 1, contentMd: '', exclusive: false, stage: 'STARTER' as LearningStage };
 const areas = [
@@ -51,9 +53,9 @@ export default function AdminPage() {
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirty]);
   const reset = (next = empty) => { setForm(next); setSaved(JSON.stringify(next)); setLessonId(null); setPreview(false); setRevision(n => n + 1); };
-  const discard = () => !dirty || confirm('Discard the unsaved lesson changes?');
+  const discard = async () => !dirty || confirmAction({ title: 'Discard the unsaved lesson changes?', confirmLabel: 'Discard changes', destructive: true });
   const loadTopic = async (slug: string) => {
-    if (!discard()) return;
+    if (!(await discard())) return;
     setBusy(true); setError(''); setStatus('');
     try {
       const next = slug ? await api.topic(slug) : null;
@@ -64,7 +66,7 @@ export default function AdminPage() {
   if (!user) return <section className="surface space-y-4 p-8"><h1 className="text-headline font-semibold">Admin content studio</h1><p className="text-muted">Sign in with an account that can manage content to add courses, upload lessons, and publish reels.</p><Link className="btn" to="/login?next=/admin">Sign in to admin</Link></section>;
   if (!can(user, 'content.manage')) return <section className="surface space-y-3 p-8"><h1 className="text-title font-semibold">Content access required</h1><p>Your account needs permission to manage content.</p><Link className="link" to="/profile">View your access</Link></section>;
   const edit = async (slug: string) => {
-    if (!discard()) return;
+    if (!(await discard())) return;
     setBusy(true); setError(''); setStatus('');
     try {
       const lesson = await api.lesson(topicSlug, slug);
@@ -82,13 +84,13 @@ export default function AdminPage() {
     } catch (cause) { setError((cause as Error).message); } finally { setBusy(false); }
   };
   const remove = async (id: number) => {
-    if (!discard() || !confirm('Delete this lesson and its resource links? This cannot be undone.')) return;
+    if (!(await discard()) || !(await confirmAction({ title: 'Delete this lesson and its resource links?', detail: 'This can\'t be undone.', confirmLabel: 'Delete lesson', destructive: true }))) return;
     setBusy(true); setError('');
     try { await api.deleteLesson(id); setTopic(await api.topic(topicSlug)); reset(); await refresh(); setStatus('Lesson deleted.'); }
     catch (cause) { setError((cause as Error).message); } finally { setBusy(false); }
   };
   return <div className="space-y-7">
-    <header className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">ADMIN WORKSPACE</p><h1 className="mt-3 text-display font-semibold tracking-display">Content studio</h1><p className="mt-2 text-muted">Create, upload, and organize content here. No SQL or cloud console needed.</p></div>{can(user, 'candidates.view') && <Link className="outline-btn" to="/admin/users">Manage people</Link>}</header>
+    <header className="flex flex-wrap items-end justify-between gap-4"><div><BackLink /><p className="eyebrow mt-4">ADMIN WORKSPACE</p><h1 className="mt-3 text-display font-semibold tracking-display">Content studio</h1><p className="mt-2 text-muted">Create, upload, and organize content here. No SQL or cloud console needed.</p></div>{can(user, 'candidates.view') && <Link className="outline-btn" to="/admin/users">Manage people</Link>}</header>
     <nav aria-label="Content studio tools" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{areas.map(item => <button type="button" key={item.id} disabled={busy} aria-pressed={area === item.id} className={`surface min-h-24 p-4 text-left ${area === item.id ? 'border-accent bg-accent-soft' : ''}`} onClick={() => { setArea(item.id); setStatus(''); setError(''); }}><span className="block font-semibold">{item.title}</span><span className="mt-1 block text-callout text-muted">{item.help}</span></button>)}</nav>
     {error && <p role="alert" className="rounded-card bg-danger/5 p-4 text-danger">{error}{!loaded && <button type="button" className="link ml-3" onClick={() => { setError(''); void refresh().catch(e => setError(e.message)); }}>Retry loading</button>}</p>}
     {status && <p role="status" className="rounded-card bg-accent-soft p-4">{status}</p>}
@@ -100,7 +102,7 @@ export default function AdminPage() {
         <aside className="space-y-4"><label className="field">Choose a course<select className="input" value={topicSlug} disabled={busy} onChange={event => void loadTopic(event.target.value)}><option value="">Select a course</option>{categories.map(category => <optgroup key={category.id} label={category.name}>{category.topics.map(t => <option key={t.id} value={t.slug}>{t.name}</option>)}</optgroup>)}</select></label>
           <button type="button" className="link text-callout" onClick={() => setArea('courses')}>+ Create a course</button>
           <ol className="space-y-2">{topic?.lessons.map(lesson => <li key={lesson.id} className={`surface p-2 ${lessonId === lesson.id ? 'border-accent' : ''}`}><button type="button" className="min-h-11 w-full rounded-control px-2 py-2 text-left text-callout font-medium hover:bg-track" disabled={busy} onClick={() => void edit(lesson.slug)}>{lesson.stepNumber}. {lesson.title}</button><div className="flex items-center justify-between px-2"><span className="text-caption text-muted">{stageName(lesson.stage)} · {lesson.exclusive ? 'Exclusive' : 'Standard'}</span><button className="btn-danger" disabled={busy} onClick={() => void remove(lesson.id)}>Delete</button></div></li>)}</ol>
-          {topic && <button type="button" className="outline-btn w-full" disabled={busy} onClick={() => { if (discard()) { reset({ ...empty, stepNumber: Math.max(0, ...topic.lessons.map(l => l.stepNumber)) + 1 }); setStatus(''); } }}>+ Add lesson step</button>}
+          {topic && <button type="button" className="outline-btn w-full" disabled={busy} onClick={async () => { if (await discard()) { reset({ ...empty, stepNumber: Math.max(0, ...topic.lessons.map(l => l.stepNumber)) + 1 }); setStatus(''); } }}>+ Add lesson step</button>}
         </aside>
         <section className="min-w-0">{topic ? <><form onSubmit={save} className="space-y-5" aria-busy={busy}><fieldset disabled={busy} className="space-y-5">
           <div><p className="eyebrow">{topic.name}</p><h2 className="mt-2 text-title font-semibold">{lessonId ? 'Edit lesson step' : 'Add a lesson step'}</h2></div>

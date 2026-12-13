@@ -10,23 +10,23 @@
   @font-face { font-family: Archivo; font-weight: 700; src: url(../../frontend/node_modules/@fontsource/archivo/files/archivo-latin-700-normal.woff2); }
   @font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url(../../frontend/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2); }
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1200px; padding: 48px; background: #FCFCFD; color: #252932; font: 400 17px/1.5 Archivo, sans-serif; }
-  .label { font: 500 12px/1 "IBM Plex Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: #59616D; margin-bottom: 16px; }
+  body { width: 1200px; padding: 48px; background: #FFFFFF; color: #17181B; font: 400 17px/1.5 Archivo, sans-serif; }
+  .label { font: 500 12px/1 "IBM Plex Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: #5B5D63; margin-bottom: 16px; }
   h1 { font-size: 40px; line-height: 1.08; letter-spacing: -.035em; font-weight: 700; margin-bottom: 4px; }
-  .sub { color: #59616D; margin-bottom: 40px; }
+  .sub { color: #5B5D63; margin-bottom: 40px; }
   .row { display: grid; gap: 24px; margin-bottom: 40px; }
   .logos { grid-template-columns: 2fr 1fr 1fr; }
-  .tile { border: 1px solid #E6E7EB; border-radius: 14px; background: #fff; padding: 28px; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; }
-  .tile.dark { background: #10231E; border-color: #10231E; color: #fff; }
-  .tile.dark .cap { color: #C2CFDB; }
-  .cap { font-size: 13px; color: #59616D; margin-top: 16px; }
+  .tile { border: 1px solid #E4E4E7; border-radius: 14px; background: #fff; padding: 28px; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; }
+  .tile.dark { background: #111214; border-color: #111214; color: #fff; }
+  .tile.dark .cap { color: #B4B4BB; }
+  .cap { font-size: 13px; color: #5B5D63; margin-top: 16px; }
   .lockup { display: flex; align-items: center; gap: 12px; }
   .lockup svg { width: 48px; height: 48px; }
   .word { font-size: 34px; font-weight: 600; letter-spacing: -.02em; }
-  .word small { font-size: 18px; font-weight: 400; color: #59616D; margin-left: 8px; letter-spacing: 0; }
+  .word small { font-size: 18px; font-weight: 400; color: #5B5D63; margin-left: 8px; letter-spacing: 0; }
   .center { display: grid; place-items: center; flex: 1; }
   .swatches { grid-template-columns: repeat(6, 1fr); gap: 16px; }
-  .sw { border-radius: 14px; overflow: hidden; border: 1px solid #E6E7EB; background: #fff; }
+  .sw { border-radius: 14px; overflow: hidden; border: 1px solid #E4E4E7; background: #fff; }
   .chip { height: 88px; }
   .sw div.t { padding: 12px 14px; font-size: 13px; line-height: 1.4; }
   .sw b { display: block; font-size: 15px; }
@@ -44,29 +44,29 @@
   <div class="row logos">
     <div class="tile">
       <div class="center"><div class="lockup">
-        <svg viewBox="0 0 40 40"><path d="M7 25 17 7l5 9-7 12H7Zm13 6 9-15 5 9-4 6H20Z" fill="#10231E"/><circle cx="30" cy="8" r="3" fill="#10231E"/></svg>
+        <svg viewBox="0 0 40 40"><path d="M7 25 17 7l5 9-7 12H7Zm13 6 9-15 5 9-4 6H20Z" fill="#111214"/><circle cx="30" cy="8" r="3" fill="#111214"/></svg>
         <span class="word">Sarvaikam<small>Learn</small></span>
       </div></div>
       <div class="cap">Lockup: mark + wordmark (Archivo SemiBold) + product name. Gap = ¼ of the mark's height.</div>
     </div>
     <div class="tile dark">
       <div class="center"><svg viewBox="0 0 40 40" width="88" height="88"><path d="M7 25 17 7l5 9-7 12H7Zm13 6 9-15 5 9-4 6H20Z" fill="#fff"/><circle cx="30" cy="8" r="3" fill="#fff"/></svg></div>
-      <div class="cap">Mark, reversed: white on Forest.</div>
+      <div class="cap">Mark, reversed: white on Black.</div>
     </div>
     <div class="tile">
-      <div class="center"><svg viewBox="0 0 64 64" width="96" height="96"><rect width="64" height="64" rx="14" fill="#10231E"/><path d="M17 40 31 16l7 12-9 16H17Zm17 8 13-22 8 14-5 8H34Z" fill="#fff"/><circle cx="47" cy="17" r="5" fill="#E0A945"/></svg></div>
+      <div class="center"><svg viewBox="0 0 64 64" width="96" height="96"><rect width="64" height="64" rx="14" fill="#111214"/><path d="M17 40 31 16l7 12-9 16H17Zm17 8 13-22 8 14-5 8H34Z" fill="#fff"/><circle cx="47" cy="17" r="5" fill="#E0A945"/></svg></div>
       <div class="cap">App icon and favicon: the sun turns Gold.</div>
     </div>
   </div>
 
   <div class="label">Colour</div>
   <div class="row swatches">
-    <div class="sw"><div class="chip" style="background:#10231E"></div><div class="t"><b>Forest</b><span class="mono">#10231E</span><br>Logo, brand fills</div></div>
-    <div class="sw"><div class="chip" style="background:#A74412"></div><div class="t"><b>Ember</b><span class="mono">#A74412</span><br>Primary action, progress</div></div>
+    <div class="sw"><div class="chip" style="background:#111214"></div><div class="t"><b>Black</b><span class="mono">#111214</span><br>Logo, brand fills</div></div>
+    <div class="sw"><div class="chip" style="background:#7B1E3A"></div><div class="t"><b>Burgundy</b><span class="mono">#7B1E3A</span><br>Primary action, progress</div></div>
     <div class="sw"><div class="chip" style="background:#E0A945"></div><div class="t"><b>Gold</b><span class="mono">#E0A945</span><br>Completion only</div></div>
-    <div class="sw"><div class="chip" style="background:#252932"></div><div class="t"><b>Ink</b><span class="mono">#252932</span><br>Text</div></div>
-    <div class="sw"><div class="chip" style="background:#59616D"></div><div class="t"><b>Ink muted</b><span class="mono">#59616D</span><br>Secondary text</div></div>
-    <div class="sw"><div class="chip" style="background:#FCFCFD"></div><div class="t"><b>Canvas</b><span class="mono">#FCFCFD</span><br>Page background</div></div>
+    <div class="sw"><div class="chip" style="background:#17181B"></div><div class="t"><b>Ink</b><span class="mono">#17181B</span><br>Text</div></div>
+    <div class="sw"><div class="chip" style="background:#5B5D63"></div><div class="t"><b>Ink muted</b><span class="mono">#5B5D63</span><br>Secondary text</div></div>
+    <div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="t"><b>White</b><span class="mono">#FFFFFF</span><br>Page background</div></div>
   </div>
 
   <div class="label">Type</div>
