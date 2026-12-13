@@ -7,7 +7,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const read = (f) => fs.readFileSync(path.join(dir, f), "utf8");
+// Line endings are normalised: a Windows checkout may convert some files and not others.
+const read = (f) => fs.readFileSync(path.join(dir, f), "utf8").replace(/\r\n/g, "\n");
 const pages = fs.readdirSync(dir).filter((f) => f.endsWith(".html")).sort();
 const problems = [];
 const fail = (page, msg) => problems.push(`${page}: ${msg}`);
@@ -56,6 +57,25 @@ for (const page of pages) {
   if (!noindex && !listed.has(page)) fail("sitemap.xml", `misses ${page}`);
 }
 for (const page of listed) if (!pages.includes(page)) fail("sitemap.xml", `lists ${page}, which doesn't exist`);
+
+// --live: the home page's proof line (data-count) must match Learn's live catalogue (product.md 3.4).
+// A mismatch fails; Learn being unreachable only warns, so an outage elsewhere doesn't block this repository.
+if (process.argv.includes("--live")) {
+  const learn = "https://learn.sarvaikam.com/data";
+  try {
+    const get = async (f) => { const r = await fetch(`${learn}/${f}`); if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); return r.json(); };
+    const [categories, paths] = await Promise.all([get("categories.json"), get("paths.json")]);
+    const topics = categories.flatMap((c) => c.topics || []);
+    const actual = { topics: topics.length, lessons: topics.reduce((n, t) => n + (t.lessonCount || 0), 0), paths: paths.length };
+    const shown = Object.fromEntries([...home.matchAll(/data-count="(\w+)">(\d+)</g)].map((m) => [m[1], Number(m[2])]));
+    for (const [key, value] of Object.entries(actual)) {
+      if (shown[key] !== value) fail("index.html", `proof line shows ${shown[key]} ${key}; Learn has ${value}`);
+    }
+    if (!problems.length) console.log(`✓ proof line matches Learn: ${actual.topics} topics, ${actual.lessons} lessons, ${actual.paths} paths`);
+  } catch (e) {
+    console.warn(`! could not reach Learn to check the proof line (${e.message})`);
+  }
+}
 
 if (problems.length) {
   console.error(problems.map((p) => `✗ ${p}`).join("\n"));

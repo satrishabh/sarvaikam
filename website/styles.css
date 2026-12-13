@@ -34,7 +34,7 @@ a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
 .ways a:focus-visible { outline-color: var(--accent-on-night); }
 .path-learn a:focus-visible { outline-color: var(--accent); }
-.path-build a:focus-visible { outline-color: var(--on-accent); }
+.path-build a:focus-visible { outline-color: var(--accent-on-night); }
 .skip-link { position: absolute; left: 16px; top: -100px; z-index: 10; padding: 10px 14px; border-radius: 6px; background: var(--night); color: var(--color-on-brand); }
 .skip-link:focus { top: 12px; }
 .legal-page { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; line-height: 1.6; }
@@ -71,9 +71,10 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
     var(--paper);
 }
 .hero-copy { position: relative; z-index: 1; max-width: 610px; }
-.eyebrow, .section-tag, .preview-overline, .preview-subject, .preview-brand, .preview-caption,
-.path-meta, .path-kicker, .build-flow {
-  font-family: var(--mono); font-size: .65rem; font-weight: 500; letter-spacing: .095em;
+/* Labels are written in normal case and shown in capitals here, so screen readers read words, not letters. */
+.eyebrow, .section-tag, .preview-overline, .preview-subject, .preview-brand,
+.path-meta, .path-kicker, .build-flow, .level-pill {
+  font-family: var(--mono); font-size: .65rem; font-weight: 500; letter-spacing: .095em; text-transform: uppercase;
 }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 27px; color: var(--muted); }
 .eyebrow span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgb(var(--color-accent-rgb) / .14); }
@@ -88,8 +89,6 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 .button-primary:hover { background: var(--accent-strong); }
 .text-link { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; }
 .text-link span { color: var(--accent); }
-.hero-note { display: flex; align-items: center; gap: 11px; margin-top: 53px; color: var(--muted); font-size: .85rem; }
-.note-mark { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; color: var(--accent); background: var(--wash); font-size: .95rem; }
 
 .learning-preview {
   position: relative; z-index: 1; width: min(100%, 590px); justify-self: end; padding: 15px;
@@ -116,19 +115,13 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 .lesson-name { font-size: .78rem; font-weight: 600; }
 .lesson-arrow { color: var(--accent); text-align: right; }
 .preview-link { display: flex; justify-content: space-between; align-items: center; margin-top: 17px; color: var(--accent); font-size: .8rem; font-weight: 600; }
-.preview-sticker {
-  position: absolute; right: 34px; top: -32px; display: grid; place-items: center; gap: 2px;
-  width: 75px; height: 75px; border-radius: 50%;
-  color: var(--on-accent); background: var(--accent); font: 500 .5rem var(--mono); letter-spacing: .05em; transform: rotate(9deg);
-}
-.preview-sticker b { font-size: 1rem; }
-.preview-sticker span { white-space: nowrap; }
-.preview-caption { display: flex; align-items: center; gap: 9px; padding: 0 8px 2px; color: var(--muted); font-size: .5rem; }
-.preview-caption i { height: 1px; flex: 1; background: var(--line); }
-.hero-bottom { position: absolute; right: clamp(24px, 9vw, 140px); bottom: 25px; display: flex; align-items: center; gap: 12px; color: var(--muted); font: 500 .59rem var(--mono); letter-spacing: .1em; }
-.hero-bottom i { width: 22px; height: 1px; background: var(--color-line-strong); }
 
 .section-wrap { padding-right: clamp(24px, 12vw, 188px); padding-left: clamp(24px, 12vw, 188px); }
+/* Learn in numbers, right under the hero (product.md 3.4). */
+.proof { padding-top: 22px; padding-bottom: 22px; border-top: 1px solid var(--line); background: var(--paper); }
+.proof-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(20px, 4vw, 56px); margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: var(--text-callout); }
+.proof-list b { color: var(--ink); font-weight: 700; }
+
 .purpose { padding-top: 112px; padding-bottom: 122px; background: var(--wash); }
 .section-tag { display: flex; align-items: center; gap: 12px; color: var(--muted); }
 .section-tag span:first-child { color: var(--accent); }
@@ -137,8 +130,6 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 .purpose h2 em { color: var(--accent); font-style: normal; white-space: nowrap; }
 .purpose-copy { max-width: 470px; padding-top: 6px; }
 .purpose-copy p, .ways-heading p, .path-description { margin: 0 0 17px; color: var(--muted); font-size: .97rem; line-height: 1.8; }
-.purpose-signoff { display: block; margin-top: 24px; color: var(--ink); font-size: .88rem; font-weight: 600; }
-.purpose-signoff b { margin-left: 5px; color: var(--accent); }
 
 .ways { padding: 83px 0 99px; color: var(--color-on-brand); background: var(--night); }
 .section-tag-light { color: #b9b9c0; }
@@ -150,18 +141,20 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .path-card { position: relative; display: flex; flex-direction: column; min-height: 390px; padding: 26px clamp(22px, 3vw, 39px) 27px; border-radius: 14px; color: var(--ink); }
 .path-learn { background: var(--paper); }
-.path-build { color: var(--on-accent); background: var(--accent); }
-.path-meta { display: flex; align-items: center; justify-content: space-between; font-size: .58rem; opacity: .8; }
+/* Black is the brand fill (product.md 1.7); Burgundy is for the primary action and progress only. The card sits on
+   the black section, so a hairline keeps its edge. */
+.path-build { color: var(--color-on-brand); background: var(--night); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); }
+.path-meta { display: flex; align-items: center; justify-content: space-between; font-size: .75rem; opacity: .8; }
 .path-icon { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid currentColor; border-radius: 50%; font: 1rem Arial, sans-serif; }
-.path-kicker { margin: 25px 0 10px; font-size: .58rem; opacity: .8; }
+.path-kicker { margin: 25px 0 10px; font-size: .75rem; opacity: .8; }
 .path-card h3 { margin: 0; text-wrap: balance; font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1; font-weight: 700; letter-spacing: -.045em; }
 .path-description { max-width: 450px; margin: 14px 0 18px; color: inherit; font-size: .86rem; opacity: .85; }
 .topic-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: auto 0 20px; }
 .topic-chips span { padding: 7px 10px; border: 1px solid var(--color-line-strong); border-radius: 999px; font-size: .7rem; font-weight: 600; }
-.build-flow { display: flex; align-items: center; gap: clamp(8px, 1.8vw, 21px); margin: auto 0 20px; font-size: .59rem; }
+.build-flow { display: flex; align-items: center; gap: clamp(8px, 1.8vw, 21px); margin: auto 0 20px; font-size: .75rem; }
 .build-flow span { display: flex; align-items: center; gap: 6px; }
 .build-flow i { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid rgb(255 255 255 / .55); border-radius: 50%; font-style: normal; font-size: .5rem; }
-.build-flow b { color: var(--on-accent); font-size: .9rem; }
+.build-flow b { color: var(--accent-on-night); font-size: .9rem; }
 .path-link { display: flex; align-items: center; justify-content: space-between; min-height: 45px; padding-top: 13px; border-top: 1px solid var(--line); font-size: .82rem; font-weight: 700; }
 .path-learn .path-link { color: var(--accent); }
 .path-build .path-link { border-color: rgb(255 255 255 / .35); }
@@ -201,10 +194,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
   .hero { min-height: 0; grid-template-columns: 1fr; gap: 37px; padding: 58px 24px 70px; }
   .hero h1 { font-size: clamp(3.4rem, 14vw, 6rem); }
   .hero-text { max-width: 540px; font-size: .97rem; }
-  .hero-note { margin-top: 32px; }
   .learning-preview { width: min(100%, 590px); justify-self: center; transform: rotate(.5deg); }
-  .preview-sticker { top: -26px; right: 14px; width: 66px; height: 66px; font-size: .46rem; }
-  .hero-bottom { right: 24px; bottom: 22px; }
   .section-wrap { padding-right: 24px; padding-left: 24px; }
   .purpose { padding-top: 78px; padding-bottom: 84px; }
   .purpose-grid { grid-template-columns: 1fr; gap: 25px; margin-top: 35px; }
@@ -233,9 +223,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
   .level-pill { padding: 6px; font-size: .5rem; }
   .lesson-list a { grid-template-columns: 24px 1fr 16px; gap: 7px; }
   .lesson-name { font-size: .72rem; }
-  .preview-caption { font-size: .48rem; }
-  .preview-sticker { top: -24px; right: 10px; width: 60px; height: 60px; font-size: .42rem; }
-  .build-flow { gap: 7px; font-size: .52rem; }
+  .build-flow { gap: 7px; font-size: .68rem; }
   .build-flow span { gap: 4px; }
   .build-flow i { width: 19px; height: 19px; }
 }
