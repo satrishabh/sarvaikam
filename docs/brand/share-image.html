@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Source of website/og-image.png, the picture shown when a sarvaikam.com link is shared (product.md 3.6, W7).
+     Render: node docs/brand/render-share.mjs (see the comment there). No numbers here: an image can't be checked
+     against Learn's catalogue the way the home page's proof line is, so it would go stale. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sarvaikam share image</title>
+<style>
+  @font-face { font-family: Archivo; font-weight: 400; src: url(../../website/fonts/archivo-latin-400-normal.woff2); }
+  @font-face { font-family: Archivo; font-weight: 600; src: url(../../website/fonts/archivo-latin-600-normal.woff2); }
+  @font-face { font-family: Archivo; font-weight: 700; src: url(../../website/fonts/archivo-latin-700-normal.woff2); }
+  @font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url(../../website/fonts/ibm-plex-mono-latin-500-normal.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    display: flex; flex-direction: column; justify-content: space-between; padding: 72px 84px 64px;
+    color: #17181B; font-family: Archivo, sans-serif;
+    background: radial-gradient(ellipse at 88% 18%, rgb(123 30 58 / .12), transparent 40%), #FFFFFF;
+  }
+  .lockup { display: flex; align-items: center; gap: 16px; }
+  .lockup svg { width: 60px; height: 60px; }
+  .lockup span { font-size: 40px; font-weight: 600; letter-spacing: -.02em; }
+  h1 { font-size: 108px; line-height: .95; font-weight: 700; letter-spacing: -.05em; }
+  h1 em { color: #7B1E3A; font-style: normal; }
+  .foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .foot p { max-width: 720px; color: #5B5D63; font-size: 30px; line-height: 1.35; }
+  .foot b { color: #17181B; font-weight: 600; }
+  .url { font: 500 22px "IBM Plex Mono", monospace; letter-spacing: .04em; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="lockup">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 25 17 7l5 9-7 12H7Zm13 6 9-15 5 9-4 6H20Z" fill="#111214"/><circle cx="30" cy="8" r="3" fill="#111214"/></svg>
+    <span>Sarvaikam</span>
+  </div>
+  <h1>Technology,<br>in <em>more hands.</em></h1>
+  <div class="foot">
+    <p><b>Free, step-by-step learning paths</b> in cloud, software, data and AI.</p>
+    <span class="url">sarvaikam.com</span>
+  </div>
+</body>
+</html>

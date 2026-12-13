@@ -19,6 +19,9 @@ const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m
 
 const home = read("index.html");
 const titles = new Map();
+const descriptions = new Map();
+// A PNG's width and height are the two big-endian numbers after the IHDR chunk's name.
+const pngSize = (file) => { const b = fs.readFileSync(file); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
 for (const page of pages) {
   const html = read(page);
   for (const tag of ["header", "footer"]) {
@@ -37,6 +40,31 @@ for (const page of pages) {
   } else if (!/<link rel="canonical" href="https:\/\/sarvaikam\.com\//.test(html)) fail(page, "no canonical URL");
   if (!/<a class="skip-link" href="#main">/.test(html) || !/<main id="main"/.test(html)) fail(page, "no skip link to #main");
 
+  // Search and sharing (product.md 3.6, W7): a description of its own, and sharing tags that agree with the page.
+  if (page !== "404.html") {
+    const meta = (attr, name) => (html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)">`)) || [])[1];
+    const description = meta("name", "description");
+    if (!description) fail(page, "no meta description");
+    else if (descriptions.has(description)) fail(page, `same description as ${descriptions.get(description)}`);
+    else descriptions.set(description, page);
+    if (description && description.length > 160) fail(page, `description is ${description.length} characters; search results cut it at about 160`);
+    const canonical = (html.match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
+    if (meta("property", "og:url") !== canonical) fail(page, "og:url differs from the canonical URL");
+    if (meta("property", "og:title") !== title?.replace(/&/g, "&amp;")) fail(page, "og:title differs from the title");
+    if (meta("property", "og:description") !== description) fail(page, "og:description differs from the description");
+    if (meta("name", "twitter:card") !== "summary_large_image") fail(page, "twitter:card is not summary_large_image");
+    const image = meta("property", "og:image");
+    const local = image && image.startsWith("https://sarvaikam.com/") && image.slice("https://sarvaikam.com/".length);
+    if (!local || !fs.existsSync(path.join(dir, local))) fail(page, `og:image ${image} is not a file this site serves`);
+    else {
+      const [w, h] = pngSize(path.join(dir, local));
+      if (`${w}x${h}` !== `${meta("property", "og:image:width")}x${meta("property", "og:image:height")}`) {
+        fail(page, `og:image is ${w}x${h} but the tags say ${meta("property", "og:image:width")}x${meta("property", "og:image:height")}`);
+      }
+    }
+    if (!meta("property", "og:image:alt")) fail(page, "no og:image:alt");
+  }
+
   // Internal links and images must reach a file that exists and, with a fragment, an id on that page.
   for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(https?:|mailto:)/.test(href) || href === "#") continue;
@@ -47,11 +75,33 @@ for (const page of pages) {
   }
 }
 
-// The Docker image copies files by name, so a new page must be added there too.
+// The Docker image copies files by name, so every file the site serves must be listed there. Only the build and
+// check files stay out of the image.
+const notServed = new Set(["Dockerfile", "README.md", "nginx.conf", "check-site.mjs"]);
 const copied = (read("Dockerfile").match(/^COPY (.+) \/usr\/share\/nginx\/html\/$/m) || [, ""])[1].split(/\s+/);
-for (const page of pages) if (!copied.includes(page)) fail("Dockerfile", `does not copy ${page}`);
+for (const file of fs.readdirSync(dir)) {
+  if (fs.statSync(path.join(dir, file)).isFile() && !notServed.has(file) && !copied.includes(file)) {
+    fail("Dockerfile", `does not copy ${file}`);
+  }
+}
 for (const folder of ["brand", "fonts"]) {
   if (!new RegExp(`^COPY ${folder} /usr/share/nginx/html/${folder}$`, "m").test(read("Dockerfile"))) fail("Dockerfile", `does not copy ${folder}/`);
+}
+
+// Home's structured data must parse, name the organisation, and point at files this site serves.
+const ld = (home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1];
+if (!ld) fail("index.html", "no structured data (application/ld+json)");
+else {
+  try {
+    const graph = JSON.parse(ld)["@graph"] || [];
+    const org = graph.find((n) => n["@type"] === "Organization");
+    if (!org || org.name !== "Sarvaikam") fail("index.html", "structured data has no Organization named Sarvaikam");
+    for (const url of JSON.stringify(graph).match(/https:\/\/sarvaikam\.com\/[^"#]+\.(png|svg)/g) || []) {
+      if (!fs.existsSync(path.join(dir, url.slice("https://sarvaikam.com/".length)))) fail("index.html", `structured data points at missing ${url}`);
+    }
+  } catch (e) {
+    fail("index.html", `structured data is not valid JSON (${e.message})`);
+  }
 }
 
 // The brand page offers the logo files from docs/brand (product.md 1.6), so the copies must stay identical.
@@ -103,4 +153,4 @@ if (problems.length) {
   console.error(problems.map((p) => `✗ ${p}`).join("\n"));
   process.exit(1);
 }
-console.log(`✓ ${pages.length} pages: same header and footer, one h1, unique titles, links resolve, Dockerfile and sitemap match`);
+console.log(`✓ ${pages.length} pages: same header and footer, one h1, unique titles and descriptions, sharing tags and structured data agree, links resolve, Dockerfile and sitemap match`);
