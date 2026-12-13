@@ -9,7 +9,7 @@ partner who needs our logo. It has three parts. Each is designed and written one
 | Part | What it decides | Status |
 | --- | --- | --- |
 | 1. [Brand identity](#part-1--brand-identity) | Name, purpose, voice, logo, colour, type | **v1, 2026-12-13** |
-| 2. Trademark | What to register, in which classes, and how to protect it | Next |
+| 2. [Trademark](#part-2--trademark) | What to register, in which classes, and how to protect it | **v1, 2026-12-13**: a plan, not yet filed |
 | 3. Website | What sarvaikam.com is for, its pages, and how it carries the brand | After part 2 |
 
 Where this document and the code disagree, the code's design tokens (`frontend/design-tokens.json`) are the source
@@ -212,4 +212,149 @@ Each is a small change. 1, 2, 4 and the colour half of 6 were done on 2026-12-13
 
 - The exact meaning and pronunciation of the name (1.2).
 - Whether AIO stays a separate product name or becomes "Sarvaikam Build" (the website's nav already calls that
-  section "Build"). This matters for Part 2: each name we register costs a separate application.
+  section "Build"). This matters for Part 2: each name we register costs a separate application, and "AIO" on its
+  own is a weak mark (2.1).
+
+---
+
+## Part 2 — Trademark
+
+Status: a plan, checked on 2026-12-13. Nothing is filed yet. This is not legal advice. Before filing, have a
+trademark attorney run a full search on the official register and review the plan, above all 2.3.
+
+### 2.1 What to protect
+
+| Priority | Mark | Type | Why |
+| --- | --- | --- | --- |
+| 1 | **SARVAIKAM** | Word mark | The asset that matters most. A word mark protects the name in any typeface, colour or logo, so it covers the wordmark in Part 1 and every product named "Sarvaikam …". |
+| 2 | The peaks-and-sun mark (`docs/brand/mark.svg`) | Device mark | Protects the logo by itself. File it in black and white: under Indian law a mark registered without a colour limitation counts as registered for all colours (Trade Marks Act 1999, s.10(2)), so a later colour change doesn't need a new filing. |
+| Later | "Technology, in more hands." | Word mark | Only once the line is in steady public use. Slogans are harder to register and worth less than the name. |
+| Don't | "Sarvaikam Learn", "AIO" | — | "Learn" adds nothing the SARVAIKAM registration doesn't already cover. "AIO" is the common abbreviation of "all-in-one": descriptive, so weak and hard to register. If the build product needs its own protected name, that argues for "Sarvaikam Build" (1.11). |
+
+### 2.2 Which classes
+
+India uses the Nice Classification. Its 13th edition took effect on 1 January 2026, and new applications are
+classified under it. Each class is a separate fee.
+
+| Class | Covers, for us | Products | Priority |
+| --- | --- | --- | --- |
+| **41** | Education; providing online courses and training; arranging tests and assessments (interview practice); providing online, non-downloadable electronic publications (lessons) | Sarvaikam Learn | **File first.** This is what Sarvaikam does today. |
+| **42** | Software as a service; platform as a service (AIO's build and deploy pipeline); providing temporary use of online, non-downloadable software; AI as a service (the 13th edition lists this in class 42 explicitly; it covers the Claude assistant) | AIO, the app, the assistant | **File first**, but read 2.3: there is a close earlier filing here. |
+| **9** | Downloadable software and mobile apps; downloadable electronic publications | An installable app, offline lessons | File with the others if the budget allows. Otherwise file within the year, before a store app ships. |
+| 35 | Recruitment and matching employers with candidates | Business access (1.4) | Only when business access is public. |
+
+### 2.3 What the search found
+
+On 2026-12-13 we searched the register through QuickCompany, a third-party copy of the Indian register, and checked
+company names. The official search (IP India's public search) now requires a sign-in with a one-time code, so it
+has **not been run yet**. Treat everything below as a first look: the copy can be stale, and only the top results
+were read.
+
+| Mark | Class | Status | Risk for us |
+| --- | --- | --- | --- |
+| No mark named SARVAIKAM | — | — | Good: the name looks unclaimed. A web search finds no other use of the word at all. |
+| **SARVAIKA**, application 7938591, filed 19 Aug 2026 by an individual | 42: AI software as a service, AI as a service, routing queries to language models | Ready for examination | **High, in class 42.** One letter from our name, in the same kind of service. An examiner may cite it against our class 42 application, and its owner could oppose ours. |
+| SARVAM, applications 6047021 and 6047022, filed 1 Aug 2023 (an AI-software owner) | 9, 42: AI and machine-learning software, AI research and SaaS | Registered | **Medium.** It shares the "Sarva-" start, but it is a different, common word ("all"). Newer SARVAM applications in 9 and 42 were filed on 14 Oct 2026. |
+| VIDYA SARVAM, IDAM SARVAM (registered); SARVAGYAM (filed 2025) | 41: education | Registered or under examination | **Low.** Many "Sarva-" marks already coexist in education, which suggests the registry accepts the shared Sanskrit root when the rest of the word differs. |
+| SARVAIKA PRIVATE LIMITED (company, Karnataka, 2020) | — | Struck off | None today. |
+
+**What dates we can prove.** The earliest dated evidence that Sarvaikam is ours is the domain, registered on
+**28 Feb 2026**. The first public product use we can prove is later: the code from 25 Oct 2026, the organisation site
+from 3 Nov 2026 (git history), and Learn's live site from 3 Dec 2026. Registering a domain is not by itself use of a
+trademark in trade. So on the evidence we hold, SARVAIKA's filing (19 Aug 2026) is earlier than our first proven
+use.
+
+**What to do about it:**
+
+1. **File SARVAIKAM in class 41 and class 9 now.** SARVAIKA's application doesn't cover them.
+2. **For class 42, collect any earlier use first.** That means anything dated before 19 Aug 2026 that shows the name
+   used publicly for a service: invoices, emails sent from the domain, a site on Hostinger, social posts, a
+   presentation. With it, we can claim earlier use, oppose SARVAIKA when it is published and defend our own filing.
+   Without it, file class 42 anyway, because a pending application still sets our date. Expect an objection citing
+   SARVAIKA, and answer that the words, their meanings and the services differ: AI query routing on their side, a
+   learning and deployment platform on ours. The attorney's view of this point decides the class 42 strategy.
+3. **Watch SARVAIKA.** Look up application 7938591 once a month. When it is published in the Trade Marks Journal,
+   there are **four months** to oppose it (Trade Marks Rules 2017, rule 42). Decide then, with the attorney.
+
+### 2.4 Before filing: the founder's checklist
+
+- [ ] **Run the official search:** IP India public search (tmrsearch.ipindia.gov.in), signed in with a one-time
+      code. Search SARVAIKAM, SARVAIKA, SARVAEKAM and SARVEKAM, word and phonetic, in classes 9, 41 and 42. Or have
+      the attorney do it.
+- [ ] **Decide who the applicant is:** you as an individual, or a company. Either can file. A mark filed by an
+      individual can later be assigned to a company and the assignment recorded with the registry. Fees differ
+      (2.6).
+- [ ] **Collect evidence of use, with dates.** Screenshots of the live sites, the first invoice or user, anything
+      from before 19 Aug 2026 (2.3). If the application claims use from a date rather than "proposed to be used", it
+      needs an affidavit with this evidence.
+- [ ] **Confirm what the name means (1.2).** The application asks for the meaning or transliteration of a word that
+      isn't English, so "all as one" (or the correct reading) must be settled first.
+- [ ] **Claim the lower fee if eligible:** DPIIT recognition as a startup, or registration as a small enterprise
+      (Udyam). Confirm eligibility and the supporting document with the attorney before filing.
+- [ ] **Renew the domain:** sarvaikam.com expires on **28 Feb 2027**. Turn on auto-renew. Consider registering
+      sarvaikam.in as well.
+
+### 2.5 How filing works in India
+
+1. **File** Form TM-A online at IP India (ipindiaonline.gov.in). You get an application number the same day, and
+   from then on can mark the name ™.
+2. **Examination.** The registry checks the application and may raise objections in an examination report. Reply by
+   the deadline in the report, or the application is treated as abandoned. Paying for expedited examination (Form
+   TM-M) means it is normally examined within about three months (rule 34).
+3. **Publication** in the Trade Marks Journal, then **four months** in which anyone can oppose (rule 42).
+4. **Registration**, unopposed or once an opposition is decided. Registration lasts **10 years** from the date of
+   application and can be renewed for 10 years at a time (Form TM-R), for ever.
+
+How long this takes depends on objections and oppositions. Without either, it usually takes months, not weeks. The
+date that counts is the date of application, which is why to file early.
+
+### 2.6 What it costs
+
+These are official fees, per mark per class, for e-filing, from IP India's fee page (last updated 24 Feb 2026) and
+the Trade Marks Rules 2017. No later revision was found. Recheck the fee page on the day of filing.
+
+| Fee | Individual, startup or small enterprise | Anyone else (a company or LLP that isn't a startup or small enterprise) |
+| --- | --- | --- |
+| Application (TM-A), per class | ₹4,500 | ₹9,000 |
+| Expedited examination (TM-M) | ₹20,000 | ₹40,000 |
+| Renewal every 10 years (TM-R), per class | ₹9,000 | ₹9,000 |
+
+| Plan | Classes | Official fees (lower rate / higher rate) |
+| --- | --- | --- |
+| Word mark only, core | 41, 42 | ₹9,000 / ₹18,000 |
+| **Word mark, recommended** | 41, 42, 9 | **₹13,500 / ₹27,000** |
+| Word mark and logo | 41, 42, 9, twice | ₹27,000 / ₹54,000 |
+
+Attorney fees are extra. The government's startup scheme (SIPP) has paid trademark facilitators for DPIIT-recognised
+startups. Its last extension shown on IP India's page started on 1 Apr 2023 for three years, so check whether it is
+still running before counting on it. Filing fees are not refunded if the application is refused.
+
+### 2.7 Using the marks correctly
+
+- **Now:** use **™** after SARVAIKAM on the website footer and the app's About page. It claims the mark and has
+  no legal effect.
+- **Only after registration:** use **®**, and only in the classes it is registered in. Marking an unregistered mark
+  ® is an offence (Trade Marks Act 1999, s.107).
+- Use the name as a name, not a verb or a generic noun: "learn on Sarvaikam", not "sarvaikam it". Use it the same
+  way everywhere (Part 1). Consistent use is what a registration protects and what evidence of use has to show.
+- Keep dated proof of use as it happens: one screenshot of each site per quarter, kept with the filing papers.
+
+### 2.8 Sources
+
+Checked 2026-12-13:
+
+- Fees: [IP India, forms and official fees](https://ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees)
+  (last updated 24 Feb 2026); [Trade Marks Rules 2017](https://ipindia.gov.in/tm-rules-2017) (rules 34, 42, 57–60).
+- Startup scheme: [IP India, SIPP](https://ipindia.gov.in/page-content/startups-intellectual-property-protection-sipp).
+- Nice 13th edition: [WIPO](https://www.wipo.int/en/web/madrid-system/w/news/2025/coming-on-january-1-2026-thirteenth-edition-of-the-nice-classification);
+  AI as a service in class 42: [Burges Salmon](https://www.burges-salmon.com/articles/102lz6a/navigating-the-2026-updates-to-nice-classification-key-insights-for-brand-owners).
+- Register entries (third-party copy): [search "sarvaikam"](https://www.quickcompany.in/trademarks?q=sarvaikam),
+  [SARVAIKA 7938591](https://www.quickcompany.in/trademarks/7938591-c2b2-sarvaika),
+  [SARVAM 6047021](https://www.quickcompany.in/trademarks/6047021-sarvam),
+  [SARVAM 6047022](https://www.quickcompany.in/trademarks/6047022-sarvam),
+  [VIDYA SARVAM](https://www.quickcompany.in/trademarks/5252397-vidya-sarvam),
+  [IDAM SARVAM](https://www.quickcompany.in/trademarks/4947662-idam-sarvam),
+  [SARVAGYAM](https://www.quickcompany.in/trademarks/7210308-aa05-sarvagyam),
+  [SARVAIKA PRIVATE LIMITED](https://www.quickcompany.in/company/sarvaika-private-limited).
+- Dates of use: this repository's git history; the domain's registration record (RDAP, Verisign).
+- Official search, not yet run: [IP India public search](https://tmrsearch.ipindia.gov.in/tmrpublicsearch/).
