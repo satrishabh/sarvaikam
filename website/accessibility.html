@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sarvaikam.com/accessibility.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/tokens.css">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Accessibility — Sarvaikam</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Sarvaikam, home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M7 25 17 7l5 9-7 12H7Zm13 6 9-15 5 9-4 6H20Z" fill="currentColor"/>
+            <circle cx="30" cy="8" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Sarvaikam</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#learn">Learn</a>
+        <a href="/#build">AIO</a>
+        <a href="/#purpose">About</a>
+      </nav>
+      <a class="header-cta" href="https://learn.sarvaikam.com">
+        Start learning <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+    <main id="main" tabindex="-1" class="legal-page">
+      <h1>Accessibility</h1>
+      <p class="lead">sarvaikam.com is built to the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA: for people who use a keyboard, a screen reader, large text or a small screen. This statement covers this site. Sarvaikam Learn and AIO are separate sites.</p>
+
+      <h2 id="rely">What you can rely on</h2>
+      <ul>
+        <li>Everything works with a keyboard. <kbd>Tab</kbd> moves between links, a visible ring shows where you are, and “Skip to content” jumps past the navigation.</li>
+        <li>Every page has one main heading, landmarks for the header, navigation, main content and footer, and labels that screen readers announce.</li>
+        <li>The browser’s zoom works up to 400% without content being cut off or needing sideways scrolling.</li>
+        <li>Text and controls meet AA contrast.</li>
+        <li>Navigation links and buttons are at least 44 pixels tall.</li>
+        <li>Animations are turned off when your device asks for reduced motion.</li>
+        <li>Nothing on the site has a time limit, plays sound or flashes, and the site needs no JavaScript.</li>
+      </ul>
+
+      <h2 id="tested">How it is tested</h2>
+      <p>Every change is checked by scripts before it ships. They run the automated WCAG rules (axe) on every page at 1440, 980, 390 and 320 pixels wide, check that nothing scrolls sideways, press <kbd>Tab</kbd> through every page to check that focus is always visible, and measure the height of every navigation link and button. The last run, on 13 December 2026, found no failures.</p>
+
+      <h2 id="gaps">What we have not checked yet</h2>
+      <ul>
+        <li>A full pass with screen readers by a person: VoiceOver, TalkBack and NVDA. Scripts can’t judge how the site sounds.</li>
+        <li>Windows contrast themes (forced colours).</li>
+        <li>The site has one light colour scheme. It does not follow a device’s dark mode yet.</li>
+      </ul>
+
+      <h2 id="report">Tell us about a barrier</h2>
+      <p>If something on this site is hard or impossible for you to use, please email <a href="mailto:sarvaikam@gmail.com">sarvaikam@gmail.com</a> with what you were trying to do, the page, and the device or assistive technology you use.</p>
+      <p class="meta">Statement last reviewed on 13 December 2026.</p>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Sarvaikam, home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M7 25 17 7l5 9-7 12H7Zm13 6 9-15 5 9-4 6H20Z" fill="currentColor"/>
+              <circle cx="30" cy="8" r="3" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">Sarvaikam</span>
+        </a>
+        <p>Bringing technology within reach.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://learn.sarvaikam.com">Sarvaikam Learn</a>
+        <a href="https://app.sarvaikam.com">AIO sign-in</a>
+        <a href="/accessibility.html" aria-current="page">Accessibility</a>
+        <a href="/brand.html">Brand</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <small>© 2026 Sarvaikam™</small>
+    </footer>
+  </body>
+</html>

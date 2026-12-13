@@ -48,7 +48,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
   justify-content: space-between; gap: 28px; padding: 0 clamp(22px, 6vw, 92px);
   border-bottom: 1px solid var(--line);
 }
-.brand { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex: none; min-height: 44px; }
 .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; color: var(--night); }
 .brand-mark svg { width: 100%; height: 100%; }
 .brand-name { font-size: 1.2rem; line-height: 1; font-weight: 600; letter-spacing: var(--tracking-heading); }
@@ -56,7 +56,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 .site-nav a, .header-cta { font-size: .82rem; font-weight: 600; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
 .site-nav a:hover, .text-link:hover { color: var(--accent); }
-.header-cta { display: inline-flex; align-items: center; gap: 13px; padding: 12px 15px; border: 1px solid var(--color-line-strong); border-radius: 999px; white-space: nowrap; }
+.header-cta { display: inline-flex; align-items: center; min-height: 44px; gap: 13px; padding: 12px 15px; border: 1px solid var(--color-line-strong); border-radius: 999px; white-space: nowrap; }
 .header-cta span { color: var(--accent); font-size: 1rem; }
 .header-cta:hover { color: var(--color-on-brand); border-color: var(--night); background: var(--night); }
 .header-cta:hover span { color: inherit; }
@@ -87,7 +87,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 .button span { font-size: 1rem; }
 .button-primary { color: var(--on-accent); background: var(--accent); }
 .button-primary:hover { background: var(--accent-strong); }
-.text-link { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: .85rem; font-weight: 600; }
 .text-link span { color: var(--accent); }
 
 .learning-preview {
@@ -114,7 +114,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 .lesson-number { color: var(--muted); font: 500 .65rem var(--mono); }
 .lesson-name { font-size: .78rem; font-weight: 600; }
 .lesson-arrow { color: var(--accent); text-align: right; }
-.preview-link { display: flex; justify-content: space-between; align-items: center; margin-top: 17px; color: var(--accent); font-size: .8rem; font-weight: 600; }
+.preview-link { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-top: 9px; color: var(--accent); font-size: .8rem; font-weight: 600; }
 
 .section-wrap { padding-right: clamp(24px, 12vw, 188px); padding-left: clamp(24px, 12vw, 188px); }
 /* Learn in numbers, right under the hero (product.md 3.4). */
@@ -230,4 +230,36 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Accessibility, Brand and 404 pages (product.md 3.5, W6). They share the legal pages' reading column. */
+.legal-page .lead { color: var(--muted); font-size: 1.1rem; }
+.legal-page .meta { margin-top: 2rem; color: var(--muted); font-size: var(--text-caption); }
+.legal-page h3 { font-size: 1rem; font-weight: 600; margin-top: 1.5rem; }
+.legal-page li + li { margin-top: .4rem; }
+.legal-page kbd, .legal-page code, .legal-page .mono { font-family: var(--mono); font-size: .9em; }
+.legal-page kbd { padding: 1px 6px; border: 1px solid var(--color-line-strong); border-radius: 4px; background: var(--color-track); }
+
+.brand-assets { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+.brand-assets li { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.legal-page .brand-assets li + li { margin-top: 0; }
+.brand-assets span:not(.asset-tile) { color: var(--muted); font-size: var(--text-caption); }
+.brand-assets a { display: inline-flex; align-items: center; min-height: 44px; }
+.asset-tile { display: grid; place-items: center; height: 128px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.asset-tile-dark { border-color: var(--night); background: var(--night); }
+
+.swatches { padding: 0; list-style: none; }
+.swatches li { display: grid; grid-template-columns: 40px auto auto 1fr; align-items: center; gap: 4px 12px; }
+.swatches li span:last-child { color: var(--muted); }
+.swatch { width: 40px; height: 40px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); }
+.swatch-brand { background: var(--color-brand); }
+.swatch-accent { background: var(--color-accent); }
+.swatch-gold { background: var(--color-gold); }
+.swatch-ink { background: var(--color-ink); }
+.swatch-ink-muted { background: var(--color-ink-muted); }
+.swatch-canvas { background: var(--color-canvas); }
+@media (max-width: 520px) {
+  .swatches li { grid-template-columns: 40px 1fr; }
+  .swatches li code { grid-column: 2; }
+  .swatches li span:last-child { grid-column: 2; }
 }

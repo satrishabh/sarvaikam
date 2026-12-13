@@ -31,11 +31,14 @@ for (const page of pages) {
   if (!title) fail(page, "no title");
   else if (titles.has(title)) fail(page, `same title as ${titles.get(title)}`);
   else titles.set(title, page);
-  if (!/<link rel="canonical" href="https:\/\/sarvaikam\.com\//.test(html)) fail(page, "no canonical URL");
+  // The 404 page is served at any missing address, so it has no canonical URL and stays out of search.
+  if (page === "404.html") {
+    if (!/<meta name="robots" content="noindex/.test(html)) fail(page, "must be noindex");
+  } else if (!/<link rel="canonical" href="https:\/\/sarvaikam\.com\//.test(html)) fail(page, "no canonical URL");
   if (!/<a class="skip-link" href="#main">/.test(html) || !/<main id="main"/.test(html)) fail(page, "no skip link to #main");
 
-  // Internal links must reach a file that exists and, with a fragment, an id on that page.
-  for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+  // Internal links and images must reach a file that exists and, with a fragment, an id on that page.
+  for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(https?:|mailto:)/.test(href) || href === "#") continue;
     const [file, frag] = href.split("#");
     const target = file === "" ? page : file === "/" ? "index.html" : file.replace(/^\//, "");
@@ -47,6 +50,25 @@ for (const page of pages) {
 // The Docker image copies files by name, so a new page must be added there too.
 const copied = (read("Dockerfile").match(/^COPY (.+) \/usr\/share\/nginx\/html\/$/m) || [, ""])[1].split(/\s+/);
 for (const page of pages) if (!copied.includes(page)) fail("Dockerfile", `does not copy ${page}`);
+for (const folder of ["brand", "fonts"]) {
+  if (!new RegExp(`^COPY ${folder} /usr/share/nginx/html/${folder}$`, "m").test(read("Dockerfile"))) fail("Dockerfile", `does not copy ${folder}/`);
+}
+
+// The brand page offers the logo files from docs/brand (product.md 1.6), so the copies must stay identical.
+const brandSource = path.join(dir, "..", "docs", "brand");
+for (const file of fs.readdirSync(path.join(dir, "brand"))) {
+  const source = path.join(brandSource, file);
+  if (!fs.existsSync(source)) fail(`brand/${file}`, "has no source in docs/brand");
+  else if (fs.readFileSync(source, "utf8").replace(/\r\n/g, "\n") !== read(`brand/${file}`)) fail(`brand/${file}`, "differs from docs/brand");
+}
+
+// The colours the brand page prints must be the tokens' light-theme values (its swatches draw from the tokens).
+const tokens = read("tokens.css");
+for (const [, token, hex] of read("brand.html").matchAll(/data-token="([\w-]+)">(#[0-9A-Fa-f]{6})</g)) {
+  const value = (tokens.match(new RegExp(`--color-${token}: (#[0-9a-f]{6});`)) || [])[1];
+  if (!value) fail("brand.html", `no --color-${token} in tokens.css`);
+  else if (value.toLowerCase() !== hex.toLowerCase()) fail("brand.html", `${token} shows ${hex}; tokens.css has ${value}`);
+}
 
 // The sitemap lists exactly the pages that search engines may index.
 const listed = new Set([...read("sitemap.xml").matchAll(/<loc>https:\/\/sarvaikam\.com\/([^<]*)<\/loc>/g)]

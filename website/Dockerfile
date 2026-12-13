@@ -4,7 +4,8 @@ USER root
 RUN apk update && apk upgrade --no-cache
 USER 101:101
 
-COPY index.html tokens.css styles.css favicon.svg robots.txt sitemap.xml privacy.html terms.html contact.html /usr/share/nginx/html/
+COPY index.html accessibility.html brand.html 404.html tokens.css styles.css favicon.svg robots.txt sitemap.xml privacy.html terms.html contact.html /usr/share/nginx/html/
+COPY brand /usr/share/nginx/html/brand
 COPY fonts /usr/share/nginx/html/fonts
 COPY nginx.conf /etc/nginx/nginx.conf
 

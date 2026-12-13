@@ -428,11 +428,11 @@ sarvaikam.com in Learn's referrers; a largest contentful paint under 1.5 s on a 
 | Home | `/` | Jobs 1–3 | Exists; reworked in W3 |
 | AIO | `/aio.html` | What AIO does, who it's for, how to get access; then the sign-in link | New (W4) |
 | About | `/about.html` | Purpose, the name and its meaning (1.2), who runs Sarvaikam, contact | New (W5) |
-| Accessibility | `/accessibility.html` | WCAG 2.2 AA statement for this site, known gaps, how to report | New (W6) |
-| Brand | `/brand.html` | Logo downloads, colours, how to write the name: Part 1 for outsiders | New (W6) |
+| Accessibility | `/accessibility.html` | WCAG 2.2 AA statement for this site, known gaps, how to report | Done (W6) |
+| Brand | `/brand.html` | Logo downloads, colours, how to write the name: Part 1 for outsiders | Done (W6) |
 | Contact | `/contact.html` | sarvaikam@gmail.com and what to include | Exists |
 | Privacy, Terms | `/privacy.html`, `/terms.html` | Legal | Exist as drafts; hidden from search until reviewed (W1) |
-| Not found | `/404.html` | A branded 404 with a way back | New (W6) |
+| Not found | `/404.html` | A branded 404 with a way back | Done (W6) |
 
 Learn stays at learn.sarvaikam.com and AIO's product at app.sarvaikam.com. The organisation site links to them and
 doesn't copy them.
@@ -510,6 +510,6 @@ call. Until then, every step below is verified locally with the site probe and s
 | W3 | Home reworked (3.4), with the proof line and a check that its numbers match Learn's catalogue. The AIO card is filled with Burgundy, which 1.7 reserves for the primary action and progress: make it Black, the brand fill | **Done 2026-12-13.** The hero's button says "Start learning, free" (it said "Explore learning"), and the secondary link is "How AIO works". A proof line under the hero gives Learn's live numbers, and `check-site.mjs --live` fails CI if they stop matching (50 topics, 354 lessons, 9 paths on the day). The stickers, the "LEARN MAKE SHARE" strip and the hero note are gone. The Learn card names three real paths. The AIO card is Black with a hairline, since it sits on the black section. "Why we're here" now comes after the products, in three sentences. Labels are written in normal case and shown in capitals by CSS: text typed in capitals went from 18 to 0, so screen readers read words, not letters. Card labels went from about 9px to 12px. Page height went from 2,861 to 2,799px on desktop and from 3,650 to 3,634px on a phone; words from 317 to 302. |
 | W4 | AIO page | Needs the founder's answer on access |
 | W5 | About page | Needs the founder's answers on the name and what to publish |
-| W6 | Accessibility, Brand and 404 pages | |
+| W6 | Accessibility, Brand and 404 pages | **Done 2026-12-13.** **Accessibility:** states only what was checked (keyboard, landmarks, 400% zoom, AA contrast, 44px targets, reduced motion, no JavaScript) and names the gaps (no screen-reader pass by a person, Windows contrast themes, no dark mode). **Brand:** how to write the name, the three logo files to download (copies of `docs/brand`, kept identical by the check), the six colours drawn from the tokens, the two typefaces with their licences, and how others may use the name and logo. It doesn't copy `brand-guide.html`, which also holds internal options such as AIO's logo choices. **404:** nginx serves it for any missing address (`error_page 404`), still with a 404 status. The footer gains Accessibility and Brand on every page. A Tab walk found 5 links under 44px tall (the logo link, "How AIO works", "Open this learning path", and "Start learning" on small phones); all are now 44px. `check-site.mjs` also checks image sources, the 404 page's noindex, that the Dockerfile copies `brand/` and `fonts/`, that the logo files match `docs/brand`, and that the brand page's colour codes match `tokens.css`. Probes: 0 axe failures, overflow or CSP errors on all 7 pages at 1440, 980, 390 and 320px (28 runs), and 0 problems in the Tab walk and target sizes at 1440 and 320px. Not run locally: nginx itself (no Docker here), so the 404 rule is first exercised by the image build's `nginx -t` |
 | W7 | Share image, structured data, per-page metadata | |
 | W8 | Analytics (3.7) | After the DNS move |
