@@ -1,0 +1,21 @@
+# Sarvaikam
+
+> Technology, in more hands. Sarvaikam makes it easier to learn technology and put it to use: free, step-by-step learning paths in cloud, software, data and AI, and AIO, which takes a GitHub repository to running code.
+
+## Products
+
+- [Sarvaikam Learn](https://learn.sarvaikam.com): free learning paths and lessons in cloud, software, data and AI. No sign-up.
+- [AIO](https://app.sarvaikam.com): connects a GitHub repository to CI builds, security checks and Kubernetes deployments, with the release flow in one place. Sign-in required.
+- [Sarvaika Journal](https://blog.sarvaikam.com): the Sarvaikam blog.
+
+## About this site
+
+- [Home](https://sarvaikam.com/): overview of Sarvaikam (also at https://sarvaikam.com/index.md).
+- [About](https://sarvaikam.com/about.html): why Sarvaikam exists and what it makes.
+- [Contact](https://sarvaikam.com/contact.html): email sarvaikam@gmail.com.
+- [Accessibility](https://sarvaikam.com/accessibility.html)
+- [Brand](https://sarvaikam.com/brand.html)
+
+## Optional
+
+- [Sitemap](https://sarvaikam.com/sitemap.xml)
