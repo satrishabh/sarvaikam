@@ -29,14 +29,72 @@
             "logo": "https://sarvaikam.com/icon-512.png",
             "email": "sarvaikam@gmail.com",
             "slogan": "Technology, in more hands.",
-            "description": "Free, step-by-step learning paths in cloud, software, data and AI, and AIO to take a GitHub repository to running code. Technology, in more hands."
+            "description": "Free, step-by-step learning paths in cloud, software, data and AI, and AIO to take a GitHub repository to running code. Technology, in more hands.",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "sarvaikam@gmail.com",
+              "url": "https://sarvaikam.com/contact.html"
+            },
+            "sameAs": [
+              "https://github.com/satrishabh/sarvaikam"
+            ],
+            "knowsAbout": [
+              "Cloud computing",
+              "Software development",
+              "Data",
+              "Artificial intelligence",
+              "Kubernetes",
+              "Infrastructure as code"
+            ]
           },
           {
             "@type": "WebSite",
             "@id": "https://sarvaikam.com/#website",
             "name": "Sarvaikam",
             "url": "https://sarvaikam.com/",
-            "publisher": { "@id": "https://sarvaikam.com/#organization" }
+            "publisher": {
+              "@id": "https://sarvaikam.com/#organization"
+            },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://sarvaikam.com/#webpage",
+            "url": "https://sarvaikam.com/",
+            "name": "Sarvaikam — Technology, in more hands",
+            "isPartOf": {
+              "@id": "https://sarvaikam.com/#website"
+            },
+            "about": {
+              "@id": "https://sarvaikam.com/#organization"
+            },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://app.sarvaikam.com/#aio",
+            "name": "AIO",
+            "url": "https://app.sarvaikam.com",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "description": "AIO connects a GitHub repository to CI builds, security checks and Kubernetes deployments, with the release flow visible in one place.",
+            "publisher": {
+              "@id": "https://sarvaikam.com/#organization"
+            }
+          },
+          {
+            "@type": "Course",
+            "@id": "https://learn.sarvaikam.com/topics/terraform/#course",
+            "name": "Terraform",
+            "url": "https://learn.sarvaikam.com/topics/terraform/",
+            "description": "Describe cloud infrastructure. Understand what changes before you make them.",
+            "educationalLevel": "Beginner",
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "provider": {
+              "@id": "https://sarvaikam.com/#organization"
+            }
           }
         ]
       }
@@ -61,7 +119,7 @@
       <nav class="site-nav" aria-label="Main">
         <a href="/#learn">Learn</a>
         <a href="/#build">AIO</a>
-        <a href="/#purpose">About</a>
+        <a href="/about.html">About</a>
       </nav>
       <a class="header-cta" href="https://learn.sarvaikam.com">
         Start learning <span aria-hidden="true">↗</span>
@@ -203,6 +261,7 @@
       <nav class="footer-links" aria-label="Footer">
         <a href="https://learn.sarvaikam.com">Sarvaikam Learn</a>
         <a href="https://app.sarvaikam.com">AIO sign-in</a>
+        <a href="/about.html">About</a>
         <a href="/accessibility.html">Accessibility</a>
         <a href="/brand.html">Brand</a>
         <a href="/privacy.html">Privacy</a>
