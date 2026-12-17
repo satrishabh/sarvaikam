@@ -35,7 +35,7 @@ COPY services/auth-service/package*.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 
 # ---------- progress-service (Go) ----------
-FROM golang:1.27.3-alpine3.24 AS progress
+FROM golang:1.27.5-alpine3.24 AS progress
 WORKDIR /src
 COPY services/progress-service/go.mod services/progress-service/go.sum ./
 RUN go mod download
