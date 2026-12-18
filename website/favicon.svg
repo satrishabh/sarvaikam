@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Sarvaikam app icon</title>
-  <rect width="64" height="64" rx="14" fill="#111214"/>
-  <path d="M17 40 31 16l7 12-9 16H17Zm17 8 13-22 8 14-5 8H34Z" fill="#FFFFFF"/>
-  <circle cx="47" cy="17" r="5" fill="#E0A945"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><title>Sarvaikam</title><rect width="32" height="32" rx="7" fill="#111214"/><path d="M6.695 20.825 L13.588 8.418 L17.034 14.622 L12.209 22.892 L6.695 22.892ZM15.655 24.960 L21.858 14.622 L25.305 20.825 L22.548 24.960Z" fill="#FFFFFF"/><circle cx="22.548" cy="9.108" r="2.068" fill="#E0A945"/></svg>
