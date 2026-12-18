@@ -473,7 +473,7 @@ doesn't copy them.
 | --- | --- | --- | --- |
 | 1 | Hero | Heading "Technology, in more hands." Lead: "We make it easier to learn technology and put it to use, from a first question to a skill you can practise and a project you can ship." Primary button **Start learning, free** (Learn). Secondary link "How AIO works" (`/aio.html`). Beside it, the existing preview of a real Terraform path. | The button names the benefit ("free"). The decorative stickers and the "LEARN MAKE SHARE" strip are removed. |
 | 2 | Proof | "50 topics · 354 lessons · 9 learning paths · Free, no sign-up" | New. The numbers come from Learn's catalogue and are checked by a script (W3), so they can't go stale. |
-| 3 | Two ways in | The two cards as today, Learn ("Turn questions into skills.") and AIO ("From GitHub to running code."). Learn's card names three real paths: Java and Spring, Gen AI Engineering, Cloud Platform Engineering. | AIO's link goes to `/aio.html`, not the sign-in. |
+| 3 | The Sarvaikam family | "One account. Five ways in." The Learn ("Turn questions into skills.") and AIO ("From GitHub to running code.") cards as before, then one card each, in the product's tone, for Saathi (ai.sarvaikam.com), Sarvaikam Journal (blog) and Sarvaikam Account (profile). Names decided by the owner on 2026-12-18. | Was "Two ways in" with Learn and AIO only. AIO's link goes to `/aio.html`, not the sign-in, once that page exists. |
 | 4 | Why we're here | The purpose paragraph, shortened to three sentences | Shorter. Moved below the products: people come to find out what this is, then why. |
 | 5 | Closing | "Bring your curiosity. We'll make room for the rest." with **Start learning, free** | The button label matches the hero's. |
 
@@ -494,7 +494,8 @@ doesn't copy them.
 
 - **No JavaScript.** Everything works with HTML and CSS. The CSP stays `default-src 'none'`, with only what each
   feature in 3.7 needs added.
-- **Weight:** under 150 KB per page before compression, fonts included. Today the home page is 94 KB.
+- **Weight:** under 150 KB per page before compression, fonts included. On 2026-12-18 the home page is 125 KB.
+- **Lighthouse:** 100 for performance, accessibility and best practices on every page, mobile and desktop (home on mobile varies between 99 and 100). Every page preloads Inter, Inter uses `font-display: optional`, and the Cloudflare build joins `tokens.css` and `styles.css` into one stylesheet. SEO is 92 because Lighthouse does not know the `Content-Signal` line in robots.txt (kept on purpose for `ai-train=no`), and 61 on Privacy and Terms, which stay `noindex` until reviewed.
 - **Fonts:** Inter (cut down for the site) and IBM Plex Mono, served from `/fonts`, never from a third-party font service.
 - **Accessibility:** WCAG 2.2 AA. Zero axe failures at 1440, 980, 390 and 320px. No horizontal scrolling at
   320px. Every page has a skip link and one `h1`.
