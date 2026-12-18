@@ -1,11 +1,14 @@
-/* The brand's typefaces, served from this site (the CSP allows fonts from 'self' only). SIL OFL 1.1: fonts/OFL-*.txt */
-@font-face { font-family: Archivo; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/archivo-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: Archivo; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/archivo-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: Archivo; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/archivo-latin-700-normal.woff2") format("woff2"); }
+/* The brand's typefaces (Sarvaikam brand pack), served from this site (the CSP allows fonts from 'self' only).
+   Inter-site.woff2 is Inter 4.1 cut down for this site, to stay inside the 150 KB page budget (product.md 3.6):
+   Latin, weights 400-700, the optical-size axis, and the features the site uses (kern, calt, case, ss02, tnum,
+   zero). Our name in the logo is drawn from Archivo and outlined in the SVG, so Archivo is not served.
+   SIL OFL 1.1: fonts/OFL-*.txt. */
+@font-face { font-family: Inter; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/Inter-site.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
 
 /* Colours come from tokens.css (generated from the design tokens, as in the app): Black, Burgundy and White.
-   Burgundy is only 1.9:1 on Black, so on the black section the accent is the dark theme's rose. */
+   Burgundy is only 1.9:1 on Black, so on the black section the accent is the dark theme's rose.
+   Each product keeps its own tone where the page shows it: Learn teal, AIO violet (Sarvaikam brand pack). */
 :root {
   color-scheme: light;
   --paper: var(--color-canvas);
@@ -18,11 +21,13 @@
   --accent-strong: var(--color-accent-strong);
   --on-accent: var(--color-on-accent);
   --accent-on-night: #dd8da3;
+  --aio-on-night: #a99bff;
   --mono: var(--font-mono);
   font-family: var(--font-sans);
   color: var(--ink);
   background: var(--paper);
   font-synthesis: none;
+  font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -49,9 +54,8 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
   border-bottom: 1px solid var(--line);
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex: none; min-height: 44px; }
-.brand-mark { width: 32px; height: 32px; display: grid; place-items: center; color: var(--night); }
-.brand-mark svg { width: 100%; height: 100%; }
-.brand-name { font-size: 1.2rem; line-height: 1; font-weight: 600; letter-spacing: var(--tracking-heading); }
+/* The lockup is the outlined SVG from the brand pack: never retype the name beside the mark. */
+.brand-lockup { display: block; width: auto; height: 32px; }
 .site-nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 45px); }
 .site-nav a, .header-cta { font-size: .82rem; font-weight: 600; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
@@ -72,13 +76,13 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 }
 .hero-copy { position: relative; z-index: 1; max-width: 610px; }
 /* Labels are written in normal case and shown in capitals here, so screen readers read words, not letters. */
-.eyebrow, .section-tag, .preview-overline, .preview-subject, .preview-brand,
+.eyebrow, .section-tag, .preview-overline, .preview-subject,
 .path-meta, .path-kicker, .build-flow, .level-pill {
   font-family: var(--mono); font-size: .65rem; font-weight: 500; letter-spacing: .095em; text-transform: uppercase;
 }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 27px; color: var(--muted); }
 .eyebrow span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgb(var(--color-accent-rgb) / .14); }
-.hero h1 { margin: 0; font-size: clamp(3.8rem, 7vw, 6.75rem); line-height: .95; font-weight: 700; letter-spacing: -.05em; }
+.hero h1 { margin: 0; font-size: clamp(3.8rem, 7vw, 6.75rem); line-height: .95; font-weight: 700; letter-spacing: -.035em; }
 .hero h1 span { color: var(--accent); }
 .hero-text { max-width: 485px; margin: 27px 0 0; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.75; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 31px; }
@@ -96,9 +100,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
   box-shadow: 0 28px 80px rgb(var(--color-brand-rgb) / .12); transform: rotate(1.2deg);
 }
 .preview-top { display: flex; align-items: center; justify-content: space-between; padding: 3px 4px 13px; border-bottom: 1px solid var(--line); }
-.preview-brand { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .56rem; }
-.preview-brand i { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
-.preview-brand b { color: var(--accent); font-weight: 500; }
+.preview-brand { display: block; width: auto; height: 18px; }
 .preview-menu { color: #a1a1aa; letter-spacing: .15em; }
 .preview-content { padding: 24px clamp(16px, 3vw, 29px) 20px; }
 .preview-overline { display: flex; justify-content: space-between; gap: 14px; color: var(--muted); font-size: .57rem; }
@@ -126,7 +128,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 .section-tag { display: flex; align-items: center; gap: 12px; color: var(--muted); }
 .section-tag span:first-child { color: var(--accent); }
 .purpose-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(36px, 8vw, 112px); margin-top: 52px; }
-.purpose h2, .ways-heading h2 { margin: 0; text-wrap: balance; font-size: clamp(2.5rem, 4.2vw, 4.4rem); line-height: 1.04; font-weight: 700; letter-spacing: -.045em; }
+.purpose h2, .ways-heading h2 { margin: 0; text-wrap: balance; font-size: clamp(2.5rem, 4.2vw, 4.4rem); line-height: 1.04; font-weight: 700; letter-spacing: -.035em; }
 .purpose h2 em { color: var(--accent); font-style: normal; white-space: nowrap; }
 .purpose-copy { max-width: 470px; padding-top: 6px; }
 .purpose-copy p, .ways-heading p, .path-description { margin: 0 0 17px; color: var(--muted); font-size: .97rem; line-height: 1.8; }
@@ -141,13 +143,18 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .path-card { position: relative; display: flex; flex-direction: column; min-height: 390px; padding: 26px clamp(22px, 3vw, 39px) 27px; border-radius: 14px; color: var(--ink); }
 .path-learn { background: var(--paper); }
+/* The Learn preview and card are Learn's own: its teal, not the Sarvaikam burgundy. */
+.learning-preview, .path-learn { --accent: var(--color-learn); --accent-strong: var(--color-learn-strong); }
+.path-build { --accent-on-night: var(--aio-on-night); }
 /* Black is the brand fill (product.md 1.7); Burgundy is for the primary action and progress only. The card sits on
    the black section, so a hairline keeps its edge. */
 .path-build { color: var(--color-on-brand); background: var(--night); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); }
-.path-meta { display: flex; align-items: center; justify-content: space-between; font-size: .75rem; opacity: .8; }
-.path-icon { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid currentColor; border-radius: 50%; font: 1rem Arial, sans-serif; }
+.path-meta { display: flex; align-items: center; justify-content: space-between; font-size: .75rem; }
+.path-meta > span { opacity: .8; }
+.path-icon { display: block; width: 40px; height: 40px; border-radius: 9px; }
+.path-build .path-icon { box-shadow: 0 0 0 1px rgb(255 255 255 / .28); }
 .path-kicker { margin: 25px 0 10px; font-size: .75rem; opacity: .8; }
-.path-card h3 { margin: 0; text-wrap: balance; font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1; font-weight: 700; letter-spacing: -.045em; }
+.path-card h3 { margin: 0; text-wrap: balance; font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1; font-weight: 700; letter-spacing: -.035em; }
 .path-description { max-width: 450px; margin: 14px 0 18px; color: inherit; font-size: .86rem; opacity: .85; }
 .topic-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: auto 0 20px; }
 .topic-chips span { padding: 7px 10px; border: 1px solid var(--color-line-strong); border-radius: 999px; font-size: .7rem; font-weight: 600; }
@@ -163,7 +170,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 
 .closing { display: grid; justify-items: center; padding-top: 103px; padding-bottom: 108px; text-align: center; background: var(--paper); }
 .closing-symbol { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--on-accent); background: var(--accent); font-size: 1.15rem; }
-.closing p { max-width: 690px; text-wrap: balance; margin: 23px 0 27px; font-size: clamp(2.2rem, 4.3vw, 3.9rem); line-height: 1.08; font-weight: 700; letter-spacing: -.045em; }
+.closing p { max-width: 690px; text-wrap: balance; margin: 23px 0 27px; font-size: clamp(2.2rem, 4.3vw, 3.9rem); line-height: 1.08; font-weight: 700; letter-spacing: -.035em; }
 .closing p em { color: var(--accent); font-style: normal; }
 /* The same footer on every page (product.md 3.3). Small print is the caption size, never smaller. */
 .site-footer {
@@ -189,7 +196,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
   /* Phones keep the navigation: it wraps to a second row instead of disappearing. */
   .site-header { flex-wrap: wrap; min-height: 0; row-gap: 0; column-gap: 12px; padding: 12px 18px 0; }
   .site-nav { order: 3; flex-basis: 100%; gap: 28px; }
-  .brand-mark { width: 28px; height: 28px; }
+  .brand-lockup { height: 28px; }
   .header-cta { gap: 8px; padding: 10px 12px; font-size: var(--text-caption); }
   .hero { min-height: 0; grid-template-columns: 1fr; gap: 37px; padding: 58px 24px 70px; }
   .hero h1 { font-size: clamp(3.4rem, 14vw, 6rem); }
@@ -214,7 +221,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 @media (max-width: 420px) {
   .site-header { padding: 12px 13px 0; }
   .brand { gap: 7px; }
-  .brand-name { font-size: 1.05rem; }
+  .brand-lockup { height: 26px; }
   .header-cta { padding: 9px 10px; }
   .hero { padding-right: 19px; padding-left: 19px; }
   .hero h1 { font-size: clamp(2.7rem, 14vw, 3.4rem); }
@@ -258,6 +265,8 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 .swatch-ink { background: var(--color-ink); }
 .swatch-ink-muted { background: var(--color-ink-muted); }
 .swatch-canvas { background: var(--color-canvas); }
+.swatch-learn { background: var(--color-learn); }
+.swatch-aio { background: var(--color-aio); }
 @media (max-width: 520px) {
   .swatches li { grid-template-columns: 40px 1fr; }
   .swatches li code { grid-column: 2; }

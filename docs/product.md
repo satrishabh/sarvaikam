@@ -26,6 +26,11 @@ The whole of this part on one page, with the product logos and the two ways AIO 
 
 > **Changed 2026-12-13:** the brand colours are now burgundy, black and white. Forest green and Ember orange
 > are retired (`docs/decisions.md`, D18). 1.6 and 1.7 describe the new set; 1.1 is the record of what we found.
+>
+> **Changed 2026-12-18 (Sarvaikam brand pack v1, awaiting the founder's sign-off):** Inter replaces Archivo for
+> everything people read, and the logo is an outlined lockup file, so our name is drawn from Archivo but never typed.
+> Each product has a tone of its own (Learn teal, AIO violet; 1.7). Burgundy stays Sarvaikam's own accent. The pack,
+> with every logo, icon, template and the full guidelines, lives outside this repo (`sarvaikam-brand-pack/`).
 
 ### 1.1 What we found
 
@@ -127,10 +132,16 @@ Files, in `docs/brand/`:
 | `mark-reverse.svg` | The mark in white, on Black or on photographs dark enough for 3:1 contrast. |
 | `brand-guide.html` | The brand guide: this part, drawn out on one page, with the product logos. |
 | `app-icon.svg` | App icon, favicon and social avatar: a Black square with white peaks and a Gold sun. The only place the sun is a different colour from the peaks. |
+| `sarvaikam-lockup.svg`, `sarvaikam-lockup-white.svg` | The logo: mark and name, outlined, for light and dark backgrounds. |
+| `learn-lockup.svg`, `aio-lockup.svg` | The product logos ("Sarvaikam Learn", "AIO by Sarvaikam"), with the product word in its tone. |
+| `learn-app-icon.svg`, `aio-app-icon.svg` | Product app icons: the product's tone with white peaks; no gold sun. |
+| `favicon.ico`, `apple-touch-icon.png` | The app icon for browsers that want a bitmap. |
 
 **Lockup.** Mark, then the wordmark "Sarvaikam" in Archivo SemiBold, then (optionally) the product name in Archivo
-Regular, Ink muted, at about half the size. The gap between mark and wordmark is a quarter of the mark's height.
-The app header is the reference implementation (`frontend/src/App.tsx`, the home link).
+Regular in the product's tone. The name is outlined in the SVG files, so it looks the same everywhere and needs no
+font: use `sarvaikam-lockup.svg` (or a product lockup) rather than typing the name beside the mark. The geometry is
+in the brand pack (`02_Logo/logo-geometry.json`): the gap is two sun diameters, the name 24 units tall at a 26-unit
+mark. The website header and Learn's header are the reference implementations.
 
 **Clear space.** Keep empty space around the mark at least as wide as the sun's diameter (6 of the mark's 40
 units). Around a lockup, use the height of the capital S.
@@ -143,8 +154,8 @@ or add a shadow; put the mark on Burgundy or Gold; set the wordmark in another t
 stop after the name.
 
 **Retired:** the petal-and-star badge (`frontend/public/logo-mark.png`) and the lower-case "sarvaikam." wordmark.
-Neither the app nor the website uses them any more: both tabs show the app icon, and both headers show the Black
-mark with "Sarvaikam" in Archivo.
+Neither the app nor the website uses them any more: both tabs show the app icon, and both headers show the
+lockup.
 
 ### 1.7 Colour
 
@@ -158,6 +169,17 @@ Six colours carry the brand. Each has one job, so that colour itself means somet
 | Ink | `ink` | `#17181B` | Text | 17.8:1 on white |
 | Ink muted | `ink-muted` | `#5B5D63` | Secondary text | 6.6:1 on white |
 | White | `canvas` | `#FFFFFF` | Page background | — |
+
+**Product colours.** Each product has one tone for its buttons, links, focus ring and app-icon tile, set by
+`data-product` on the page (the tokens in `satrishabh/learn/design-tokens.json`). The mark stays Black or white.
+
+| Product | Token | Hex | Dark theme | Contrast with white |
+| --- | --- | --- | --- | --- |
+| Sarvaikam Learn | `learn` | `#0E6B6B` (Teal) | `#6FD1C6` | 6.3:1 |
+| AIO by Sarvaikam | `aio` | `#5B3FE6` (Violet) | `#A99BFF` | 6.4:1 |
+| Sarvaikam AI | `ai` | `#3563B1` (Blue) | `#8EB1F0` | 5.9:1 |
+| Sarvaikam Journal | `journal` | `#A33D17` (Terracotta) | `#F29B79` | 6.5:1 |
+| Sarvaikam Account | `account` | `#44505F` (Slate) | `#AAB6C4` | 8.2:1 |
 
 In the dark theme Burgundy is too dark to read on a near-black page, so the accent becomes a dusty rose
 (`#DD8DA3`, 7.9:1) with dark text on rose buttons. Errors are scarlet (`danger`, `#C42B1C`), far enough in hue
@@ -174,16 +196,18 @@ coral `#ff765f` and paper `#f6f3eb`; the badge's navy and teal.
 
 | Typeface | Use | Weights | Licence |
 | --- | --- | --- | --- |
-| **Archivo** | Everything people read: headings, body, buttons, the wordmark | 400, 600, 700 | SIL Open Font License: free to use, embed and use in a logo |
-| **IBM Plex Mono** | Code, and small uppercase labels (eyebrows, tags) | 500 | SIL Open Font License |
-| Playfair Display | Only as the serif option in the lesson reader's settings | — | SIL Open Font License |
+| **Inter** 4.1 | Everything people read: headings, body, buttons. `ss02` tells I, l and 1 apart in IDs | 400–700 (variable, with optical sizes) | SIL Open Font License |
+| **IBM Plex Mono** | Code, and small uppercase labels (eyebrows, tags) | 400, 500 | SIL Open Font License |
+| Source Serif 4 | Long reading: the Journal, and the serif option in Learn's reader | 400–700 | SIL Open Font License |
+| Noto Sans Devanagari | Hindi, in the same stack as Inter | variable | SIL Open Font License |
+| Archivo | Only inside the logo files, outlined | 400, 600 | SIL Open Font License |
 
-Both brand faces are bundled with the app (`@fontsource/*`), so they work offline and need no third-party font
-service. The tokens also define a system "display" stack (SF Pro, Segoe UI, Inter); headings should move to Archivo
-so that there are two typefaces, not four. The website's Inter is retired.
+All are self-hosted (no third-party font service). The website serves a cut-down Inter (`fonts/Inter-site.woff2`,
+43 KB) to stay inside the page budget in 3.6.
 
 Sizes, line heights and letter spacing are in the tokens (`font.size`, `font.lineHeight`,
-`font.letterSpacing`): large headings are tight (−0.035em), labels are wide (0.16em), reading text is loose (1.7).
+`font.letterSpacing`): large headings are tight (−0.025em, the website's hero −0.035em), labels are wide (0.12em),
+reading text is loose (1.7).
 
 ### 1.9 Shape, imagery and motion
 
@@ -211,6 +235,9 @@ Each is a small change. 1, 2, 4 and the colour half of 6 were done on 2026-12-13
 5. Headings: fold the `display` font stack into Archivo.
 6. Learn's static site (`satrishabh/learn`) has its own copy of this frontend and needs the same changes.
    Colours, favicon and icons are done there too; the title and the heading font are not.
+7. **Brand pack v1 (2026-12-18, on branches `brand/sarvaikam-v1`, not merged):** the website and Learn's static
+   site take Inter, the outlined lockup and the product tones; the old Archivo files are gone from `website/fonts`.
+   `frontend/` here still has the 2026-12-13 look.
 
 ### 1.11 Open decisions for the founder
 
@@ -468,7 +495,7 @@ doesn't copy them.
 - **No JavaScript.** Everything works with HTML and CSS. The CSP stays `default-src 'none'`, with only what each
   feature in 3.7 needs added.
 - **Weight:** under 150 KB per page before compression, fonts included. Today the home page is 94 KB.
-- **Fonts:** Archivo and IBM Plex Mono, served from `/fonts`, never from a third-party font service.
+- **Fonts:** Inter (cut down for the site) and IBM Plex Mono, served from `/fonts`, never from a third-party font service.
 - **Accessibility:** WCAG 2.2 AA. Zero axe failures at 1440, 980, 390 and 320px. No horizontal scrolling at
   320px. Every page has a skip link and one `h1`.
 - **Search and sharing:** a unique title ("Page — Sarvaikam"), description and canonical URL for every page; a
