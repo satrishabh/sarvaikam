@@ -3,7 +3,9 @@
    Latin, weights 400-700, the optical-size axis, and the features the site uses (kern, calt, case, ss02, tnum,
    zero). Our name in the logo is drawn from Archivo and outlined in the SVG, so Archivo is not served.
    SIL OFL 1.1: fonts/OFL-*.txt. */
-@font-face { font-family: Inter; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/Inter-site.woff2") format("woff2"); }
+/* Inter is preloaded by every page. "optional" keeps the first paint final: if the font is not there in time (a slow
+   first visit) the page stays in the system font for that view instead of reflowing, and it is cached for the next. */
+@font-face { font-family: Inter; font-style: normal; font-weight: 400 700; font-display: optional; src: url("/fonts/Inter-site.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
 
 /* Colours come from tokens.css (generated from the design tokens, as in the app): Black, Burgundy and White.
@@ -168,6 +170,21 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
 .path-link span { font-size: 1rem; }
 .path-link:hover { gap: 12px; }
 
+/* The rest of the family (product.md 3.4): one card each, in the product's own tone. Learn and AIO keep the large
+   cards above. Each icon is its tone tile with white peaks (brand pack rule); the name is set in the tone. */
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
+.product-card { display: flex; flex-direction: column; min-height: 270px; padding: 24px clamp(20px, 2.4vw, 30px) 22px; border-radius: 14px; color: var(--ink); background: var(--paper); border-top: 4px solid var(--accent); }
+.product-saathi { --accent: var(--color-ai); --accent-strong: var(--color-ai-strong); }
+.product-journal { --accent: var(--color-journal); --accent-strong: var(--color-journal-strong); }
+.product-account { --accent: var(--color-account); --accent-strong: var(--color-account-strong); }
+.product-card .path-meta > span { color: var(--accent); opacity: 1; }
+.product-card h3 { margin: 22px 0 0; color: var(--accent); font-size: clamp(1.45rem, 2vw, 1.85rem); line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
+.product-card p { margin: 10px 0 18px; color: var(--muted); font-size: .86rem; line-height: 1.7; }
+.product-link { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); color: var(--accent); font-size: .82rem; font-weight: 700; }
+.product-link span { font-size: 1rem; }
+.product-link:hover { gap: 12px; color: var(--accent-strong); }
+.product-card a:focus-visible { outline-color: var(--accent); }
+
 .closing { display: grid; justify-items: center; padding-top: 103px; padding-bottom: 108px; text-align: center; background: var(--paper); }
 .closing-symbol { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--on-accent); background: var(--accent); font-size: 1.15rem; }
 .closing p { max-width: 690px; text-wrap: balance; margin: 23px 0 27px; font-size: clamp(2.2rem, 4.3vw, 3.9rem); line-height: 1.08; font-weight: 700; letter-spacing: -.035em; }
@@ -189,6 +206,8 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
   .hero h1 { font-size: clamp(3.5rem, 6.6vw, 5.6rem); }
   .section-wrap { padding-right: 8vw; padding-left: 8vw; }
   .purpose-grid { gap: 45px; }
+  .product-grid { grid-template-columns: 1fr 1fr; }
+  .product-grid > :last-child { grid-column: 1 / -1; min-height: 0; }
 }
 
 @media (max-width: 760px) {
@@ -212,6 +231,8 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; bo
   .ways-heading h2 { font-size: clamp(2.5rem, 9.5vw, 4rem); }
   .ways-heading p { margin-top: 17px; }
   .path-grid { grid-template-columns: 1fr; }
+  .product-grid { grid-template-columns: 1fr; }
+  .product-card { min-height: 0; }
   .path-card { min-height: 365px; padding: 23px 24px; }
   .path-card h3 { font-size: clamp(2.2rem, 8.5vw, 3.3rem); }
   .closing { padding-top: 77px; padding-bottom: 82px; }

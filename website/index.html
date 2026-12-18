@@ -102,6 +102,7 @@
     <link rel="icon" href="/brand/favicon.ico" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/Inter-site.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/tokens.css">
     <link rel="stylesheet" href="/styles.css">
     <title>Sarvaikam — Technology, in more hands</title>
@@ -188,37 +189,57 @@
         </ul>
       </section>
 
-      <section class="ways" aria-labelledby="ways-title">
-        <div class="section-wrap">
-          <div class="section-tag section-tag-light"><span>01</span><span>Choose your next step</span></div>
-          <div class="ways-heading">
-            <h2 id="ways-title">Start where <em>you are.</em></h2>
-            <p>Explore a new subject, or bring a project you already have. Both are ways to make technology your own.</p>
+      <section class="ways" id="products" aria-labelledby="ways-title">
+    <div class="section-wrap">
+      <div class="section-tag section-tag-light"><span>01</span><span>The Sarvaikam family</span></div>
+      <div class="ways-heading">
+        <h2 id="ways-title">One account.<br><em>Five ways in.</em></h2>
+        <p>Learn a new subject, ship what you build, ask for help along the way and read how others did it. One Sarvaikam Account opens all of them.</p>
+      </div>
+      <div class="path-grid">
+        <article class="path-card path-learn" id="learn">
+          <div class="path-meta"><span>01 / Learn</span><img class="path-icon" src="/brand/learn-app-icon.svg" alt="" width="40" height="40"></div>
+          <p class="path-kicker">For the curious</p>
+          <h3>Turn questions<br>into skills.</h3>
+          <p class="path-description">Explore practical topics across cloud, software, data and AI. Follow a clear path, practise one step at a time, and come back to what interests you.</p>
+          <div class="topic-chips" aria-label="Example learning paths">
+            <span>Java and Spring</span><span>Gen AI Engineering</span><span>Cloud Platform Engineering</span>
           </div>
-          <div class="path-grid">
-            <article class="path-card path-learn" id="learn">
-              <div class="path-meta"><span>01 / Learn</span><img class="path-icon" src="/brand/learn-app-icon.svg" alt="" width="40" height="40"></div>
-              <p class="path-kicker">For the curious</p>
-              <h3>Turn questions<br>into skills.</h3>
-              <p class="path-description">Explore practical topics across cloud, software, data and AI. Follow a clear path, practise one step at a time, and come back to what interests you.</p>
-              <div class="topic-chips" aria-label="Example learning paths">
-                <span>Java and Spring</span><span>Gen AI Engineering</span><span>Cloud Platform Engineering</span>
-              </div>
-              <a class="path-link" href="https://learn.sarvaikam.com">Explore Sarvaikam Learn <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="path-card path-build" id="build">
-              <div class="path-meta"><span>02 / Build</span><img class="path-icon" src="/brand/aio-app-icon.svg" alt="" width="40" height="40"></div>
-              <p class="path-kicker">For people who ship software</p>
-              <h3>From GitHub<br>to running code.</h3>
-              <p class="path-description">AIO connects your repository to CI builds, security checks and Kubernetes deployments, with the release flow visible in one place.</p>
-              <div class="build-flow" aria-label="AIO delivery flow">
-                <span><i>01</i> Code</span><b aria-hidden="true">→</b><span><i>02</i> Build</span><b aria-hidden="true">→</b><span><i>03</i> Ship</span>
-              </div>
-              <a class="path-link" href="https://app.sarvaikam.com">Sign in to AIO <span aria-hidden="true">↗</span></a>
-            </article>
+          <a class="path-link" href="https://learn.sarvaikam.com">Explore Sarvaikam Learn <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="path-card path-build" id="build">
+          <div class="path-meta"><span>02 / Build</span><img class="path-icon" src="/brand/aio-app-icon.svg" alt="" width="40" height="40"></div>
+          <p class="path-kicker">For people who ship software</p>
+          <h3>From GitHub<br>to running code.</h3>
+          <p class="path-description">AIO connects your repository to CI builds, security checks and Kubernetes deployments, with the release flow visible in one place.</p>
+          <div class="build-flow" aria-label="AIO delivery flow">
+            <span><i>01</i> Code</span><b aria-hidden="true">→</b><span><i>02</i> Build</span><b aria-hidden="true">→</b><span><i>03</i> Ship</span>
           </div>
-        </div>
-      </section>
+          <a class="path-link" href="https://app.sarvaikam.com">Sign in to AIO <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <ul class="product-grid" aria-label="More from Sarvaikam">
+        <li class="product-card product-saathi" id="saathi">
+          <div class="path-meta"><span>03 / Ask</span><img class="path-icon" src="/brand/saathi-app-icon.svg" alt="" width="40" height="40"></div>
+          <h3>Saathi</h3>
+          <p>A free, open-source AI assistant and code editor in your browser. Bring your own key from any provider, or run it on your device.</p>
+          <a class="product-link" href="https://ai.sarvaikam.com">Open Saathi <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="product-card product-journal" id="journal">
+          <div class="path-meta"><span>04 / Read</span><img class="path-icon" src="/brand/journal-app-icon.svg" alt="" width="40" height="40"></div>
+          <h3>Sarvaikam Journal</h3>
+          <p>Ideas and practical guides from the Sarvaikam community: what people tried, what worked and what they would do next.</p>
+          <a class="product-link" href="https://blog.sarvaikam.com">Read the Journal <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="product-card product-account" id="account">
+          <div class="path-meta"><span>05 / You</span><img class="path-icon" src="/brand/account-app-icon.svg" alt="" width="40" height="40"></div>
+          <h3>Sarvaikam Account</h3>
+          <p>One sign-in for AIO, Saathi and the Journal. Manage your details, password and sessions in one place.</p>
+          <a class="product-link" href="https://profile.sarvaikam.com/realms/sarvaikam/account">Manage your account <span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
 
       <section class="purpose section-wrap" id="purpose" aria-labelledby="purpose-title">
         <div class="section-tag"><span>02</span><span>Why we're here</span></div>
