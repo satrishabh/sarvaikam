@@ -6,7 +6,9 @@
 
 - [Sarvaikam Learn](https://learn.sarvaikam.com): free learning paths and lessons in cloud, software, data and AI. No sign-up.
 - [AIO](https://app.sarvaikam.com): connects a GitHub repository to CI builds, security checks and Kubernetes deployments, with the release flow in one place. Sign-in required.
-- [Sarvaika Journal](https://blog.sarvaikam.com): the Sarvaikam blog.
+- [Saathi](https://ai.sarvaikam.com): free, open-source AI assistant and code editor in the browser; bring your own provider key or run on-device.
+- [Sarvaikam Journal](https://blog.sarvaikam.com): ideas and practical guides from the Sarvaikam community.
+- [Sarvaikam Account](https://profile.sarvaikam.com/realms/sarvaikam/account): one sign-in for AIO, Saathi and the Journal.
 
 ## About this site
 
