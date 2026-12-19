@@ -148,7 +148,7 @@ Lesson, practice and reel bodies and lesson attachments (PDF, ZIP, video) are st
 
 | `STORAGE_BACKEND` | Where files live | Settings |
 |---|---|---|
-| `gcs` (default) | Private bucket; browser uploads/downloads use short-lived signed URLs | `GCP_CONTENT_BUCKET`, `GCP_SIGNING_SERVICE_ACCOUNT` (Workload Identity, no keys) |
+| `gcs` (default) | Private bucket; browser uploads/downloads use short-lived signed URLs | `GCP_CONTENT_BUCKET`, `GCP_SIGNING_SERVICE_ACCOUNT` (Application Default Credentials, no keys) |
 | `drive` | A "Sarvaikam content" folder in your personal Google Drive | `DRIVE_CLIENT_ID`, `DRIVE_CLIENT_SECRET`, `DRIVE_REFRESH_TOKEN`; optional `DRIVE_FOLDER_ID` / `DRIVE_FOLDER_NAME` |
 
 With neither configured (local dev), bodies stay in PostgreSQL and attachments are disabled.
@@ -206,26 +206,23 @@ Service per app with probes and resource limits, and an Ingress. Set real image 
 `kustomization.yaml` (`images:`). For production, point `DB_HOST` / `CONTENT_DB_URL` /
 `PROGRESS_DATABASE_URL` at the managed database created by Terraform and drop `postgres.yaml`.
 
-## Terraform (AWS / Azure / GCP)
+## Terraform (AWS / Azure)
 
 | Folder | Creates |
 |---|---|
 | `infra/terraform/aws` | VPC (3 AZs), EKS with managed node group, ECR repos, RDS PostgreSQL 16 |
 | `infra/terraform/azure` | Resource group, VNet, AKS (autoscaling), ACR with AcrPull, PostgreSQL Flexible Server (private) |
-| `infra/terraform/gcp` | VPC, GKE Autopilot, Artifact Registry, Cloud SQL PostgreSQL 16 (private IP, TLS-only, PITR), Secret Manager |
 
 ```bash
-cd infra/terraform/aws        # or azure (-var subscription_id=...) / gcp (-var project_id=...)
-terraform init                # gcp: terraform init -backend-config="bucket=<state-bucket>"
+cd infra/terraform/aws        # or azure (-var subscription_id=...)
+terraform init
 terraform plan
 terraform apply
 terraform output kubeconfig_command
 ```
 
 Then build and push images to the registry output, update `deploy/k8s/kustomization.yaml`, and
-`kubectl apply -k deploy/k8s`. The GCP stack uses remote state in a GCS bucket and Secret Manager; see
-[infra/terraform/gcp/README.md](infra/terraform/gcp/README.md) (state bucket setup, database restore). For AWS/Azure,
-uncomment the remote backend block in `main.tf` for team use.
+`kubectl apply -k deploy/k8s`. For team use, uncomment the remote backend block in `main.tf`.
 These stacks create billable resources - run `terraform destroy` when done.
 
 ## Building

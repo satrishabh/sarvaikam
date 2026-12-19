@@ -12,7 +12,7 @@ resources:
   - core.yaml
   - frontend.yaml
   - ingress.yaml
-# Point these at your registry (ECR / ACR / Artifact Registry) - see infra/terraform outputs.
+# Point these at your registry (GHCR / ECR / ACR) - see infra/terraform outputs.
 images:
   - name: sarvaikam/content-service
     newTag: latest

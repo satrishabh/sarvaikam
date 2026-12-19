@@ -58,4 +58,4 @@ The practice room currently provides self-review, not an online code judge, AI g
 
 Prioritize based on real learner feedback: missing prerequisites, confusing exercises, abandoned lessons, inaccurate examples, or unclear next actions. A later content model can add structured prerequisites, outcomes, exercise cases, provenance/review metadata, and durable practice history. The current redesign uses the available catalogue and completion API without inventing those database fields.
 
-GCP infrastructure, workload identity, and storage origins still need to be configured before large resource uploads work. See `docs/user-profile-manager.md`. No infrastructure was provisioned by this design change.
+A file storage backend and its allowed origins still need to be configured before large resource uploads work. See `docs/user-profile-manager.md`. No infrastructure was provisioned by this design change.
