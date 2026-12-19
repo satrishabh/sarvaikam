@@ -1,8 +1,14 @@
 # Sarvaikam: Technology, in more hands
 
-Free, step-by-step learning paths in cloud, software, data and AI; AIO to take a GitHub repository to running code; Saathi, an AI assistant in your browser; the Sarvaikam Journal; and one Sarvaikam Account for all of them.
+Free, step-by-step learning paths in cloud, software, data and AI; AIO to take a GitHub repository to running code; Saathi, an AI assistant in your browser; and the Sarvaikam Journal. Start with a free Sarvaikam Account.
 
 We make it easier to learn technology and put it to use, from a first question to a skill you can practise and a project you can ship.
+
+## Sarvaikam Account
+
+Join free with your email, Google or GitHub. Your account signs you in to the Sarvaikam Journal and keeps your details, password and sessions in one place. AIO opens once your team gives you access.
+
+- [Join or sign in](https://profile.sarvaikam.com/realms/sarvaikam/account)
 
 ## Learn
 
@@ -29,12 +35,6 @@ A free, open-source AI assistant and code editor in your browser. Bring your own
 Ideas and practical guides from the Sarvaikam community: what people tried, what worked and what they would do next.
 
 - [Read the Journal](https://blog.sarvaikam.com)
-
-## Sarvaikam Account
-
-One sign-in for AIO, Saathi and the Journal. Manage your details, password and sessions in one place.
-
-- [Manage your account](https://profile.sarvaikam.com/realms/sarvaikam/account)
 
 ## Why we're here
 
