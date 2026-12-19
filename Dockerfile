@@ -57,6 +57,7 @@ FROM alpine:3.24 AS runtime
 # Changing this line also invalidates Kaniko's cached layer so apk fetches current packages.
 RUN apk upgrade --no-cache \
     && apk add --no-cache openjdk21-jre-headless "nodejs>=24.24.0-r0" nginx supervisor \
+       "busybox>=1.37.0-r35" "busybox-binsh>=1.37.0-r35" "ssl_client>=1.37.0-r35" "sqlite-libs>=3.54.1-r1" \
        "postgresql17>=17.12-r0" postgresql17-contrib "libpq>=18.7-r0" tzdata \
     && addgroup -g 10001 -S app && adduser -u 10001 -G app -S -D -H app \
     && mkdir -p /data /tmp/runtime \
