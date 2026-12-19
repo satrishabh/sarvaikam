@@ -1,0 +1,4 @@
+#!/bin/sh
+# nginx in front of everything on PORT; config rendered by /entrypoint.sh.
+exec 2>&1
+exec nginx -e stderr -c /tmp/runtime/nginx.conf -g "daemon off;"

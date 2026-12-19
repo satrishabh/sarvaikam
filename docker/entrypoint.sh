@@ -2,7 +2,7 @@
 # Entrypoint for the all-in-one image. Driven by APP_ENV (dev | staging | prod):
 #   * applies environment-specific defaults (dev gets working demo defaults, staging/prod get none),
 #   * validates configuration and refuses to start staging/prod with demo or missing secrets,
-#   * renders nginx config + /config.json, initialises the embedded DB if used, then starts supervisord.
+#   * renders nginx config + /config.json, initialises the embedded DB if used, then starts the services under s6.
 set -eu
 
 RUNTIME=/tmp/runtime
@@ -164,7 +164,7 @@ else
 fi
 sed -e "s/__PORT__/$PORT/" -e "s/__PROGRESS_PORT__/$PROGRESS_PORT/g" -e "s/__ACCESS_LOG_FORMAT__/$ACCESS_LOG_FORMAT/" /etc/sarvaikam/nginx.conf.template \
   | awk -v h="$ENV_HEADERS" '{ if ($0 == "__ENV_HEADERS__") print h; else print }' > "$RUNTIME/nginx.conf"
-# Fail fast with nginx's own message instead of supervisord restarting a broken nginx forever.
+# Fail fast with nginx's own message instead of s6 restarting a broken nginx forever.
 nginx -t -q -e stderr -c "$RUNTIME/nginx.conf" || { echo "[$APP_ENV] refusing to start: the rendered nginx config is invalid" >&2; exit 1; }
 printf '{"env":"%s"}\n' "$APP_ENV" > "$RUNTIME/config.json"
 
@@ -197,4 +197,20 @@ export REELS_DB_PASSWORD="${REELS_DB_PASSWORD:-$POSTGRES_PASSWORD}"
 echo "[$APP_ENV] starting: embedded_db=$EMBEDDED_DB db_host=$DB_HOST sslmode=$DB_SSLMODE port=$PORT progress_backend=$PROGRESS_BACKEND"
 # PORT is for nginx only; auth-service and progress-service read PORT for their own listeners.
 unset PORT
-exec supervisord -c /etc/sarvaikam/supervisord.conf
+# s6 supervises one directory per service (docker/s6/<name>/run) and restarts any that exits. The scan
+# directory is built here, in the writable runtime dir, with only the services this configuration needs
+# (what supervisord's autostart flags did). Output goes to the container's stdout.
+S6_SCAN="$RUNTIME/s6"
+rm -rf "$S6_SCAN" && mkdir -p "$S6_SCAN"
+# .s6-svscan/SIGTERM stops the services in order (nginx, apps, then postgres) instead of all at once.
+cp -R /etc/sarvaikam/s6/.s6-svscan "$S6_SCAN/.s6-svscan"
+start_service() { cp -R "/etc/sarvaikam/s6/$1" "$S6_SCAN/$1"; }
+[ "$EMBEDDED_DB" = "true" ] && start_service postgres
+start_service content-service
+start_service auth-service
+[ "$CORE_ENABLED" = "true" ] && start_service core
+[ "$LEGACY_PROGRESS_ENABLED" = "true" ] && start_service progress-service
+start_service nginx
+echo "[$APP_ENV] services: $(ls "$S6_SCAN" | tr '\n' ' ')"
+# SIGTERM (docker stop / pod shutdown) runs .s6-svscan/SIGTERM, which stops the services in order and exits.
+exec s6-svscan "$S6_SCAN"

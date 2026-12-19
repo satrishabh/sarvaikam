@@ -51,17 +51,28 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---------- runtime (shared by demo and the default image) ----------
-FROM alpine:3.24 AS runtime
+# Debian 13 (trixie) instead of Alpine: Alpine's arm64 builders (3.24 and 3.25) lag weeks behind on busybox and
+# sqlite fixes, and the CI builds on arm64, so the Trivy gate kept failing on packages we could not upgrade.
+# Debian has no busybox; Node is the official glibc binary (its own sqlite built in), and s6 supervises the services.
+FROM debian:trixie-slim AS runtime
 # Everything runs as uid/gid 10001 so the image works under runAsNonRoot + drop ALL capabilities.
-# Minimum versions are the Trivy-gate fixes; bump them when the scan flags a new fixed release.
-# Changing this line also invalidates Kaniko's cached layer so apk fetches current packages.
-RUN apk upgrade --no-cache \
-    && apk add --no-cache openjdk21-jre-headless "nodejs>=24.24.0-r0" nginx supervisor \
-       "postgresql17>=17.12-r0" postgresql17-contrib "libpq>=18.7-r0" tzdata \
-    && addgroup -g 10001 -S app && adduser -u 10001 -G app -S -D -H app \
+# Changing this line also invalidates Kaniko's cached layer so apt fetches current packages.
+# create_main_cluster=false: postgresql-17 must not create a cluster at install time (/entrypoint.sh runs initdb).
+# The snakeoil key from ssl-cert (a postgresql-17 dependency) is unused and is a secret-scan finding.
+RUN mkdir -p /usr/share/man/man1 /etc/postgresql-common \
+    && echo 'create_main_cluster = false' > /etc/postgresql-common/createcluster.conf \
+    && apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && apt-get install -y --no-install-recommends openjdk-21-jre-headless nginx s6 postgresql-17 libpq5 \
+       libstdc++6 tzdata wget ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -f /etc/ssl/private/ssl-cert-snakeoil.key /etc/ssl/certs/ssl-cert-snakeoil.pem \
+    && groupadd -g 10001 app && useradd -u 10001 -g app -M -d /nonexistent -s /usr/sbin/nologin app \
     && mkdir -p /data /tmp/runtime \
     && chown -R 10001:10001 /data /tmp/runtime \
     && chmod 0775 /data
+# Debian keeps the PostgreSQL server binaries (initdb, pg_ctl, postgres) out of PATH.
+ENV PATH=/usr/lib/postgresql/17/bin:$PATH
 
 COPY --from=content  /src/target/content-service-1.0.0.jar /app/content/app.jar
 COPY --from=core     /src/target/core-1.0.0.jar /app/core/app.jar
@@ -73,10 +84,14 @@ COPY services/auth-service/migrations /app/auth/migrations
 COPY --from=progress /out/progress-service /app/progress/progress-service
 COPY --from=web      /src/dist /usr/share/nginx/html
 
-COPY docker/nginx.conf.template docker/proxy_headers docker/supervisord.conf /etc/sarvaikam/
+COPY --from=node:24-trixie-slim /usr/local/bin/node /usr/local/bin/node
+COPY docker/nginx.conf.template docker/proxy_headers /etc/sarvaikam/
+COPY docker/s6 /etc/sarvaikam/s6
 COPY docker/entrypoint.sh /entrypoint.sh
 # Guard against CRLF line endings from Windows checkouts.
-RUN sed -i 's/\r$//' /entrypoint.sh /etc/sarvaikam/* && chmod 0755 /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh /etc/sarvaikam/nginx.conf.template /etc/sarvaikam/proxy_headers \
+       /etc/sarvaikam/s6/*/* /etc/sarvaikam/s6/.s6-svscan/* \
+    && chmod 0755 /entrypoint.sh /etc/sarvaikam/s6/*/run /etc/sarvaikam/s6/.s6-svscan/SIGTERM && node --version
 
 # Only non-secret defaults live in the image. Environment-specific defaults and validation
 # (dev / staging / prod) are applied by /entrypoint.sh from APP_ENV.
@@ -93,9 +108,7 @@ ENTRYPOINT ["/entrypoint.sh"]
 
 # ---------- demo: adds an embedded PostgreSQL for one-container local runs ----------
 FROM runtime AS demo
-USER root
-RUN apk add --no-cache "postgresql17>=17.12-r0" postgresql17-contrib "libpq>=18.7-r0"
-USER 10001:10001
+# The runtime stage already has postgresql-17 (initdb on PATH), so /entrypoint.sh defaults dev to EMBEDDED_DB=true.
 
 # ---------- default image (Kaniko/CI build this): no database server inside ----------
 FROM runtime AS app

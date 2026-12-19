@@ -1,0 +1,4 @@
+#!/bin/sh
+# The Go progress service the Core replaces. Started when LEGACY_PROGRESS_ENABLED=true.
+exec 2>&1
+exec /app/progress/progress-service

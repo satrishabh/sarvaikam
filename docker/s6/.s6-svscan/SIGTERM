@@ -1,0 +1,12 @@
+#!/bin/sh
+# Run by s6-svscan on SIGTERM (docker stop / pod shutdown). Stops in the order supervisord used: nginx first so no
+# new requests arrive, then the app services, and PostgreSQL last so they can close their connections. Each step is
+# bounded so the whole shutdown fits in Kubernetes' default 30 s grace period.
+S=/tmp/runtime/s6
+down() { [ -d "$S/$1" ] && s6-svc -d "$S/$1"; }
+wait_down() { [ -d "$S/$1" ] && s6-svwait -D -t "$2" "$S/$1"; }
+down nginx; wait_down nginx 5000
+for s in auth-service content-service core progress-service; do down "$s"; done
+for s in auth-service content-service core progress-service; do wait_down "$s" 15000; done
+down postgres; wait_down postgres 5000
+exec s6-svscanctl -t "$S"
