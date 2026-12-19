@@ -30,8 +30,24 @@ class SeedDecisionTest {
     void rowsTrackedSinceV10NeedNoBodyRead() {
         assertThat(decide(true, SEED, SEED, NOT_ASKED, Set.of())).as("already this version").isEqualTo(SKIP);
         assertThat(decide(true, OLDER, SEED, NOT_ASKED, Set.of())).as("untouched since an older seed").isEqualTo(UPDATE);
-        assertThat(decide(true, ContentService.LESSON_EDITED, SEED, NOT_ASKED, Set.of(OLDER)))
+    }
+
+    @Test
+    void rowsMarkedEditedAreOverwrittenOnlyWhileTheyHoldABundledVersion() {
+        String edited = ContentService.LESSON_EDITED;
+        assertThat(decide(true, edited, SEED, () -> OTHER, Set.of(OLDER)))
                 .as("an editor's change is never overwritten").isEqualTo(SKIP);
+        assertThat(decide(true, edited, SEED, () -> OLDER, Set.of(OLDER)))
+                .as("marked edited, but still an earlier bundled version").isEqualTo(UPDATE);
+        assertThat(decide(true, edited, SEED, () -> SEED, Set.of())).as("marked edited, but already this version").isEqualTo(RECORD);
+        assertThat(decide(true, edited, SEED, () -> null, Set.of(OLDER))).as("bucket unreadable: left alone").isEqualTo(SKIP);
+    }
+
+    @Test
+    void lineEndingsDoNotMakeAVersion() {
+        String lf = "## The idea\n\nInfrastructure as Code.\n", crlf = lf.replace("\n", "\r\n");
+        assertThat(SeedLoader.seedHash("T", SeedLoader.normalise(crlf))).isEqualTo(SeedLoader.seedHash("T", lf));
+        assertThat(SeedLoader.normalise(lf)).isEqualTo(lf);
     }
 
     @Test

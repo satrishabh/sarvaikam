@@ -42,7 +42,7 @@ class QuickChecksTest {
         Set<String> lessons = seededLessons();
         checks().forEach((key, questions) -> {
             assertThat(lessons).as("lesson for " + key).contains(key);
-            assertThat(questions).as(key).hasSizeBetween(2, 4);
+            assertThat(questions).as(key).hasSizeBetween(2, 5); // Learn's content has lessons with five
             for (var q : questions) {
                 assertThat(q.question()).isNotBlank();
                 assertThat(q.options()).as(q.question()).hasSizeBetween(3, 5).doesNotHaveDuplicates();

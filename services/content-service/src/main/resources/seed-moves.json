@@ -1,0 +1,98 @@
+[
+  {
+    "from": "java/concurrency",
+    "to": "java-concurrency/concurrency"
+  },
+  {
+    "from": "java/thread-lifecycle-memory-model",
+    "to": "java-concurrency/thread-lifecycle-memory-model"
+  },
+  {
+    "from": "java/executors-futures-cancellation",
+    "to": "java-concurrency/executors-futures-cancellation"
+  },
+  {
+    "from": "java/locks-conditions-deadlocks",
+    "to": "java-concurrency/locks-conditions-deadlocks"
+  },
+  {
+    "from": "java/coordination-atomics-concurrent-collections",
+    "to": "java-concurrency/coordination-atomics-concurrent-collections"
+  },
+  {
+    "from": "java/java21-virtual-threads",
+    "to": "java-concurrency/java21-virtual-threads"
+  },
+  {
+    "from": "java/async-composition-structured-concurrency",
+    "to": "java-concurrency/async-composition-structured-concurrency"
+  },
+  {
+    "from": "java/jvm-internals",
+    "to": "jvm/jvm-internals"
+  },
+  {
+    "from": "java/jvm-execution-memory-deep-dive",
+    "to": "jvm/jvm-execution-memory-deep-dive"
+  },
+  {
+    "from": "java/gc-mechanics-collector-selection",
+    "to": "jvm/gc-mechanics-collector-selection"
+  },
+  {
+    "from": "java/jvm-performance-investigation",
+    "to": "jvm/jvm-performance-investigation"
+  },
+  {
+    "from": "java/full-stack-core-java",
+    "to": "java-projects/full-stack-core-java"
+  },
+  {
+    "from": "java/full-stack-frontend-foundations",
+    "to": "java-projects/full-stack-frontend-foundations"
+  },
+  {
+    "from": "java/full-stack-oop-design",
+    "to": "java-projects/full-stack-oop-design"
+  },
+  {
+    "from": "java/full-stack-collections-lab",
+    "to": "java-projects/full-stack-collections-lab"
+  },
+  {
+    "from": "java/full-stack-jdbc-transactions",
+    "to": "java-projects/full-stack-jdbc-transactions"
+  },
+  {
+    "from": "java/full-stack-hibernate-loading",
+    "to": "java-projects/full-stack-hibernate-loading"
+  },
+  {
+    "from": "java/full-stack-spring-service",
+    "to": "java-projects/full-stack-spring-service"
+  },
+  {
+    "from": "java/full-stack-api-integration",
+    "to": "java-projects/full-stack-api-integration"
+  },
+  {
+    "from": "java/oop-records",
+    "to": "java/records-enums-sealed"
+  },
+  {
+    "from": "java/modern-patterns",
+    "to": "java/records-enums-sealed"
+  },
+  {
+    "from": "java/collections-streams",
+    "to": "java/collections"
+  },
+  {
+    "from": "spring-boot/rest-controllers",
+    "to": "spring-web/rest-controllers"
+  },
+  {
+    "from": "spring-boot/exception-handling",
+    "to": "spring-web/exception-handling"
+  }
+]
