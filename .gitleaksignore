@@ -11,3 +11,7 @@
 9f351eb036f92f5cd9c7ec236656731bb674001c:services/auth-service/test/profile-client.test.cjs:generic-api-key:25
 9f351eb036f92f5cd9c7ec236656731bb674001c:services/auth-service/test/profile-client.test.cjs:generic-api-key:38
 9f351eb036f92f5cd9c7ec236656731bb674001c:services/auth-service/test/access.test.cjs:generic-api-key:118
+
+# OpenTelemetry trace and span ids in the example output of the observability/opentelemetry lesson (copied from Learn,
+# which ignores the same text in content/lessons/observability/opentelemetry.md).
+2703ab7193a6ebd473929d3af5a1c86120c935fd:services/content-service/src/main/resources/seed/70-devops.json:generic-api-key:93
