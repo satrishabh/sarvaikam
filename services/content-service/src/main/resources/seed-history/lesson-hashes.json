@@ -1,15 +1,18 @@
 {
  "aws/accounts-iam": [
   "1b0c5e37f312d17777428c209cf375404244825cfa660dc89d06dc5869bfc45f",
+  "b55523729d165e6ec9a98600a362a1583ca3991861f52c9162b1e2db8fc3d556",
   "c8a8a3af0454c0da95e0253bcf492ffc9d634013e0b5359cac837744291b168b",
   "cad46e80aceaef804bd18c052dd5ff20f86dc5541028663b0e33ddbf88830623"
  ],
  "aws/compute-storage": [
   "00d1388e5b82838ac6880313943ee330e3ced34e60d696009ea781c0f0e04281",
   "194d31fae73506fe0cae50ea0f0c6dbcb7a88c9a6e3c4f09909309c19fb80d39",
+  "3fe8840af6b3baa325bb110552a11bff1dc8b43666a4658b113a41c51c56bb9d",
   "c7162c0e66fc696616afd246772247e55252af93c0e1e3aa3fe8edadf17fe0c1"
  ],
  "aws/databases-and-ops": [
+  "159f0bda8c803c10331b1486c39f32645997e42871588a3f130e0cd67e1a0f66",
   "18414d01811a111bdb4c2ab9f65a498ec60b0f7071cc1430a929bb0b06f9d591",
   "487d7256f11954aa87c62bac1a1915aa7fa5bf919adfbef16698eefffd2754bb",
   "76fac54c9001fd91bc4cf16a2973635d99e7903599deb69a28da8d63d2c8560e",
@@ -17,19 +20,23 @@
  ],
  "aws/serverless": [
   "0b5433611ade319d7c9de012fbffb7b39b80d8d677a67043cdd45f32c885d663",
+  "10223f789b1953e7312647ef57ad8e03662393d60f6532d34d1158c2bb701d1b",
   "edab43b18df49f4ac5c11dc060315fd59219f5ba6a62f894504c5ef3fca4a2d6"
  ],
  "aws/vpc-networking": [
   "2cd31daea69cfdd4c5a612c538051095a5cdc17de289c8b1111a7a168af47bf1",
   "d8d784d69f4d7f17e21e73d7c65fad6e9c2df0e630b6a43026d42be395f4debf",
-  "e68eed26dd39f03fcf59fd012e631bbcf4b572549bb60c2170d4ccc837da073e"
+  "e68eed26dd39f03fcf59fd012e631bbcf4b572549bb60c2170d4ccc837da073e",
+  "f6a83eb0a68388515025ad58ae3e6b9c5594c2abf94e6b2e0cf94fead681754b"
  ],
  "aws/well-architected": [
+  "2b248946c80868c31044fbc3989d6a0b58f6062e4abbaa45d66d0737dfd72856",
   "4d2ad64c392321114f69f87d1772c7d3bb3863e43ef779a5e9749a91ac570e7d",
   "67510df7451a96801c3587cdea12107c68161b0652e7a9f952e911ea1dbbbf9d"
  ],
  "azure/compute-containers": [
   "00eb215b16308c144b526d6fe4952b372c0d4b14ca7b989fe270c05a28438e50",
+  "1ed18f111217003be508ca13489653bce36ea33e398e01419a26768b51686cfe",
   "546298a99fdf361677a1094465a59be8c923b37b7cfed111f7a5015441a9ead6",
   "7fd9ef7bd2db40e9769bc28d4fa678edc6f9ee347dc5104e51496de430fe8a1f"
  ],
@@ -37,298 +44,643 @@
   "83c4a2df9a88c1a6e7c6bd3bc662cd8d51259e823a75ed0ae835cfd10e8166e9",
   "bd3a53f9fb79414dcabf0b0fdd6ca866f3b1bf68363aa9bf824ab58d3575101a",
   "bf7f7a34970238955ce0b5ce4024731669311b83befd5f2f864e6493cfc6390a",
+  "cb005d0c1d97460485c9d7e50a6af20ba2075ee2573951fa6696f66edafa6970",
   "f2c99435084fcca5cee453b666bf3e47e2bed73ab7e0e62d18e4023c5031a752"
  ],
  "azure/governance": [
+  "64dc3153b790416504e1fcbf3111207d7a11894626750f2fe4adad363a95f972",
   "7d948c48a0a439624e08bc40278dc79f03cc63cef40e712ffc2454231e0f1367",
   "dc21492d28ff103c1db5f891609ec8c6380fdb919ed3f460ae61405fa896d9e3"
  ],
  "azure/hierarchy-identity": [
   "150bfb4f186b5c8ae95de809bdc3ed8e640cb5c4649898a3171ce1bf6ab2132f",
   "4e7a896cce88d07e00d716395ffba0b68585e24021016393498bac001ecfa1c9",
+  "da17f1f61f8ce570d020d5d044e15fa881b595a46cdc300f57564e68721a36c4",
   "e13b93ec478299b82707809b04d399ba58cf5aa5a4eaf0cd7e979e5240f1c5c6"
  ],
  "azure/networking": [
   "0b1196aea8b33355524cf4302636e07c35aeb863a902b0956e6c288c40953f80",
+  "275f543ce99d61cf8ee1d0a6e23027ef1aa5dbdf419e841239c93b49ad0833be",
   "3f572c167a5d6913607281832fa5877f300ee8655e59d8c632664ec8e28d68d5",
   "5c4c76777aa2dcf471192fadcc3f8c9cd172e1ae91af68305638e0b3256d2e30"
  ],
  "azure/serverless-integration": [
   "08f998f1cf94261fd7302828710b1200b9317d9287e61ba9c20eff8c38519c43",
+  "520c1e0fd20b2467c48eefe35eec16f0699bac3576d449900671cd4dcfbad27b",
   "55c93dbd06894f0e9eeff4026aa16f9c18e04ef3a9377305e8f26c1d6c305687"
  ],
  "behavioral-interviews/build-your-story-bank": [
   "1a92dcf593be11a3d9ddb551ced7031e6b0070329580c693a2621deebaad13cd",
+  "a238e993a2f6338811f0db3d284e6d3984e639e8d1db6a9617777339bf5d0c3b",
   "deee3f663658e41ad9a20a437a3262368514cc11182871dc8a807575dc119a9e"
  ],
  "behavioral-interviews/conflict-and-feedback": [
   "073854d00dd33f2039665b4a768c69f73d6136779e8cbafc927ec75886e5fca2",
-  "ac671ab6f8b3897db78e1a42d46c8d3c911651469f2eb465a036539334a55478"
+  "ac671ab6f8b3897db78e1a42d46c8d3c911651469f2eb465a036539334a55478",
+  "ae926b01a2741a73e0c23d9ddff995d65564c2ab2e8097dcf3c2acdeeae64d8e"
  ],
  "behavioral-interviews/failure-and-learning": [
   "3eedc73e7fe9fb29e2c82e589d6be06609b914478a6c0bccd440cd2b882c89ae",
-  "74e0cd681378c7e4ca0b3b0f27cf14297715fbbff6ef0d0f5de83de155a0e7b9"
+  "74e0cd681378c7e4ca0b3b0f27cf14297715fbbff6ef0d0f5de83de155a0e7b9",
+  "b3f7256ffbb2860418e4b5e8d3f1b2c6a5fe855c3a2b9262ef6e0eb7d6a316ba"
  ],
  "behavioral-interviews/tell-me-about-yourself": [
   "061f968995a9bc287314b982e16cca227fcfe9bf1ae01c7a447f85f2c32145a1",
-  "266cbf0b74cc70098eabb04eeb80307f112e5e8eb2f0f5124d356c22337dc517"
+  "266cbf0b74cc70098eabb04eeb80307f112e5e8eb2f0f5124d356c22337dc517",
+  "807e2d95e31e5339068405a6cc69d5286aae6a683b9d0182c36b6cca6ee6a41c"
  ],
  "ci-cd/build-push-images": [
   "35fb38296742ad503eebe37ddc69812da49130d690ea1031960c65e92d90d70b",
+  "4763e2eebeb11ac428aa6e0480a8aeb1e085db49d015bcc54b84b2aefd34374d",
   "f1b5529f08a28a94dd8f57ed520a696593d0ca643520203200be14e7e3b4ea6c"
  ],
  "ci-cd/concepts": [
   "969217e58169e4283c5aa069e56c298cd80bf0b748d07f71346e5755792bdea5",
+  "eeaf13d33501d4c445287a4f5a06fa601ff48bb48e6dd0d47872d76006949a47",
   "f219b779e232fcbd9d1bf72c30b510275531db8581f51b896b4be6083110172d"
  ],
  "ci-cd/deploy-strategies": [
+  "253aff18b586b5a6c88e95a6e180b40d27826e89a497b2652cc2079b6e83c97b",
   "82e4b89fa21a2d803eae0296194d28ac04b54ffce4fe135f4942cb67d8b6dd65",
   "d3a0195d011b79f1158e4dc9e0f7260428bdfc13e133541bad0ff6ccb2e7ec67"
  ],
  "ci-cd/first-workflow": [
+  "221d8a4276352374024b2f2f4980b18412a6d65ecf0555ecb04f5205bfcece88",
   "2e1e6ee39503505acb5436689cd0d05d8562a64c410964d513a582e9191f96b4",
   "465e2285cb079169d6ce3cc4b10f18b07545222a16e5933b2521f9641da60081"
  ],
  "coding-interviews/brute-force-to-better": [
   "3ebe5f8a8e16d10e329e7f8eb5a43f108dc5a1ba8cc873ca83a4c9f7d4ecdf77",
-  "501ebb04fceab871e55b49781263bfd076850bac2c42a2a4032e2f66ef149e40"
+  "501ebb04fceab871e55b49781263bfd076850bac2c42a2a4032e2f66ef149e40",
+  "aac47e736bdba64e715fb15d8ec799e9b274c9312ce5a45595b8f857784c9a19"
  ],
  "coding-interviews/clarify-before-coding": [
   "988bdf57e761c3c9c7fd6ad5ecff94f77dcb027cc88c8b5f3a2958cce801bcbb",
+  "b50bcfd84effe3792f9715c4fb8dda7692215c70a5620397d4b1c43ec1c912bb",
   "db9ce8940221a1b5a3556a55974e803a6705bfc5a8a19ee715b89d914ea8eb6f"
+ ],
+ "coding-interviews/dynamic-programming": [
+  "55fcf554c477079c47e458807d9d4eabaf53b48cbfdf301c8e7ea05180d791f7"
+ ],
+ "coding-interviews/graph-and-tree-traversal": [
+  "18e2bdfbbb3529a0fa7e5817b548aceb8174c9077f5bd0f8cb3add7bf6c317ef"
+ ],
+ "coding-interviews/heaps-intervals-binary-search": [
+  "56d6f9b012f80d0de7c0b5b907adcd63950912d77e3e74beac0125ea4d3297d3"
  ],
  "coding-interviews/recognize-common-patterns": [
   "081b05c2d8a15933b538e20443f722a17ed71a7a2f70e507246f93e004c87163",
+  "b09145b60bd7aa44069ced56c18b5980ba647bfeaed6169407d4ba51e0e830fc",
   "b4c9c5c013516d60ff7d109e37b66016cb62635ac12c9ab6bb823d9bad4fdb0f"
  ],
  "coding-interviews/test-and-explain": [
+  "03562394fcf38708a86b2c71b45b0376a241b63a95aab0d0cc4bcfc56e8de954",
   "5bdcf75507fdd74bd9b768759e6e32f6326c76762c8e3f8a549879634d2fd2aa",
   "7b0dd2d85e176b7c7750b223e80e85e9d9bf3c67f7d669138c6eeeaf59d8d94a"
  ],
+ "coding-interviews/two-pointers-and-sliding-window": [
+  "41d60c5dfe742d978e78e70a204cd40e7d3393923ccb2797dca3c1c4dc86cdcf"
+ ],
+ "crack-java-ai-interview/capstone-build-test-deploy": [
+  "396019eb4fd64b60e00b969e9eccf6a5740601c6761c5306620416ec85d12b72"
+ ],
+ "crack-java-ai-interview/design-production-rag-service": [
+  "89016475cdfe345fb5689ff15dce80d829b5d20c59effe2abb94a666bfb5e97f"
+ ],
+ "crack-java-ai-interview/final-mock-loop": [
+  "0e6df6acd46b50d433479c827e9735b56cf7053e20a7da1cb4929d2839f26840"
+ ],
+ "crack-java-ai-interview/roadmap-12-weeks": [
+  "4b0e8930143419d10cae5a57acadcaa4cdcfb92df3f23fc3fae5f4ec3f388a1a"
+ ],
+ "crack-java-ai-interview/why-java-in-2026": [
+  "7ed061e5e5fb672436520247f82dcae49d74c20367213419c3b1f17423974469"
+ ],
  "databases-sql/choosing": [
   "7342ef2eb61812a47b27be90a986da73feabda208c362c11c86d3eb080a730f6",
+  "99603a150bef218d8ccc91d2354e8ab69c499df6dbe9e549ef0f6198d3aeadfe",
   "b051ca7cf28ad448305c38afe0fb58acb73e77c8f95ae4b60761b9aae1565bf6",
   "eb70e6510bdcd1e0a11e4c506b6962f94cfaaf710c5aa9c33a20c2e07e81b394"
  ],
  "databases-sql/data-modeling-warehouse": [
   "596cf1e39ad27e1e28c274fd07306c026e96e14dfc0d14173c4eb6bab0f74bb1",
-  "bb44749e23b9d13cde87ed28cb4183778d87b826d5dfa46432438eff73a00c87"
+  "bb44749e23b9d13cde87ed28cb4183778d87b826d5dfa46432438eff73a00c87",
+  "e7881adfc96609be2e846e565816772d6504a202153302dcc5106ec2df532069"
  ],
  "databases-sql/indexes-transactions": [
+  "827deef9bd7a0953ee56003b5dd5c88763c876e28b9d3f1f6a1c7e23a0ea753f",
   "b1b8fcc778de6b1ab5f30186c7797672706dadac2cfa57165e08b403aec428db",
   "fd0b60c9f59fc4e54cfa9f132503af75c3f9248e4bcca3ed75a7b2bde29b5a8b"
  ],
  "databases-sql/postgres-deep-dive": [
+  "1db802c329dc168ed87a4e46eb68b7a61fc535df9be2bb9acd27845df00af8cf",
   "c286e7c6a0722d8223416ca87aef4a3d6f91b60b1e6a98a059130bc5d12e36f7",
   "cb3dfd1338812c8b6e5845e5ba623579e78e27877242196982c74dae6b400815"
  ],
  "databases-sql/relational-model": [
   "8236431d9715e3ee0ca1dda9553b6f07605c8eb29c4899f6d6ec3f2573c47d94",
+  "88a3d7469da695acb0bb9b222a8f3d78b31e5be9d723ece56b58844c8f401082",
   "94b0b4b920da2e27303d13aef5c4b10376794f4cc0e16dc2a4e9b2f71fffac1f",
   "eded03287e9f4165ef0799e98d68c5bfa5f3af9fcc633619e0c22db881886656"
  ],
  "databases-sql/sql-queries": [
   "1c0d55d4b8bdadb2ad148f056aeca7da716245a08cc9e5c5b29339247c81f966",
-  "7827e2021bedb02642baeefedd167192afa8f0df3dfa44d8619058c6b1652083"
+  "7827e2021bedb02642baeefedd167192afa8f0df3dfa44d8619058c6b1652083",
+  "b465265e27ef9db4844e4c8ecde2169c8a6c26716bc897d0da5fd69124953d1d"
  ],
  "databricks/delta-medallion": [
   "1093b5f9d0b07185c0005f65421cce67d1044b9b2399a8db76fddeebdc7d90e0",
+  "5d9134f57863cd694342e4febdf8b3cb473f43665480dff05837adb4b29d7242",
   "5fc83cc6732da60d8dcbd84444bb5d3e6909a644faeab9b1de92230674308764",
   "882dec47dcf741f40732e9d8ff054296fb495352e7a11b65c3e892952b05cc15"
  ],
  "databricks/governance-ml": [
   "2d42a48fe4881c2535cdc41c41846182b719c5886f67035a9165e9857926d2a1",
   "78ccf80f92d10151b13245677ef12dc7643c4a7349eec40f11198eefa6c49700",
-  "97ad1b4e9cfb39199169b8784f026eac60742c60955d0418135f498148416094"
+  "97ad1b4e9cfb39199169b8784f026eac60742c60955d0418135f498148416094",
+  "ac9f06d51c3d20a06dd26cb3a6e9b61452f6bf15ad0cf9e06170e23660cdc13e"
  ],
  "databricks/lakehouse": [
   "573ae5f2f7c824962eb3fa3f5d35f23b6b56c1511f56a32e0c643d6a00043648",
-  "cd1cd67a1c434997cbc0a94b603b4dbc85c20c6a2f5b9c12f2aae219cc9b2be7"
+  "cd1cd67a1c434997cbc0a94b603b4dbc85c20c6a2f5b9c12f2aae219cc9b2be7",
+  "fae801588cd4cadae01de9f1a8a56d0b7c16b46b44ff060fca90d358854a6982"
  ],
  "databricks/performance-cost": [
   "a385055dbab1a30a436367a7da1c5115e814524e9b19e67117105c3f84373ae3",
+  "b32f63ec4b3d6efb8df297e9a323173c89b74a17c7c9db0f3d7b473ac1c738fd",
   "ebdbad8c1c89e333c21c944adc73903da3a7b705e5294a1da3dca765f906faf6"
  ],
  "databricks/spark-basics": [
+  "4d20f8fec6c4b8d788b4c2179413fc79a07c2b0bde138e6d8ac8d6d750368b24",
   "8d354d1d3c7b4363a212bce28a72f5ca28a77712cc8268dc52aa77a1b31abccf",
   "b23d88ce509b00b957bb57efcc0e4db43ad805d313deb660ec608741c236888b",
   "d3314501d089760a4d98a11e8f359e6afb4ba5b3831ea26009c7482c84752752"
  ],
  "databricks/structured-streaming": [
+  "1480f7b3ac4454f5095b79787587085d41c2d4fd61bd5b214583b81569d2ac8b",
   "14cba6df001d552c9d5279689b7e9feb7028dee0e6d50d8ef280920b5649911e",
   "3ffd5687ded4b7159655d72ef2d181157bf8f5bfeeea9a431d43b585f0668c11"
  ],
  "deep-learning/cnns-rnns": [
   "26fa68ed7d256ec642d394f77611c9d46fb3465bd588ef1bfd958c2a50ada6c8",
   "8dcef0c0466aff4ec03ccff458670229458b743215a36bfbd87634be7e3a12ea",
-  "d1232450beaa21249bbeea735c9ab84acc916ea74c17c8faf0f1751718b180ea"
+  "d1232450beaa21249bbeea735c9ab84acc916ea74c17c8faf0f1751718b180ea",
+  "e7c66feb0711523a528478e9cec261aef8b81e62af75489d69709d3ada6997a5"
  ],
  "deep-learning/computer-vision-project": [
   "56d148f0caccf0c289e24f19dca36339f034fa57b29f93eb1eaa794b0d85dbe9",
-  "898a13c16b72c6b86ec47844ed4c6b398e417454717f811cc819740d634168ad"
+  "898a13c16b72c6b86ec47844ed4c6b398e417454717f811cc819740d634168ad",
+  "f3ec9047c135df70bd0e6255638d0331222d3d26cecff5f72d7f5d45ee60e2a6"
  ],
  "deep-learning/generative-models": [
   "781459d7d75d76797e91d7277db4c6bebba7276a67ed39816632f2a232962ce8",
-  "7d35deb260555e9126495ee7e6e3e03020a2b50ebab8ac1c016055fcb9fe6ce3"
+  "7d35deb260555e9126495ee7e6e3e03020a2b50ebab8ac1c016055fcb9fe6ce3",
+  "9076912ccca0e3c5e2264667b89c9c4ced69ca1d1d9ed61858e18274f8b04f3e"
  ],
  "deep-learning/neural-networks": [
   "84bc8480ab630b3e8906343a0991b96deac901217adbdfa5e37e420b2042b51b",
+  "864c85ff27caf881aa254ba90c0a0b00016980c4f835eefbb5258d3765fa2587",
   "f0ce53d605ca6e1e1054d80c1ac29e9593ff1b4a66cd629025eddfeb8af20497"
  ],
  "deep-learning/pytorch-basics": [
   "62b36bb18286c06b25777cac3afca62a93a69966876fd60a64c1bd3568300b3f",
-  "8ded575d6b7f0def1cbde8bc2d294d07ec743529dc4d3d563300ce8742b81dff"
+  "8ded575d6b7f0def1cbde8bc2d294d07ec743529dc4d3d563300ce8742b81dff",
+  "fa1e1b1a5d9bc6bc05d6b6872835f98892d51b148e6cc1e9860de18dee2a4b4e"
  ],
  "deep-learning/training-tips": [
+  "54c05cc86967c3a0dcbf4ad191c0cdc7ae59b01f32e180e544bf12312236d5c1",
   "6a03cf406badfa1c29af0ba26d9d3cd499d2ac25531f8c4baeeaded1180ec58d",
   "87c3b3ddd3f27592aa094d91b222066fb824c16af215ec130e2943b1609b3cba"
  ],
  "devops-cloud-interviews/explain-a-delivery-pipeline": [
+  "4456e746d81e008ccda7951b7530262ef6cbe0337124fd6a4ddcaf5708d8ef2f",
   "52ea278d4591863844e9d3ecf57e11e1c40259e6a3f5a2a3bc99743b1dee27e5",
   "7d02f36261446cccd5517510ae9ff0603be37f51e170a3e5783f262c3cc44180"
  ],
  "devops-cloud-interviews/kubernetes-first-response": [
+  "4cdf7d75d5fb0cfced47c5e5d4a8b096d0ce8565ab61de37a01513ff14563139",
   "6fa869948d68a7d15baa7826105dda25f99401cc8a67c207792e5d552f9058fb",
   "8be964011fa72635a64134773768d7c569b1f39b2d8396d26584f7be65333d6c"
  ],
  "devops-cloud-interviews/reliability-and-incidents": [
   "44429ce9977d314ebd85f12e8038e5292c200647d559413a2c2b10505fee2007",
-  "b93f04cb5ce7e9298c67d36acd6f4ba126cd4f32dcf1e525541109f4b8c3d48c"
+  "b93f04cb5ce7e9298c67d36acd6f4ba126cd4f32dcf1e525541109f4b8c3d48c",
+  "c69079cc878930ccd15450ba1efcff613b3ee0dc84c73abd91ee60ec4e83267b"
  ],
  "devops-cloud-interviews/troubleshoot-systematically": [
+  "27a2bac2e7328b0790c54d496f118ca2e125f7cf69bf151fbc53c23e745736d0",
   "2cc70fe9a509e5182b56c20b2308d2cb19cdf4d68ba256e4054d569e0f9ca87d",
   "44aa4867b35845ebcdcfe6473a8469d9ebdc5b14f26980beea52c7bd2463dda0"
  ],
  "docker/compose": [
   "37cde164a60ef6cd661cb66e75a1d091b89607bf24d1191c25663ab5d572706a",
   "7e88e525768c2bea460f9f06275267fc88cce9971a347b0fe20213727ef72b48",
+  "b96cb54461fe881a870b4dbc8940fbda658458f45c1d68a706167d4f063c3201",
   "bb8c4cc4a63bba36b6b656ec9b8175db5e36194b73e099c327abcc212296a493"
  ],
  "docker/containers-vs-vms": [
   "16660bb38cdfeb5ff2b882a594788b85a95e9ae2aeb4699b996f4def72e4331a",
+  "257b6a28fbc76b00342007237ccb7fbc025eb2bae4a26d1700d9da93d0e94b50",
   "9cca55b3ebe2ff815e4152093ee97c79afeac283a1a9eae39da288f9115c2203",
   "fe814c36ed0dd8005b109817413fa671140e270611c45a12479fbdfa8cf9432b"
  ],
  "docker/dockerfile": [
   "20c5a46f7eda9979ca3cf04642c551ae69afc1304440b539781244c56a8a10b4",
+  "c4c1e49a58d1b4cad4f472054f1e86cde0825ddd5f74e578cf25bb8c8e168bc0",
   "dc70610942a9263186e1c649a4344d389ae6d7e2d18271eaf6afd6111a838540",
   "df46d6b6ff6b2b662224951abe1948e8d1d54cf4c726a6b1d9ad2e8cf7d87e72"
  ],
  "docker/multi-stage-builds": [
+  "076499890b99585d598e5b88b71679c04d3e7781e25b976b3445f50fcbb84ee7",
   "9e873cfa01610d82bec3154ef76d82117b50d28320df71871ed7c1d2f617d1f4",
   "f7a60bc9a8f68b6db122d813dbe2004379d5e0ea2ccf5f5be940ace7ed1bf1d5"
  ],
  "docker/networking-volumes": [
   "57b14b3d4caa36c92cb4b80e930478923dc132d7294968559c83194206b201f6",
+  "a2d954bc105c5f3e81aae18448609b7e56669f6fcf867c050e5718bea69697d2",
   "e7b0d192e6a3362a5e9373765dd80b777d10f3f2161458bb37a31e71dca39c52"
  ],
  "docker/security-best-practices": [
   "497b0988640f522f8e5da366d1c82747644d1005095b06e036ceda9eedc5c3a1",
-  "75a362f8cbc071f546b264c594511a1031664198c8775b12cca0a48703c4f5da"
+  "75a362f8cbc071f546b264c594511a1031664198c8775b12cca0a48703c4f5da",
+  "ddec5099f7cb708a0ce73b38d40a13cc208f5b7a64f7d30b6128fb7d5716ed65"
  ],
  "forward-deployed-engineer/building-prototypes": [
   "20f9da8535ffebb3e292712bdd06eece7420a39319f2c2ea86d6719a2305c177",
-  "4930560d9307601740d3bee11006a28f44ee7eca824db7f670821e6f6492a5f9"
+  "4930560d9307601740d3bee11006a28f44ee7eca824db7f670821e6f6492a5f9",
+  "4bdadfde360355ffae87c3d36da9fbe25080f592f2b0eea30789ed1318955759"
  ],
  "forward-deployed-engineer/communicating-trade-offs": [
+  "0b8cdaa1d5857212138593d9b07e44530b708e872c6a39ad1f3c8237c041fd92",
   "123750616f83e5417979df8a5b3e3afcdc85e8893a7785d7040d27476f532ad7",
   "e9fbfe5c380f3e9e83309419a5d72e762c9bc1c63c90890e7c370e478f4c3538"
  ],
  "forward-deployed-engineer/customer-discovery": [
   "3ca1c967861f802c0b98c07f76567e474e6f582dca78442ad5b41f278aa51fef",
+  "9cbe830cf436956acd5e7065851cf5f68b1d8b6579e71df92e43c8472e907240",
   "a81d7cd25dfcc2abdb3793fbe33e0a8fc771dfe922dbe50ed29749392566821c"
  ],
  "forward-deployed-engineer/data-access-and-security": [
-  "4c6a191f3eebb78174df4cc523b0af98c05612579d0d6cf9fc50c0d0ba7cce0a"
+  "4c6a191f3eebb78174df4cc523b0af98c05612579d0d6cf9fc50c0d0ba7cce0a",
+  "88cf1d00a7cd653621b2873cbf50b130605c5a4c585bece9511e1a2934e15d5a"
  ],
  "forward-deployed-engineer/evaluation-and-guardrails": [
+  "a0adc139028e3524cd716eb3bd922d83403da6bb36c073e0717eab2a380c41e7",
   "c05b9447fff07cf074fe903a9c70acb723d65afbb9fd6f4c3bb822ab2f02edd4",
   "ea5ca042871332a8f68a059b0fd8cc6e061883922d6f99bf159c581d591ab00c"
  ],
  "forward-deployed-engineer/measuring-impact": [
+  "0014cfd45e1b7cf9c3c80d227cba87b9a32546b78869b497ad706d4e686a168a",
   "86dce9fd09cd2dd79b50630bc84b4133b3b4159067f4314990ef167e74a36c1f"
  ],
  "forward-deployed-engineer/production-handoff": [
+  "0b90c32c4751d226a06104cdd55a3aa9feb135e52da72e132634102c2813e8d2",
   "1c98328b90febd1d51ac84287055d330dd15271d59d22b403b4ce42f41216f6e",
   "5de7aa91d926d5d1da753e1373b6ab4dffacb0186e827b796a8df530b85897bf"
  ],
  "forward-deployed-engineer/role-overview": [
   "a515a2d13f8615c456ffecfd352d2791a082b8155fa1e3e826197753f59732f0",
+  "c021bee710c7e2dbc9ae8f5a7b03933c2d5235073aa66138b19fb817d0bd20d8",
   "d0300d47b2dcc3f7660d8a233ef7360fb32581153920f5e95dc6527539aa14cd"
  ],
  "gcp/bigquery": [
   "077c66e1e6adbbd04ecca12e7ef7c997a952bec06d0f755390faab400a163864",
+  "ab4760a399b6ba3439d2ae5cd54452c75bd766f3e60ea6aeae0da7db1f21ccf9",
   "fd78719eeb2f53e5dcbdba0ac2812b3a3fd17cd311522b5c0c4f3fae857fedf4"
  ],
  "gcp/compute": [
   "4b0ac2dd31b6b3bb1c1f85e6e8806e730ea6998bf12e6da0de4dd1d0eb034f03",
   "69e51c8734b03bf0e524a901f25cbb92d84e7b3bd9e23b6e16e63fcbc204c144",
-  "6d9b7c63d9e1c4e8ccc18a5085c8dbbf917f3f08b457dab8480e944150415bc0"
+  "6d9b7c63d9e1c4e8ccc18a5085c8dbbf917f3f08b457dab8480e944150415bc0",
+  "ca5fde5386d89c228fe18fe7d7b2d64511bf4a0dd19796423c6447f33363a963"
  ],
  "gcp/data-ai": [
   "041c7bd9d02871f4bba9ceb924a236fd0c0361f47e9b265385a2c9c1a5cdd435",
   "236e258a8d8e5ab5b551171ba025317cb5ba54943d29f9307ac4a04f8cc570ca",
   "675460d20ea6ac9ff35b26ff1c8599e906f9515fa31e45a5ff60e91b7a4c2199",
-  "aa24006afdd05bf2f603e35c38fa14c25af2535d312d3c697763098ef5aa518c"
+  "aa24006afdd05bf2f603e35c38fa14c25af2535d312d3c697763098ef5aa518c",
+  "bcc8e083637fae6d5287471889f9ab4154c08abff6f938c4f59c6d6e7c26a13c"
  ],
  "gcp/projects-iam": [
   "452eb41af519888b30515644c33062bbe5515381a148f28168a252972e2ac9e6",
+  "b9cf8fc0a9a06253ecebe06c210466d5a3648a2e2e97e948f6b5a1f734d1a66f",
   "c056310d68eb3f6437e7a5ee828939c7fc00f83129757e791b0a953cede0efe2",
   "df81e7c90de19d86a0bc2fa86e5335209c88d154017c81fba83c883a184ce76a"
  ],
  "gcp/security-ops": [
   "0781a0a5bc0a0eac950f520bb431a52db2ff23806c7a80dfbc8ce707113bccb4",
+  "49eb9cdc1e3968ed0892d29e724b436b4e1e55e573aa1c10ee4c1e50f666710d",
   "ab6299a1c179be95db7f2ec7ed4884499a70a1ca30030e1cf82721e72523764d"
  ],
  "gcp/vpc": [
+  "6814921779c7d9603d448df72cda9463d1f1183298c8a47559433a4f1e09623c",
   "91e37c9718b9eb8723f25740a2c070ec631d172e5d6e72877d848a7b0479e960",
   "9b971bb60abef1ef36508e49736d8703ee3e26afcc4188934e2a7e5c2076f1dc",
   "b03dd4f97c973679bafe49f9e67cc7c89136ecd0fc05c55a8d3141a573ae4a42"
  ],
+ "go-interviews/errors-defer-panic-questions": [
+  "a0c33848bc1228202b66f3cec70b88efa5282c8e435810d67cd58880ca9f2b7a"
+ ],
+ "go-interviews/go-coding-round": [
+  "4781de8a1de378abf392c5781ad23e48353c07fa8ad8e5e9dd0777559e2d79af"
+ ],
+ "go-interviews/goroutines-channels-questions": [
+  "6bf6a3306297e81a66cbd9592fce6d4d1ff31b2406efef88c9145fc8071d67fd"
+ ],
+ "go-interviews/how-go-interviews-work": [
+  "9612aceb621a4f0dc0fb0772e0380a198afff75cf9f0d74060353d24605d7119"
+ ],
+ "go-interviews/interfaces-methods-questions": [
+  "1b5a354dc4dbd3cde0147e6e573e0b89aab262b94a90c857f90e300a0006cad4"
+ ],
+ "go-interviews/mock-interview-plan": [
+  "b45756c1ea3c8826933027eafaf8cc02b30dd6532a0c335315708d05face1b81"
+ ],
+ "go-interviews/runtime-performance-questions": [
+  "0e19e8e78c8b4438a7ffd5f65b166d451a8464c76b2ed60bb4782aa45e88881e"
+ ],
+ "go-interviews/slices-maps-questions": [
+  "33b372e1806750ddd43d0218ba11af14ed5fcca865f5008f7dec43109ce3db10"
+ ],
+ "go-interviews/sync-context-questions": [
+  "18616c60ba42fc020658944cd342c1ba9c0feeda577ecd9b58567967a9e63b8e"
+ ],
+ "go-interviews/types-values-questions": [
+  "7a925eeca40e85eac28abc038c70705da5a7afb0d5cc43b3d66bb86f578dff65"
+ ],
  "golang/basics": [
   "25f001310b5f947cd270ba44323593a932c414b9e203309c8829e6f14ab936a8",
+  "415576d6ad9be1da547804fd72a6ba710e7b0772d0964fdc4d0d2d017cad19bc",
   "7c462e3e0c0a7d0413ad0b3820869c77a341910484e5f51b80387b28dbe23218",
   "e0581173661483e8c147c39f7543b927277c718d53a8274c28208def4e318a4d"
  ],
  "golang/concurrency": [
+  "15ff3565b174827154e7a0dd3ceeff494fc6f25cac457e5372cd50491dd7d44d",
   "37d8b4197b91610ad35d7e46016a53687640d60bdcccd44ce6c1e3e231df6ed9",
   "57fa7f524dea17e02292b4e56beae4817a6b5d2efdff4eba36c8a8e9cd9e4c37",
   "e0c6799f63d0c2864981702c9d80b592405deb94bde5e4d56b4791898a34c72b"
  ],
  "golang/generics-testing": [
   "271409cc05ef1b5a90f24321533b825714d8449aea89886fa3be65443b420c24",
+  "2adcbdddf571c4bc23bb92248a0196619ce5889e1763aab82f26c49b76c56832",
   "d56547ea74a4683bd8b6c60612d7ea1f2521b6d4863c7aee6e7f5c95bd384a9d"
  ],
  "golang/http-services": [
+  "0a353080cd941ef573f98e74a7ba3daff3ef47407a93c725f0c7f11f1f1dd6de",
   "5c2f52002997538058343fd79d92e7e4267c23bbad114be31fffb6eee3af6572",
   "865ac473ee3a0cd940951e10e7fe8ab16bca34b26450873be3498cc3e38a5974",
   "cbde5212753a74f97b6a7757e377d9c610bca0c4e78300443029413e0ec8d43b"
  ],
  "golang/production-go": [
+  "7e6670f468706869e5b28534dcd7d9369ac5ca711d2393e49c1926d9e4538bf7",
   "c8769711891ce67392b1229779ec55e80a01116e7760ce37a866846ac26cba4b",
   "f15e112fe1f4e65f977656f0c9f6ccf53d57abed0beefed1ea7b4dd58a34c268"
  ],
  "golang/structs-interfaces": [
   "6755755191595a826527bee884c6389bc5162fa840f6b8f326a6672bd0bbe7cc",
   "72ee8ed1d6230deca12c264544a1a45cec1e2e1e54cc9424061fb112f9ec61e2",
+  "7571a8824b7cb23618e5f549d8b654b167b351fda2c9f07fc2c40f1319c40666",
   "d359ea43b8918740d2fa2c7e09065c13a60338c2aeb1a441745fa8af0501f3c0"
  ],
  "helm-gitops/argocd": [
   "2d7f8c32950c503877b2f121c6e047be2e8508e22f7852e84219525d11120d3f",
-  "4d470414fa73b04bbee80b5ae922e4c60e2bde590d6e5029ec9cb9512dca8cb5"
+  "4d470414fa73b04bbee80b5ae922e4c60e2bde590d6e5029ec9cb9512dca8cb5",
+  "dfe45c96effdfa1ba662a9ad9c0ec8b441088a7b2cddbf5dd10ac846d9cca9e5"
  ],
  "helm-gitops/helm-basics": [
   "a39f444f3dba2a718988fa5fa80fc7eda210b42f0fe01d13bc0cc4e3dbb74d7f",
-  "e1358057e6e1d3b5873598644791dffe7e87456885d554c72a7f885e1e4771a7"
+  "e1358057e6e1d3b5873598644791dffe7e87456885d554c72a7f885e1e4771a7",
+  "f7daba25250e075bb96f24960f68cc45513195ee1724f6c548b3f7b95422828b"
  ],
  "helm-gitops/helm-vs-kustomize": [
   "45ad7e8c411cf145675264268b201438fc4a47ccea6f108f2bd9f5b6969aeaa9",
   "b1155451c25c6f79ca81271bbc7f734bff91c5823b3c693a8e28d8036f3a33ee",
-  "b4396454512f99ae595aca6a2982ca96c542fd5cd3e395e011b8d97351ef8ac5"
+  "b4396454512f99ae595aca6a2982ca96c542fd5cd3e395e011b8d97351ef8ac5",
+  "baffcacdbc6ec90edd71772a35ecbcfb90516b92af31c4f5f4702a183591a77c"
  ],
  "helm-gitops/progressive-delivery": [
+  "4fe8e3c616f8d3e201630669028a8ffc07edc9b03a9f6057c3f6c7fb580fa953",
   "b9776411d4237dfd9c133b234cf297a65820fe1d4862bcc78f3b9cc6697a6526",
   "bf8286b56f5fee3c60174fb3a52adf58dbc007b7a21ac2146e53940b80149460"
+ ],
+ "java-concurrency/async-composition-structured-concurrency": [
+  "299b97cbd1c0ca2e8103a337c6a23f0af66b8d87fadb5463a5a4e0ad05d81050"
+ ],
+ "java-concurrency/concurrency": [
+  "9463b9a5b7ef1c1872bacd0a24633056678a48ec36bc897ba687c4bc2ef24ec3"
+ ],
+ "java-concurrency/coordination-atomics-concurrent-collections": [
+  "58c588e5b140ff4b4bc73909ca7dc8de5a166b8572bc94a8f73fbd2607fb6e9c"
+ ],
+ "java-concurrency/executors-futures-cancellation": [
+  "e7138bd2562892adf003507c77df2f2682f6e076bf8409ed95b099415f18693f"
+ ],
+ "java-concurrency/java21-virtual-threads": [
+  "75b65b783380a38242788c088f80e53e482e59a39c37103b9ef0253af7bf5193"
+ ],
+ "java-concurrency/locks-conditions-deadlocks": [
+  "44c6b03bdb375a716bb6968e33fb553ec1a10c453e453d0c007da80774bfa1a4"
+ ],
+ "java-concurrency/scoped-values-structured-concurrency": [
+  "df2b48e4e8e2b5bc54d213d4e97eb6d4dcf779fe0ff86642d6daf574e832e0f3"
+ ],
+ "java-concurrency/thread-lifecycle-memory-model": [
+  "46e4d7f9cb280a83578f020113ec7a10a0377c38457d57c452d7e3ac1f1b544a"
+ ],
+ "java-dsa-interviews/arrays-hashing-two-sum-frequency": [
+  "56fd2ea91d92d5065ffaafff69ebdfaac119599ba21050fffb2a6d77621d7668"
+ ],
+ "java-dsa-interviews/binary-search": [
+  "933acf72dd96176ca2f6170f843b35b2db9f8dd04c2cae545155d2c653a36a41"
+ ],
+ "java-dsa-interviews/complexity-in-one-minute": [
+  "ec08572d28b7bbb1928708fd23938f3a30463ed2e22be1ee5965593839b9d96f"
+ ],
+ "java-dsa-interviews/how-coding-rounds-work": [
+  "ab07ad1c721769baebf7616f4bd757b84951ddd44561a0d2bec415db9f04a592"
+ ],
+ "java-dsa-interviews/java-collections-cheat-sheet": [
+  "e5d86bc66ec3f3fe9195b3d2f3775c854ea76771cc7aa5c84f1c9b314a9b27e4"
+ ],
+ "java-dsa-interviews/linked-lists": [
+  "cb68663d5ff6ab3127fd1df4e154d5e0209ca39959e9fa95bba58260b43e6cc9"
+ ],
+ "java-dsa-interviews/monotonic-stacks": [
+  "f460820811fff0a3005d41761e317713efd98ee9bac978e3a0a0245b90e56050"
+ ],
+ "java-dsa-interviews/prefix-sums": [
+  "4418f0c1eca8b9e2934587bacf22d1b7ef8959a0e4044d7c9ee6b7f8e68642dc"
+ ],
+ "java-dsa-interviews/queues-deques": [
+  "7f2359d43831b4574c310a49c09199e74f3a7342be848d0e0a8aafa8fad3200b"
+ ],
+ "java-dsa-interviews/sliding-window": [
+  "63ca0ffbf3b806e721db11ffb0cdfce98b7fe91fc43159e339cd858b7bcad84b"
+ ],
+ "java-dsa-interviews/stacks": [
+  "b6ab915fb8e1fb60cdcdfff03cf0b2221d4ddacbb8461497ef7a6e66f5ea8a37"
+ ],
+ "java-dsa-interviews/tree-traversals": [
+  "8c9cab53866041c787bd934e6ba902669bf06fa11379c806968675ff1d4b14a9"
+ ],
+ "java-dsa-interviews/two-pointers": [
+  "fb793ee004bee88b7f1251d26ab7f6bee5bb8bf7f742dd7984901e0177982efe"
+ ],
+ "java-dsa/arrays-dynamic-arrays": [
+  "956dfdb7be5ce1a8a94836ba2e189c7ee63938407ff58af94a7df7eab98dd188"
+ ],
+ "java-dsa/bits-intervals": [
+  "3b604735ed30c9ce576070e1fd55f099e46a629102310564dea6a7a63c857398"
+ ],
+ "java-dsa/complexity-measured": [
+  "aca52e47fe0d3fb7f5714aef3a2d393eba4065ef2b6aef31b3c2612264ba006c"
+ ],
+ "java-dsa/dynamic-programming": [
+  "e4801092c0cbc995bc3211097176385ae1e0b48355c6cc4cba061f9817ba8b65"
+ ],
+ "java-dsa/graphs-bfs-dfs": [
+  "1cfa4b7966a7f961994ab0701923acd09fc17b1c2edb1d90fd5579212e26516d"
+ ],
+ "java-dsa/graphs-topological-dijkstra": [
+  "99805198ee352b6b02b19dffd0f5c4c8e60ef32d1777570bed49bcdcf84b7d9d"
+ ],
+ "java-dsa/hash-tables": [
+  "40b9c6a31473c6b3e871cce2d9556fff6d290ed219bca5b05c1376bccc1091df"
+ ],
+ "java-dsa/heaps-priority-queues": [
+  "059165fe35ff2250fa28f02235919813a4af988c0224afa864aee2959776cfa7"
+ ],
+ "java-dsa/linked-lists": [
+  "3fb5d69cf0eda26b46c34dcfd83a1c1f22f2692cdc15e8949be35d576dcc5103"
+ ],
+ "java-dsa/recursion-backtracking": [
+  "bbc4b30baddd42835be6036fc812ce6cf82258d14071ea85af4128017f01016a"
+ ],
+ "java-dsa/sorting-searching": [
+  "b70ee7cd57eec346ed8d9286063a387ea8dfc184991b8181b69b5948420f9e1e"
+ ],
+ "java-dsa/stacks-queues-deques": [
+  "31a3ab724ad17fcbc8cf604f0e9010015afbab5e2960f75e2bbdc217da3bbc25"
+ ],
+ "java-dsa/trees-bst-treemap": [
+  "de56223bc768679cf075e2dda8fd1f470cef63a926ea44572594775bd21ae8b4"
+ ],
+ "java-dsa/tries-union-find": [
+  "4fdac15eebad85725d1edcf34be86fb6c4141b5f27ae856961464dde8c8af912"
+ ],
+ "java-interviews/collections-internals": [
+  "c0dccdcd44b4ec4d7e7b9a709954a8b7df261a08ad8dfd3eb49b910a4898c036"
+ ],
+ "java-interviews/concurrency-questions": [
+  "5734355ed3ac873f56862d90f4bf511c08983f9306e101c55cd4e8bdb118d1f8"
+ ],
+ "java-interviews/core-language-questions": [
+  "17151c5c96da796b7d8a9be81274eb23530ddb82e2d8d4dfc1d16d47b6145a1a"
+ ],
+ "java-interviews/exceptions-questions": [
+  "e1aee4395b3414c8f94abc2dc41116b79e5676f07275a2bc5973682054966555"
+ ],
+ "java-interviews/generics-questions": [
+  "06c1e78ad549a8c371a1e0313daa5d039bde38fb9007210beaca5b44ff52c8ae"
+ ],
+ "java-interviews/how-java-interviews-work": [
+  "02b707117bdee71d4334967c190a4d33f1c534418c31c52c6fdc0b81326f2710"
+ ],
+ "java-interviews/java-coding-round": [
+  "14025bd599ec663decad2b4825c23e86ea7ef61bcd28aea433305cdd638dd7e1"
+ ],
+ "java-interviews/jvm-memory-gc-questions": [
+  "3c0f430382fe143b1f352d09a4aa401cf0ce7c94aa72abdc2e0f21802ce3389a"
+ ],
+ "java-interviews/mock-interview-plan": [
+  "7cfa6e023065aa8b1f508869af93adb0d76e7a796bbfbfa6b139ccd7f3a69f16"
+ ],
+ "java-interviews/oop-design-questions": [
+  "28474da82d1e0c89516f1542ebe91721da11310b66072e84497fbec1d46d2554"
+ ],
+ "java-interviews/production-scenarios": [
+  "85eee4262df8c36155fd5c1d0959e772f6a2b363f6bedc176c7d6d4c528f85a2"
+ ],
+ "java-interviews/spring-boot-questions": [
+  "03d1a85dbd9ad1881e1d222cf4543635b0f18f9c5579212d4474358cdd6c8e7b"
+ ],
+ "java-interviews/streams-lambdas-questions": [
+  "7c1895c46a720c06cce6770f11b84e678a1fe566f0485ec770dfca9fcb272e04"
+ ],
+ "java-modern/after-java-25": [
+  "a437968c539330fbbbc37a62fc46a75fccfae7e9eb8e77f7a66c506b08c83f2f"
+ ],
+ "java-modern/java-12-to-17": [
+  "cd23a388279af7e6cd71ac64d65bf1741fde27f72d27472b8de173a9984c3735"
+ ],
+ "java-modern/java-18-to-21": [
+  "f7849fb0cf47389976b3fe534f7ed7d08129d3be29733d3ad8bb467a2d203c0e"
+ ],
+ "java-modern/java-22-to-25": [
+  "45ff67ad07023e55a49b75e48240886cde53b18f9e2a17705bdeb9296d9e2afa"
+ ],
+ "java-modern/java-8": [
+  "5abf8ae68494f9f53aff706c1185286baec226c8eb82e9bc35324aa5f17d9d09"
+ ],
+ "java-modern/java-9-to-11": [
+  "f67d915b11a0ac0af2d29dee9d2ff315facece8167c0628fc32381abe40b22a6"
+ ],
+ "java-modern/migrating-8-to-25": [
+  "38f873a659cef4d2bff383269034e09a76f6353b75163f4e80910b0e8adc3ea3"
+ ],
+ "java-projects/full-stack-api-integration": [
+  "c7e0a592c86bba516de6d6c9c53a152b249002b9e4285241280ef84666993214"
+ ],
+ "java-projects/full-stack-collections-lab": [
+  "c2a12ebb908275c4d913d91112f71c0f52a1485984aecb58219cb569f15d56df"
+ ],
+ "java-projects/full-stack-core-java": [
+  "49d5d2e541760435096f8cc47904c6bb173d89312ae7965c947d1df4aa22f948"
+ ],
+ "java-projects/full-stack-frontend-foundations": [
+  "3584569c50898d10c621b71fd18999047ac345f014063f27f7b6a4947ad9ccbc"
+ ],
+ "java-projects/full-stack-hibernate-loading": [
+  "0d1db38ebdcf78f2abec7d5a9a19949305d022b33b88ccd4a88cebe3d79349c8"
+ ],
+ "java-projects/full-stack-jdbc-transactions": [
+  "5da80c0f387d3d16936f3128b8341670b3600038e162b557150df63bc5ad772a"
+ ],
+ "java-projects/full-stack-oop-design": [
+  "96feb15e8ae0d15a4411cd7bc733952ec69a3f8de27500628f1bb2ebeabfb9ef"
+ ],
+ "java-projects/full-stack-spring-service": [
+  "cf3941402285082861462b281267c47eece00fa2819473bf7494f18bbc3d83e3"
+ ],
+ "java-versions-interviews/how-version-questions-work": [
+  "2ca75a5f952751da78e97061235b17ba50546d606ff7bd8b2715189454c6d0fd"
+ ],
+ "java-versions-interviews/java12-to-15-questions": [
+  "cf7cf085f559b0211828d9f2b8029eb33bfeaeb0992e0953670d2ed9027b6442"
+ ],
+ "java-versions-interviews/java16-17-questions": [
+  "a41c2fdbef7cf98d9cbeafde392abfcd3afaa3f7375568f8dc4919127b4eb131"
+ ],
+ "java-versions-interviews/java18-to-21-questions": [
+  "96bd61106aa7a8c53822472001f439418fca1694770cd4d1d56f46d3392af417"
+ ],
+ "java-versions-interviews/java22-to-25-questions": [
+  "848caced6af2fa047715a1fa79510d16805f8d427040b3a838d42067656f9901"
+ ],
+ "java-versions-interviews/java8-beyond-lambdas": [
+  "f4a84eeae881f4b431f1c34148ca0a64b9eeef5c3239647c671a0181dae9e2d9"
+ ],
+ "java-versions-interviews/java8-functional-interfaces": [
+  "3cfff61a6917714a7198df7267f332a9e415197e4925b7ae99965331fdfb2c59"
+ ],
+ "java-versions-interviews/java9-to-11-questions": [
+  "fee4599215b2665aa23c4847961bba2e4b2f62c9bf5684813247b22c0398e69d"
+ ],
+ "java-versions-interviews/version-migration-questions": [
+  "5f2e6afe99790967489aa29f87b335ad8841e3b69d05c22306a550e20406b990"
+ ],
+ "java-versions-interviews/versions-mock-interview": [
+  "e4d9f85df02a74c47bbfabb093bf7b418e15c4bbd26a1b7a0f661b8003e66339"
  ],
  "java/async-composition-structured-concurrency": [
   "b5a0f633798bf7d654708170887ea326b87899f0850a1937594557c5482df503"
@@ -336,7 +688,14 @@
  "java/build-tools": [
   "15c6a34e942ed2781e190bc6e85b7eddc035a7d956668a3d17e93d27dbef7c72",
   "96ab9ed560d4076d95c4d7edd2e8ee6aeba20e099fa90fd82c13c97371c707b6",
-  "b59d2b4e6bf4df4a24230611aaae2e35534a3d71939d442b638986bde5499981"
+  "b59d2b4e6bf4df4a24230611aaae2e35534a3d71939d442b638986bde5499981",
+  "c2ae0433b345c9b3959211b77a5911c36cfd5b6ac7d9433d64a248458908b142"
+ ],
+ "java/classes-objects": [
+  "d1c3adacfd71d9138366d009b6c2db57a99f649f0ae1dd5a61cfe40332b92927"
+ ],
+ "java/collections": [
+  "929512d262fba0bf2748002a661e7139bb9793697549f7c06ebe77f227bb27bf"
  ],
  "java/collections-streams": [
   "00d927c72b5d99ca5c8a5cccb8dfd0883d77ca8b306a3ec62d87ad3beba33e9d",
@@ -348,11 +707,26 @@
   "c0e890aee09ff657aceaa00c6ecafbea11c98da6b5e94d24db1aa6193d952717",
   "fc5b16d2f710949ce6edf5bea7dc3e7d2bff20a26c5dca54dab469ec38c87c89"
  ],
+ "java/control-flow-methods": [
+  "f94aaf9155c7440358fde6bf040120b63c29dd2689fc3b15b53175be7ff508ce"
+ ],
  "java/coordination-atomics-concurrent-collections": [
   "da4e60d4da1074ac793cedd8ef42ee6c507c659838d231b5cca37e60040ed674"
  ],
+ "java/dates-times": [
+  "99e1962f9642763458dc18b7b4611d37b857ace96267ec5e2826b49022d91d76"
+ ],
+ "java/debugging": [
+  "2feee7f3924f32f64ba8ab3ba63a23f10b01f9e9f0ae062692d750b0995eb13d"
+ ],
+ "java/exceptions": [
+  "4d0d3156d8eb7e3a32ae5b41bf2fb1ac398af26afb808b0f42573ab1589aec40"
+ ],
  "java/executors-futures-cancellation": [
   "2e4be4727837770c26afb077bf578bcfd5b48e9ca31d7cc24b14454dc2511550"
+ ],
+ "java/files-io": [
+  "cef7c833fdf462cf10abcc9e42f0439772cbbe17293eac7d5bba6884d8922ad1"
  ],
  "java/full-stack-api-integration": [
   "1c6b4269f0cdbd30e6c8b46f97df8fa51ac3162b946c5006d75da37d56c0db5c"
@@ -381,6 +755,12 @@
  "java/gc-mechanics-collector-selection": [
   "87fcb0cc8d330080059c845a185939be084226b7f4f998a7af50e5ffea786e59"
  ],
+ "java/generics": [
+  "b65d91128d72176dc7da77533745a40bc73780951a992368ad0f9764b26d09ae"
+ ],
+ "java/interfaces-inheritance": [
+  "de673da25387ca07859cbd362b6b9fdbfcc4c9b5c262242dad87ad6afb9dd228"
+ ],
  "java/java21-virtual-threads": [
   "53d3cfee73b62056396a7e7199735434ad2c9b52a10f94e430383f0ddcbb4511"
  ],
@@ -394,175 +774,289 @@
  "java/jvm-performance-investigation": [
   "cc7e8a93397ee29ffda6ac52789ea7451dce97a25674e8d5a1bb82a0ce3c2c9f"
  ],
+ "java/lambdas-functional-interfaces": [
+  "e65d6eaf54a0d440f1d737d708a07dbbbd5cf8e1d396856e58b280524e457ef7"
+ ],
  "java/locks-conditions-deadlocks": [
   "e2ec24a9a650b11bf3ad7e60f0dab7baf25742bad2195cca43f81dd15ce8b340"
  ],
+ "java/logging": [
+  "b809d4ca015e4bc12312cea54d7e6f848b745222f15b6182b73db311d32ebc86"
+ ],
  "java/modern-java-clean-code-design": [
+  "4524f56d53fe4d9c9a4fbbbd087c539e784dd520b946d54f45e43a885f209d98",
   "9dd56f2fb4d651ebe57511b41673deb9660dc07d83a9a24f70391c12ec162545"
  ],
  "java/modern-patterns": [
   "7a4f32aa88fd5bc6c140473bc06592dad1e814a93aae00d0e20729c03c1467f3",
   "b413fd1ede5f277670906eb37921970cdddeb04f4cf7d6644ba264aa1d2eece7"
  ],
+ "java/multi-module-reproducible-builds": [
+  "9f836424fcff69aacf699ad7de06cb183eed5f71d552a3d902972fd6df994e54"
+ ],
  "java/oop-records": [
   "4f10731b99d24f782113fa5d653ec6add26afef6de72062626ab7e0a5cc5e2de",
   "b69a6341990b7569ac2010eaaaed307fde26f17a1610581e7e87a65a1515ac37"
  ],
+ "java/optional": [
+  "1d0355b2e8888ecb80e2cafcbffa802a5f9935c1450afa92caabed40e1a20204"
+ ],
+ "java/parallel-streams-gatherers": [
+  "b73f472ac6cd7bd0bf7325795b48763d0a30511f978f742a66446abfd110b8b5"
+ ],
+ "java/records-enums-sealed": [
+  "956fd4eff84175c935a68e5817fd4716429c32c29ffc16934c5ea140071f41c3"
+ ],
  "java/setup-basics": [
+  "11115bad3a444f12b4f5a10bd01509890d6d770711dd6a1ec1f88db87c48093f",
   "37308a21418ff33773b1b7dcf12fe3935ea247ecf11399603f0da06815d98332",
   "616eadfbaafa26e26ffbe484e2430aba9b5db972f30e7c2e525ba4210d032acc",
   "79f849c1b7f9a997ca0823f5f07cfa73d8875cd913a4a62fae2be579c1727866"
  ],
+ "java/streams": [
+  "3df72285a93305bb6c1615b82750c9aa2894249367a4caad155ade33fe2eb982"
+ ],
+ "java/strings-text": [
+  "c2f95ffeadea45a01399ca007aa9aac115916be236b276f30d063da344e12fd3"
+ ],
+ "java/testing-junit": [
+  "66c93289d49921c0c0c9bade2adec28e7e7e5738433544e199dd3a94a4a87140"
+ ],
+ "java/testing-mockito": [
+  "0dde3cd9a9386c53be732047446ea92a81cf64e50ae05a83854d0609bb706ec8"
+ ],
  "java/thread-lifecycle-memory-model": [
   "23c099faac689beccd7e98d049db28e8bcb06e49aa243a2cc29eace51093c699"
  ],
+ "java/types-variables-operators": [
+  "afb05ec069d9b36ec0c2a4872aee37b4a00663ebeb75fa4fba625338a0f0f010"
+ ],
+ "jvm/gc-mechanics-collector-selection": [
+  "59cdb58c1fdcf1daf247538fca3e6faf8ddcf3165d1da1c1158ec2ec9f0c31aa"
+ ],
+ "jvm/jmh-benchmarking": [
+  "a4e23b258ac148f3e14928f17511acf4d04cd6b50ff50c4257a0f66e736a54b3"
+ ],
+ "jvm/jvm-execution-memory-deep-dive": [
+  "4617346973e51abb7ecec350e518d7f20199c0fbee903582b1a7c298100e4140"
+ ],
+ "jvm/jvm-internals": [
+  "9123ec63800cf86a5f4711b0ba7c476c47108813d13bdb786890826272c1e687"
+ ],
+ "jvm/jvm-performance-investigation": [
+  "22bc72e71657b0aa6e924612ca014adf8055edfa88da8e66375266d13d1840c5"
+ ],
  "kafka/core-concepts": [
   "068373d7d0bce22e21da1515632e3f8cd965120e2e49e895ea54d2de2962a054",
+  "2dfab7d8907a16f972ee8ab8c565d735ca691d007bfeaf781e7dd8ab8d3d86f4",
   "640c7b230618a8ea0a7795eca5c2b250e394999293fbbebd19415a90996a58b0"
  ],
  "kafka/ecosystem": [
+  "3fdbbe003308cdd8d496b3526b2bd95bebc4d3373744b61e3acdd2f3594d4b62",
   "43f006233d6635ff3ded9a87639e5e91cb5d60229a365ef7bf1c8fc666cf097e",
   "fb2e6b419c0c25dbb57e2dda3ba45720421a0a59b8a205b3dac1007a6493c274"
  ],
  "kafka/produce-consume": [
   "08ae3b6adaee513a93f335140a465195f364b2ec6828d6c1772d1bf64f48aa70",
+  "8d9dc61f075204b938b823affaaa1b16e965debec6e580e71301d2e021a3e29b",
   "a1f9fea756ff596416de3cceed01a3691aed5485f648aca99092f371b4543f99"
  ],
  "kafka/reliability": [
   "8dff6b6e3818da6e8b73d198579f39c4d64536719f06cf6c5b6cb9cce7e7fbfb",
+  "991ba32de4e72ef3deff78a4281d81085b0c6cd0200e8e830278203e1eaefa89",
   "ed2e36fcbf473a7d01daf39e510c513ff7ecaf36106daa625296dae6972d71c7"
  ],
  "kubernetes/architecture": [
   "2cb251b2165d37a0fde42ab4bea97ecda96e12e5a9480ded64dffa19a4d55224",
   "b1fddfdaaff3489faa4853a69547090c62c03433788632b892cf432e79187e4e",
+  "ed29bbbdb206ea0ef7b2f776b1c3674158e81c6733720a0620cae5cc16823e0a",
   "fedc0d7b69237db9160296a0a52028596481b7801f82a36f0c2f1abf7c3ff6db"
  ],
  "kubernetes/config-secrets": [
   "33220f0a553d3e2a56e6311e6066fa8213c2ac3a1b8d17af927c9092cfc29127",
+  "69af9f100fb6ea6fc4c3b3bb85c70afb0396d0cbfdb9c6c437bab57f7043355b",
   "8d060b5072c17d523b6ab5674e542e0a522ba569ce971817e764045449e74018",
   "a54c313f62964299d482117e57ab95ce8384c38fedd9290c92588b4cd441f4cf"
  ],
  "kubernetes/pods-deployments": [
   "776c2f2e189bc5a26343e43870ab008b90b004334304b415ec703bec60eefc83",
-  "b1ee5562194e6af5ce735ea51dbed2ddd25ee5f36653dbce57f863b99f059234"
+  "b1ee5562194e6af5ce735ea51dbed2ddd25ee5f36653dbce57f863b99f059234",
+  "d6d05100859299fccee9b376fd5fae4e9cba8f6fe5da1e9697f4677a0a62ef98"
  ],
  "kubernetes/rbac-security": [
   "0ee6481d31d097250ff047bb63ca556fa43b925e7f164fe5ee747a82bd0cefdb",
+  "6219e112d5f544d0811ca161ae171f919f84c2d9b981a68a0093f590ec6f2ac4",
   "829054a8b35f222a755aa7521eb5153f38872f499eec783bbba32920f47b1e9b"
  ],
  "kubernetes/scaling-helm": [
   "0c298039800ae834a0f5cf70348f4b28294086fad3179f1221a00c595d698cb6",
   "1cbd68399d50e786d88bfd99072bb946381af52a4d75d39031bec11fe065c696",
   "4a6a9edf5e9917253cd74d2764f25aa788d56bb509b4fe0d043488bc27bd34a8",
-  "75f9228a90ecde0deef91a15ba59e7c7362788be2010ba49fbce1cc3e45b7d86"
+  "75f9228a90ecde0deef91a15ba59e7c7362788be2010ba49fbce1cc3e45b7d86",
+  "aef0061e7e23bb7e0f44db54b2bc55814cdafb9135f09298ef5c93389a56b995"
  ],
  "kubernetes/services-ingress": [
   "0c9780b8af78fa22d84b446d70f8131d8024b69d1bdab714d93abd1dfd819362",
   "3815382284dcece5c05653ef7b985960334081f3343e13eb9cd05734b37d3eca",
+  "752986188fb1e389e9eb2fe9d90e854a1cce93690b658966b4763baef324a1f0",
   "c5de207d1d2abf57e5a44a5433be2a19faafba74f0f7908ce594af866ed047b8",
   "f30a34fafe93a0be61c4d95e88f47f0371f1d0366c17ee7f84436599d53876b4"
  ],
  "kubernetes/storage": [
+  "20ad8bdbc6289452cf92e66226d9ba7d0633c68aa4dd369b2044c333efe664f8",
   "26e95ec7733e81f127298c350c6cffa88b2e748d7e989b0d7a89802b3ea2f20d",
   "872ffc8a62d4ef5adb5a9f8024966dc3f82a639f91dac2ed94ffd1970fc0caf7",
   "893fe35eb8a0a9021ff518e3ccd5ca3fb688f439a59faed72b543407ff347fcf"
  ],
  "kubernetes/troubleshooting": [
   "8269e151f80ef812243fd1c8e288583df5f3b95ca65e4582a9984b13579c3560",
+  "8d231cf23e4997b2903cffc9541dd533c22b625392d7ae57510726accf70354b",
   "da36b6f50fc29a05e608a2503aed8c35f2f44d2272cc853a1f1815246612ca2d"
  ],
  "llms/agents-mcp": [
+  "025889df1f03f616035a2599a772935d6ee4782dd70fd96546ed956dfecc6b43",
   "5cb61cdd0054af9fdb21ebd8c87924751c98c9c788063562428d79b0c012327f",
   "b474a5dc05eec507d300c14f17606b58e50b71d938ce8c2cb6a827c2d336bb07"
  ],
  "llms/agents-production": [
+  "337fbbab3238a49f5c365ef11e5388843eb2a1981878ec173f26cd40a2624615",
   "41c86cf80167cd8a51925ea9b93511ccb3d613c86440d66f2b74d322442b9624",
   "4a6dc13419d0ecd81a87c74924bde30305de062ede44f7dca9b3ada03d40e69f",
   "6b1cdcca58c14b42688743d637c9ec7105bf22210255eac374970a44066b5d2a"
  ],
  "llms/build-rag-app": [
   "4d9051e7b14f1f910bb4439d181aeded031374841713fc82df3868669026a0fa",
-  "56923bb6358ad39a38647cdfddf20b57c489437a904a76c1735e110b1034ca5f"
+  "56923bb6358ad39a38647cdfddf20b57c489437a904a76c1735e110b1034ca5f",
+  "937d58e21928814d9dbaf3537a40a1e7de207f15f40ced7e05bc030859bf00f6"
  ],
  "llms/embeddings-rag": [
   "7b78fccac7c6c58fd65f912d9e2c6316526faba4e1f04c1485a61b2ff7b75313",
+  "af6dd54a88652e75a5d52bb1c06872d18f76d7622c22e32b91f9c596342d5f25",
   "b5fdf6b9c034f147ab07bdb636b8b9692dfa098b9db5be5272ffdab290dab763"
  ],
  "llms/how-llms-work": [
   "4b59c62cfea12b3821e5b0087c6c76d54bc954e5888fcd13ccd3d0ff3ff4268e",
+  "80cd41a2f739c771802edc3c113476d82017793f1ff5804e42017e8abf8b63c4",
   "c67ee58315bbe7fb0a4c608a5db63a38895624a386ea549ae2d160ad85b8edcb",
   "f6b614a0e10103e2b0c866a0f26c777224603743cf143f5e6be3576153ab257e"
  ],
  "llms/llmops": [
+  "117b0b74086528fa84e2cb6706452d3b500686cb1dcd37d0d04f5d393bd99091",
   "d2d7a3f73d241788a67cf716c35c20556af661752336aa7d2b4dcd4cef109bc5",
   "ee809beece927cd5a8db98d05456569bdc50ec74039df14122eb77d7e8a6f195"
  ],
  "llms/prompting": [
   "045b44b809bebb1b0ef54ea4381b3c022263a751d6b7e3a77387502b90cdff09",
   "93d5f7e3d463f9ba0386f49f4e2b991be79b412ac27893d8d5f9fbf324a4d801",
-  "bd9ec33dd3b2a2a65123573ce5b0fdfac81e7edf79bcbba9e4e4180761f2f8ce"
+  "bd9ec33dd3b2a2a65123573ce5b0fdfac81e7edf79bcbba9e4e4180761f2f8ce",
+  "c513251c19f59d952d3f58820181c4af2580323c0aefb9c00b5e0c91adf65800"
  ],
  "machine-learning/evaluation": [
   "1c138d693716e1c7e14fd9fc0741009b7559bd93dbdf022e9ba082b870093d47",
+  "4defc60f9a783c15d841ba6883577e8e566ce54e26d2e8e481f1020fc50c79a0",
   "6341278dde1aa19271a070a93c92db24f9d3933c3df56736635590e780b81c41",
   "a4878261ef88668206fc65f50b87cf4698650e1b8f28f10aa1209ac7a85cccc7"
  ],
  "machine-learning/features-pipelines": [
   "8e7f736651cd18f45163a27d5e8f8d55a4463ab8ea8b181d6f72b9529c7ee0d3",
   "9d038512bdcecdfcdd4a47d4cc2389b8d2aebc3cc1ce6af4ea26ed6150d4ed21",
-  "b03e659f6810c2c45676c14727a16554bbacc2675b5c79de5724fda9435e5d20"
+  "b03e659f6810c2c45676c14727a16554bbacc2675b5c79de5724fda9435e5d20",
+  "d66939c7498a51e65813cb1030fa06d403c7a55286966d7b1d3508bfd513fdd7"
  ],
  "machine-learning/first-model": [
   "6b31f8c10067c8ee35ca9d5f7b006d55a9275e89178c00d739ca27eff4cb68a7",
-  "96109f7ecdefdeba4d9280d6fe81008bd6dcf9aae44d0c54e31d3162fa5a15f7"
+  "96109f7ecdefdeba4d9280d6fe81008bd6dcf9aae44d0c54e31d3162fa5a15f7",
+  "dc8838c82580140eb8016ca815dfe69a10c89651fbf7e54afb7a5e6f25e48441"
  ],
  "machine-learning/ml-fundamentals": [
   "198ff48f53f7a9a0928b9ddd74c83e5425b935d5938caafbddcdea2cfab5c00b",
   "259916803d72cef04f6ac151edbd212a780ba6d80176569c99e57826e7e0328a",
-  "56754419a2e1b476af542f2298a70856a68d6c65007326794e2bf7d7525e0c92"
+  "56754419a2e1b476af542f2298a70856a68d6c65007326794e2bf7d7525e0c92",
+  "c8a3f57859a757c35938e5b4053ba22c9bf70329e6ab15f6de5e65b0306234ec"
  ],
  "machine-learning/project-churn": [
+  "532cb9b2e62d5c996c203945eadb982545327bdbb98679c9a994b28c0206404d",
   "874fc7276647ad9ac8af1f085e12d87bc301752b4db48106c7877c7a562ac184",
   "8d001dcf0eecfa3fb67e23561c7998c842d5fcd178f228c862553a2c664d07a8"
  ],
  "machine-learning/unsupervised": [
   "2b66c054fe88f7b61b4186da7a196e8785fddd74aed0dd302bf9c2ee24d66369",
+  "374d0d2247e00075272000e22c43b19c7f355db14082daa523a0d6c9c1de8b2e",
   "4218c99664f219df49e8bbf5448adba04fe60e731e81a0586ca14a47fd6a3536"
  ],
  "microservices/communication": [
+  "01a3e08760cc24c7eff28f2ec72dfa8ca15a6c525d68c3ccc2c8e42f3ac256c5",
   "0a82ae07d1adb7b988d2b35c95a03a8e1aa7f45277500382b5ffe714c15f9f92",
   "2d5e41ee3593609b24d18646bdd706924d026caa1e7bbe36f74a9f4e4c52276e",
   "beff7d00d221a51736154ce2325b60597977664a91b63292d8186b155f0cff5c"
  ],
  "microservices/data-patterns": [
   "7d891be1fdb8abbe7eb066555608a7d01a2f37f96c24685bf7ffb3173661d093",
-  "95073a5a8043f7f23b7ea4b8a5e12bc36a756d2fe839b032efebb50cd01347f8"
+  "95073a5a8043f7f23b7ea4b8a5e12bc36a756d2fe839b032efebb50cd01347f8",
+  "d8cdbfd5b82ad9891e02254b64a195b2939bd9033f186305e3d95e63ee31e7a5"
  ],
  "microservices/resilience": [
   "0e08357b77d382783983f703e054eed7716dfcef8bc0ca77cf3e5d83abe41ba9",
-  "5244a65bc5a08cb0cc3c749f0c08d7f02f60af118ab696ea68dc67ccfdbf63fa"
+  "5244a65bc5a08cb0cc3c749f0c08d7f02f60af118ab696ea68dc67ccfdbf63fa",
+  "9c07de5ef4a27d0957106fce4dbfb76e6f5afcd34f230b87f048b85255c583ec"
  ],
  "microservices/when-and-why": [
   "35f040cb9dc131de3dd439a0fc14d884d47aa41c8873959cd47667b64a3a4828",
+  "c5213a506a19b17d5dd7c2ee98e7a9ebf5d4e702a17c14cbf95129da56925ecd",
   "da8a9a867231d682c02dc4502671111d02b3c460656d833e45b112ece8e0ea42"
  ],
  "mlops/lifecycle": [
   "24f5825fb1ee5d6d0f304dc747dff7adc2ca69ec038e41b7e977f18c289fd7ff",
+  "2eb80bf6164127f0196a468e5decc6bebe110a79fc80bf79853566c6b8555ba7",
   "4e1cb40444d859fc97b8078d93002541a6a748964ab8239d8b4cbbfcefb32d60"
  ],
  "mlops/mlflow": [
   "30db8c1443e3d84b39f2db1a74d81c27a12d6d65be8e886731cceb7eae922249",
+  "ae41f43087c0fa420bbef06e5ef5eb0b0ebe9c1d19c8c13fb0f71ee37ddf709e",
   "d0bc36e3fa8974aa84342c1fcbc599dd053c78eca9e03f7ff75d7f7d960dcf08"
  ],
  "mlops/monitoring": [
+  "7d1398946ba49ea52757c9fe02d930470602e687e6413b468d8e0e62b216dcdf",
   "a1052fd7cecc4135657127d3cc02329b7f9e3a79d722ed261f6f4606ae1a902d",
   "a687d49f3b389a3372f9b8f53057b0a9f668b627f680977b4629f62ee7e6b0a4"
  ],
  "mlops/serving": [
   "2825a782529d7ddbb4535da07c66f6fc61627c7d9d802bb5d0fedd52be46b9b3",
-  "d85a99dd442ce0b442501d51c76631ae371af232f3996ccf1e84eb4d6b6ed478"
+  "d85a99dd442ce0b442501d51c76631ae371af232f3996ccf1e84eb4d6b6ed478",
+  "ff4193badad84b316a4f98f64a87ed0fa6911fce838ab6a48416e4d60940384b"
+ ],
+ "nodejs-interviews/api-design-questions": [
+  "53d3ad1f5d533cbaff60f9e4c1fb159775357d2163f5d1ee71c6572f6845bdab"
+ ],
+ "nodejs-interviews/async-promises-questions": [
+  "e840f5bec559294c932d2fabdcf1fca254bb494482bd96facad950747df0eda8"
+ ],
+ "nodejs-interviews/event-loop-questions": [
+  "61d2e1192ce96605543450f86c2c078bcc15060284974c201d50f67cc07f589a"
+ ],
+ "nodejs-interviews/how-nodejs-interviews-work": [
+  "d0e5ea6c9057785f48a146581c5025b0a6953e5ba06515397dd47ad0c69a6849"
+ ],
+ "nodejs-interviews/javascript-core-questions": [
+  "ab823543cd00088f6249530c33731e17ee2b49bd6c3f81eefa5cb24b924a8d05"
+ ],
+ "nodejs-interviews/mock-interview-plan": [
+  "04a6d739c4543e11bb474f68ec7f827a9a280a0d20819658c62a5f24d9c0ed28"
+ ],
+ "nodejs-interviews/modules-tooling-questions": [
+  "af86dca19541908144a6ced69f375f3483f8c1c46914324753ba048d5bf8801d"
+ ],
+ "nodejs-interviews/node-internals-performance": [
+  "f5af90885112ad738e1b436c6a99d496b704fd57993da70c182f51adc877be79"
+ ],
+ "nodejs-interviews/nodejs-coding-round": [
+  "86b0e6399bb2f673e9485bd5fd0206754ae6582e81d5013932465f7e45e400be"
+ ],
+ "nodejs-interviews/typescript-types-questions": [
+  "1382ead3573e4ab170000091975e090b2954020ec003475ad2106287934e8e81"
  ],
  "nodejs/async-await": [
+  "0364a1e7f55955b964ca0ee2841f23b057a5aa6df134894e8a99baac0fac8724",
   "29e54751f0e95e978bc619a22c003bc0077dadfae24362a52591f5d2b7a8b952",
   "3481f334aded782d3e07f21e86b4ad2644d3e2714f362f1a9117bf27ed86f98b",
   "49b96c3edaf3b43f79b78fa0db2a91ee3bb8f9d4fd0173c3da50a3482a0c5507",
@@ -570,115 +1064,216 @@
  ],
  "nodejs/event-loop": [
   "119763b9c8853afc22123c98b936470973dcdf471c019ab36ac71eb070ef4896",
+  "2091716b99cedbec649c7d0c01a41bf7ce9b50a44bd4a7d8f6e5afa4612d5048",
   "99221e17bd57ad81452ddc45d2d9e5cc97a346bae719758b3a759980c34a0b19"
  ],
  "nodejs/http-server": [
   "4811124c06078bf80f34bb5843ccd5eaa8d81e3d6d3966a8dc3ac499f6e28a56",
   "4aa57f7b87c4b6afcde14b31c1b9cf24bc69975c7360c372fed7a4c7ab7fe953",
-  "8085261498d0aab14118f3cf7f3aa61737f7fa3bcf6a2d85153b91bf71bde98c"
+  "8085261498d0aab14118f3cf7f3aa61737f7fa3bcf6a2d85153b91bf71bde98c",
+  "c1006a14df90de9109af8e63f3c26edab0481f967a024415758bf47220da5213"
  ],
  "nodejs/npm-production": [
   "0deda976d247b8e0dce07598103981da65bfbf271201fc82467ead045b1213be",
+  "485570c65d617b2ce430fe78ad006a297bb26b0521c9e534eebce3bf8c455398",
   "7b31c20b212a4e24ca3e7a0baa133bba207e4ab8181bd5d678d716984fa51ab1"
  ],
  "nodejs/streams-performance": [
+  "6cf6d22bfca4fb28398f773b7bdac9a3641d63d9640f537af8c4ed9b34a8e07a",
   "b6f81dc02ac459b549191eeb4c91f7dbbdc3b358141cd4320c9207d82f150559",
   "f958f7eded6245a24584b51e5c92f2b589933fb087b8ed04327cc37e339a165e"
  ],
  "nodejs/testing-security": [
   "2bae1004fbad4174b8cfe9c253b6b1f69e6475ea1f6ee1da1d17f8fe8f7e79c7",
+  "a5b77f058bb412016a61e98d83f2a9bbf24f6050c15ad5f0f8065ce9cc7583e3",
   "c014d3da54cd61675f014fdc0ba4d891737a2088aac0a7d831ef5348af2d0436"
  ],
  "observability/opentelemetry": [
   "0d7bde5849e6dea41d16210768591ab06a9d20c0c186dcd17cf25724c3ddf857",
+  "a304bdb55a3d952ddae73adb16e2b680f1708f2b9d036cc02b6f21fff1a7a956",
   "bd444e91bfec4a8e9a20a143ec343356336325d68f13043991d354844c6ae77b"
  ],
  "observability/prometheus-grafana": [
+  "54590df929fa4682c3f4df46de7ad6272be0ca0c6d0a3d83527f3562bdd6a746",
   "6f9877661a39b8443c32469ad11afc3cd65186ef8fda03669c27f95466789c10",
   "932d25961ad1f3ccfcfbb5551e014eccbbea1aa1f7ac13dd3ac2d4276dc6e360"
  ],
  "observability/slos-alerting": [
+  "146e5b4dac7fa916ad2a4aa2f31caae9a67859b11b3eda9b34f40a3c110e4aae",
   "d369b355c0c88d5886ba522972ded00d926eb8b34c9943fc3eb8c742f48950bf",
   "df7b76a8a26cff6a1f9e14d10726e530d882b02db3474e230c54acc439aaa264"
  ],
  "observability/three-pillars": [
   "03632b02ddd9ca24ab258671bf9d6cdfceaa9118be842eb392e093af5f52a6cc",
+  "6812cda77db7ae5913c4af5a54ac1586fe3eb14beaab03d8ca5f1d6c41cc4a06",
   "9eaf39bd301fef9dfd7ffce4f258a980c88fc506e294754ecb397b4d9acb1c19"
+ ],
+ "python-interviews/collections-complexity": [
+  "aec083cdb9644ba471e34ca23ff05f365bac05e1af17919c7b804cf7c7623b29"
+ ],
+ "python-interviews/concurrency-questions": [
+  "7670e1fc6c523857a44fddec66bd01fa4a95f34b80ef0bb1babdcc570be0cbdc"
+ ],
+ "python-interviews/data-model-questions": [
+  "baed54bc962e625dc51c78a4be938662c8123f62af2d90f051c4d59a459bb26e"
+ ],
+ "python-interviews/errors-context-managers": [
+  "07516db7d94a607683030c15e9a407c247e131d77fbe8e21ce0381ba2535a534"
+ ],
+ "python-interviews/functions-scope-questions": [
+  "33532cd4786ebaaf5f9f52fde900ca83b0cbded96d7585b3fd92972ebc0e7bc5"
+ ],
+ "python-interviews/how-python-interviews-work": [
+  "7b19786d69384cf9020ddeb78cce789d1ac0ac4a72c0e58d7ea51378535fbaac"
+ ],
+ "python-interviews/iterators-generators-questions": [
+  "b360b6fa14f11588589defddce123a11c008493e08fa04a10b4ca872119c07cd"
+ ],
+ "python-interviews/oop-questions": [
+  "3d351475a42ef4175c62a99f9588918d2a6fa41d6378313c7ea106238001e6d1"
+ ],
+ "python-interviews/python-coding-round": [
+  "5795a5a295a76e96b036a1f9006083ede6ea74de6b86705c343eca075f75f509"
+ ],
+ "python-interviews/testing-typing-mock-interview": [
+  "23e8dfdc2d2c59249275294fbf54315e58fb7fd3032413f78045e8b5674ca1d6"
  ],
  "python/advanced-python": [
   "0a7317894c345f00d707d0b87719c5d2b3ce4671c2b478f530f2618ccb82349c",
-  "75f9b2f6c7ae41bd477d056431d3346c77cbf2329d0aa19ee01423a29d4ba54f"
+  "75f9b2f6c7ae41bd477d056431d3346c77cbf2329d0aa19ee01423a29d4ba54f",
+  "ff85aadaaa635d55d3db4c6496507423999bd2dee2cf468be72b65bfcc3a207a"
  ],
  "python/apis-async": [
+  "10295928e4ad0f3c9972b3f30b3808515773f378b0bfc471f676af560284b303",
   "36db09424070a1a05b661f5a1e0dcae3ce29d45514046f14a7ef672cc9db4392",
   "9ef2b87fa42a982a91c0a0a326a46a6000ec0f0956465f6e61ad2c1d2f3766b8",
   "acb44ee1106043acd3ff6ef9909703ef9de42a51eb3759f6a1709434c0db1429"
  ],
  "python/basics": [
+  "0764755b8afc73b97faea4de646e46c31a7cd3715fe043003947e1e3fc24490b",
   "911fc851e8fe80959582cf5f2ace5b38f5cd7c0ec911cae1fb01ba18ddb8aee5",
   "a48045540fa05ac2e9b7597edddc8ec942fb7edcddac690837116e1c4cc1a1d8",
   "b594466c815fe04ab3763ba547d84ef920bafd355b0a2b5219579d0b50f341c2"
  ],
  "python/data-stack": [
+  "79052594072a618761b50beffde2e35c248d303a1699ead0f489070a7f04ab6a",
   "b9b6fb0915f10ac9a0f9eb0f9c133e5c84c95a0544d3ee54ee5fe09f5e2d9781",
   "e7dedc67cb29a9f5ca4bb7f6054152ca28bca3204ab03fd2ec2973e6c1a49593"
  ],
  "python/environments": [
   "1c7243681f17509031952a7286cb1976f6fcfac92790d0a769b61969fdda825f",
   "444827c518401ddd69d660fd4edf282551282f293b81694e83c8ac5a3a2542a3",
+  "6fe297d25c91c51415252652a91883ab891c78487422aab12f826d2437bf6ea6",
   "bd0fbf7866fbc9dd3d6b72a7ab885236bd931e06e1f0a1f09c6e1f5f10a8b3bf"
  ],
  "python/typing-testing": [
   "6aed6bbeeae6d3d529e2faa3b7006cebfdcee66a0e44f72042d22c9d281b128e",
   "b23c7c263ea59e3e653683d0c4ffccbc681674cde03d3d05cfe9b4bca873e622",
+  "b25b96eb519b4588cbc8e51df41e5af71b459ff323bfb24949d639314445acbc",
   "ca7de9eaa88a0268023f2c925b62cd3fafb6eaa736c06d112561fed891655917"
  ],
  "redis/caching-patterns": [
   "7627e04ea95da00718c505d3ef2eb09147dc320e5ce6a809efa4f0fc11fd5940",
-  "966c3ba70cb5b7c9f7eaffcbeb53bde6c590f9097aa280840e054b091c3bb20f"
+  "966c3ba70cb5b7c9f7eaffcbeb53bde6c590f9097aa280840e054b091c3bb20f",
+  "dc54e9cc571fbafadf04b05b0edb4cc2bf5f44617d61b8f5c1cbb6e756ffc4d9"
  ],
  "redis/data-structures": [
   "473d623d555700d683b65c61b173337e8b122dc378d07793cd067e4ccbce21ab",
-  "a65800108a860a5ffbc2fa287af431440626cc3b7a3c74d6b95261ea3fb9dee3"
+  "a65800108a860a5ffbc2fa287af431440626cc3b7a3c74d6b95261ea3fb9dee3",
+  "cbf90bfa46a16285ce74de030c07bc81aca2b11c57f7b7c4ca997ae8c9a86566"
  ],
  "redis/rate-limiting-sessions": [
+  "25301ea79bfd2881ccef5ff513a08f50c2621a6abfa866e4a3dd18e74e4be13a",
   "55b10b634705e194d0f23838e6cd41de7a0fe0266a26ee1351c3fada1a7e3df9",
   "e4a7c4f3fb88aa55f373fc0c1c9d729df07783861384ed87054973810cc25450"
  ],
  "snowflake/architecture": [
   "35fbae358383f6d010adaff2b77f9469ea12c090858766d995eb8ccb6a573dc3",
-  "5c5c837aecc1d0b029d2842b74b3e11a97a37d8486f0d959b373ea2d4a581754"
+  "5c5c837aecc1d0b029d2842b74b3e11a97a37d8486f0d959b373ea2d4a581754",
+  "c1f23a5cb64c5fce2884ab5c016c617a7b28f403634878b23d04571c60ae43f5"
  ],
  "snowflake/loading-data": [
+  "1b5eec5a8c20f249d935c1f655df75301bfbabdfa35a00ac6b91e40ba97fbab1",
   "afd39b9927b36b882c2953e8f250fbb2ce7b2d980d2e9bf3a4a917623b3ddbc8",
   "b2414bc0484e763a9ebbd10ddf61dc0814184eea10829c7397a70adf411b73c6",
   "fbc34b998bdb3256e9a6f3e451e95d138de51dcb6bbb01d762ac468447145b29"
  ],
  "snowflake/performance-cost": [
+  "19e97fb12b9c09c6eab142262c6a19b6656993d644c6bcc2bfe6df6f401580d5",
   "1d66b2dcb36776d3a1a13486b93d34e0ee92f185b6ef3a5aa2a9079f26e5f164",
   "f0bb14b0bc8127c3474d0f19beafd995d825ddc17dac0de63b0ebd681b5ccbfb"
  ],
  "snowflake/pipelines": [
   "1b284edf2560141874da1ee79532be9cb678f014fd97bd55b7a1636caeaeae3d",
   "2ae5043fed9ddbcc3872a9b72acfe879f4e7df249e0043180ac447148d9253b1",
-  "5d36ca9d4735aae22d816e4b598b106a81369c6ef5ff8c69dde0a5bd667682a6"
+  "5d36ca9d4735aae22d816e4b598b106a81369c6ef5ff8c69dde0a5bd667682a6",
+  "b31744ed0820633c6183bf9773f14c847d0d447c6873651295d3af81f0a49c4a"
  ],
  "snowflake/security-governance": [
   "ac4533f7350e72cdeefbca92d094f6440bcfc1e7dbde98fee38bcbf5eb83e10a",
-  "d80766dcd4c77cbbac37daab89cc3e5af9eac811468977dd48f4099be412cda3"
+  "d80766dcd4c77cbbac37daab89cc3e5af9eac811468977dd48f4099be412cda3",
+  "fe01022e1af7582ae11dfb5fd5d983260c0c43526e02a186d8c965f3d99d3632"
  ],
  "snowflake/snowpark-cortex": [
   "233e71377c52ab0e0208626d6b60fcf549fa4de98a86f5381ac26269dd798160",
   "bad584fc01f101f025f405d66ff7acd3b071ef7bd9ff2ec427524013369013ba",
+  "dc66b498319d1a6a5ce0beb57c28b1909a11bd58900cf7fb93fd35fadcb4a51d",
   "fa7fb24ce59914d78d2aa6d8a52984d48c65ce7a46c9658258b0935358e97f0f"
  ],
+ "spring-ai-interviews/embeddings-vector-stores": [
+  "f9a8a308b253ac3395f294c66f6471d6b6399be6273b4c42124b46a0f3ed2029"
+ ],
+ "spring-ai-interviews/genai-java-landscape": [
+  "76ecc25cc4ccff2ab896d3f5ca6742c8a5d927a3426003a8201845e153c8a517"
+ ],
+ "spring-ai-interviews/java-vs-python-genai": [
+  "7be3c575c910a8edc6cfee0c4238672ae9d0b072d48b61d6fbc727bee14d039f"
+ ],
+ "spring-ai-interviews/llm-classification": [
+  "a62d7983aeb1b9a5faf1fcdac4c9e9dd39fc2b7d9456afe4f9e0b22860b1432d"
+ ],
+ "spring-ai-interviews/model-landscape": [
+  "ff634d29b3c3daa7cecc70d84523d0ceb0590d1c635e90163df028e48df269cd"
+ ],
+ "spring-ai-interviews/production-genai": [
+  "2d04701fd3d0bf55750b4458fb7528029a090cfc284df81858d7cb8af4014c28"
+ ],
+ "spring-ai-interviews/rag-evaluation": [
+  "ee73f521065be7985cad3bdc13152c686abb0b1a85aba9c4a69ec950fa1e1dd6"
+ ],
+ "spring-ai-interviews/rag-with-spring-ai": [
+  "d2936bad587a68bef3dbf02842ddacbd8b3177ead4112856378095e4523e9744"
+ ],
+ "spring-ai-interviews/retrieval-bm25-hybrid": [
+  "71af6004a6b4a9d78126ba89233d3ab6ae3ace92259162292f8f9ad8e5f3cd4d"
+ ],
+ "spring-ai-interviews/spring-ai-chatclient": [
+  "23a5f12cc432f15531d199d4224fdac4dd3364b4a4f7a18aec5e2347e0454d10"
+ ],
+ "spring-ai-interviews/spring-ai-mock-interview": [
+  "7b70696db646ca92262b629458077c08d3015a6f6701ebca625c9785da44b53d"
+ ],
+ "spring-ai-interviews/tools-mcp-agents": [
+  "b6955e53ef2dc2f3c4e0f1e54ad47ad1dbd709c91a2d4660ccf6b9b466c5c4f1"
+ ],
+ "spring-boot/actuator": [
+  "7a8b9ca706259cfcd4425b36cfa0e1f97913cdb27b44015d82225d72fac9bf64"
+ ],
+ "spring-boot/auto-configuration": [
+  "076078535c215c905ac8b0506fd8419eadf8caf8c91bc472a3b3d2132cd65f32"
+ ],
  "spring-boot/caching-messaging": [
+  "25b8916d051da80e307241fc6267dbcc1d8ff3e4dba8420d5c86f41ffc42cac3",
   "3f46a121c1c6f8e5c4a4021c940c36f53078c2894b46030ec54f5b2ca407f310",
   "532a13af21b0dd51e9a8678bb6770c81620435c1e9b35f7f438383d89e41e02a"
+ ],
+ "spring-boot/configuration-properties": [
+  "de278bbf2accc3795cd0ff87103897fbfc951fd7db8af679dea44e104eb40831"
  ],
  "spring-boot/data-jpa": [
   "62f4d586b011898a1fe484664b0d735aa0f725a39be474e7674f65f9d5c5310d",
   "663857423deead62d1c37d3f42a888f7c39a2852d8ff6f34f1ec7d4457679084",
+  "a63f1803b076b9118ae91827cd9fe9aeab840dcd14edfb5f0ad9cb4e58123898",
   "a6b97869572478be2812b360a12a757da7c89d99f871ba8896911ce4512be311"
  ],
  "spring-boot/exception-handling": [
@@ -688,9 +1283,11 @@
  "spring-boot/getting-started": [
   "1fb02c7ffe3a59d8e4b44c583cd789f7624d9bbaab41b6b651d4a51f04aad4a1",
   "2953a8d2ebadd3b2330dc270f57206390850382559cc8abee20660ff37952346",
-  "374540adb9125b70742e7ca90bf24e4a7a3a1b2d973d2ebe3f1fe42cabdc614d"
+  "374540adb9125b70742e7ca90bf24e4a7a3a1b2d973d2ebe3f1fe42cabdc614d",
+  "9bfc688bec435dbe755410821ebf4392937f75d9443551c0ee0c460645208407"
  ],
  "spring-boot/native-and-deploy": [
+  "489655f3d6d9b3369c26e6c7076a68bd08d02b3863bb60a4071422d4e74c360c",
   "5de1dcc9c4cedadca4d8c5a7f0a1d0768445e2db22364733271840b1a7ba4008",
   "a9a78508a62fb78d572816e738112a9f1dcd3188b8b99e1de14d2549e6f7d004",
   "eed889c45557f22a7f09a3ce5ef41ef78bbe77a0773ec4833d81d2c460d750f8"
@@ -702,114 +1299,213 @@
  ],
  "spring-boot/security-testing": [
   "73f0fa183f5e0c96b4f9c3a4664abe62b88e8e66102b32f48951f56069e47a6c",
+  "c9e4adf55557a92a6a7a9cb5176b60f0c50e5baae03bef679c754adbef20d7d5",
   "e945fdcc6c55c9c2864248662913823aa24cb19be9289b31ac718cc5fb2478f9"
+ ],
+ "spring-core/environment-profiles-properties": [
+  "95bdc426afaa36153e95e9991080ece9b9d7a0ed49729f3bd8317e7888f7feba"
+ ],
+ "spring-core/ioc-dependency-injection": [
+  "745beb116d24764dc11653aeb1778dc70fb52ee5ab9d4f5d4add84d8515473f9"
+ ],
+ "spring-core/lifecycle-scopes-events": [
+  "d5da56ad71cb0869337400371f31fbc189d3772c94f7fc165de74d4d72299262"
+ ],
+ "spring-core/proxies-aop-self-invocation": [
+  "ac05c98573ff8ec0f86b43cb913ae917ffc7a1717a97f8e8d052b5058904766a"
+ ],
+ "spring-interviews/core-spring-questions": [
+  "db92e3da532e17d295a698289131a592b68f4b641b1da930b124182341ae5d42"
+ ],
+ "spring-interviews/data-jpa-transactions-questions": [
+  "c9df8f2d10cb10404fb20f29b33682759eab0dca97c6a6ebb6216f66427f68fd"
+ ],
+ "spring-interviews/production-spring-questions": [
+  "35e84ae90cd293dd9ebb1f700b2f824521c604c46d408a70312d19bfa2bd6c5c"
+ ],
+ "spring-interviews/spring-batch-questions": [
+  "6fcb6ab0425a8e3b3bf94a4304117d08e31a8b8f2edbe7f79552834a2ef07e06"
+ ],
+ "spring-interviews/spring-boot-questions": [
+  "3346a1fa9849653e5eae98f7c754aa5d7af5e51f957f1250bc7ca0f6b4ac4e3f"
+ ],
+ "spring-interviews/spring-cloud-questions": [
+  "39cd58c585c48c843571a354a403daf7ca99971e469b48f7a1d46a6f6758211b"
+ ],
+ "spring-interviews/spring-mock-interview": [
+  "72fc846ee2f0e0260007ed8e1d9f6c7858e9eeae09f72300ddf9916d35f0be3b"
+ ],
+ "spring-interviews/spring-mvc-rest-questions": [
+  "7a6eeebf33eea4cff0c5b068560dc619ee75f9bb10cf7a7dab949f161320725b"
+ ],
+ "spring-interviews/spring-security-questions": [
+  "11d118194ba29e11ab0c4df31747ac289ea25967cb16446502773e52066fa758"
+ ],
+ "spring-interviews/testing-spring-questions": [
+  "d7676ae639e144aacf564a3b8feb77473e5b84057bb8c59a2e1c49c94496ce8f"
+ ],
+ "spring-web/exception-handling": [
+  "737ff9b2ddbbfded52dc22f89f6cdac6c145c6a8a211fb2919628dffedb8539f"
+ ],
+ "spring-web/rest-controllers": [
+  "448c34e194e084fe27b0f18737c592d828aecdd2af32c3a91033848d2e0d6790"
+ ],
+ "sql-interviews/dates-cohorts-sessions": [
+  "49238888f707f943e65fffd4c7cef51f2014b82645a1c7bffc23d5598fbe2ced"
+ ],
+ "sql-interviews/indexes-and-explain": [
+  "4a6c3e84d34df302f49a694cb6121628a9805648241a72a946725689bacf012a"
  ],
  "sql-interviews/joins-and-aggregates": [
   "59f557febf93d240a414811d90130ee5fad3a4d52cdb6928a27d03e154b44d09",
+  "c16cf6ec29ebc84d0ebbaba16f3f6503bf2c87bb5c5da0bc4e03a996d5d46f18",
   "e4c26ec2ec1a141117643a162437c4bf05fb3ff8c2cacbf3fcba19bf496c38fc"
  ],
  "sql-interviews/nulls-and-query-review": [
+  "284e74d909be4ad220d969cce03b40482673b35b2fa300e88a38db35d7d89272",
   "b7f4fc2a20ae01403b51ec4c1efc67755ef3a13e13f2c0fe90a3ab71ec708918",
   "fd921372de7ef5b51e49846a9225e5d52fd00c1b1db058c59ea1cf8864c72adb"
  ],
  "sql-interviews/read-the-schema": [
   "4941492b80789defc07c5d3c38a83804d5e2fe9eac5e01959a9c720ffb80c6f8",
-  "b539d9d08acc9aeaa8e295725ef46129be9b69f32a6b92a13c36b195471b711c"
+  "b539d9d08acc9aeaa8e295725ef46129be9b69f32a6b92a13c36b195471b711c",
+  "c659e4949f8585284dfa7316e603185a8f30af327e6367589bce9638458f43cc"
+ ],
+ "sql-interviews/running-totals-and-islands": [
+  "4b60e2d6eb85fbdab97285e62e42dc4828aca2ba15642353ba555f8fe5689301"
+ ],
+ "sql-interviews/subqueries-ctes-anti-joins": [
+  "a1b8f41ab28f8d7be903a6c33685813acfea5dc0be71b49875c07de7c9f3a284"
  ],
  "sql-interviews/window-functions": [
   "4c81d894d325b320c5200db028ecce6b6cb5b2d4d0e96ea3be6d91479e8da2c2",
+  "8e5cf359ed628780d18a3b8f596427ffa6bfa5be4442cdba884a50059ee19580",
   "dc82b9954d9cbe5e1a36669d9f6f67e08c8a0c44c1e20a53618f18d234aa41b4"
+ ],
+ "system-design-interviews/caching-and-async-work": [
+  "4f819e6749191dc8e7b28cec34cc1a08215fa6f7c50d73e5f442162ec7c33ed5"
+ ],
+ "system-design-interviews/capacity-estimation": [
+  "ab74a6573c9ba63470e6995cf715c993c3f15639df98edfee2134ec586c198b0"
  ],
  "system-design-interviews/communicate-tradeoffs": [
   "02df4440ce9ac1a1fade441fca49956c60277d718b9b5bc1a189e0f46cb72c9f",
+  "28daba6833c204822dac2687f4de87a974a56e7da11e0af2d570fab235baaa5c",
   "a542b171134cc8107bd121e951a419b4cd0708cb4baa2db07e5a7b9d8f3f359a"
+ ],
+ "system-design-interviews/data-at-scale": [
+  "53eca51b8a818541d3b055e65592f026a08a86fe736239f4ebcef8c8ee0b73c0"
  ],
  "system-design-interviews/design-apis-and-data": [
   "016f9344091d370dc0bde9556ccca7502572fc102ef59dce38de6c94e1fcc2ae",
+  "c36fc92898b8208e8095e43f3f23725de99bbd2c9afe8a6b33233aa58dcbbcc9",
   "d20d2c992587a69458d949ea84ee8d6512fee676f99821b29f7db1953537bfab"
  ],
  "system-design-interviews/scale-and-reliability": [
+  "b157b0c2e179418707f254739fda1c9a9105c32b52bb012a9d75fb0dc512c23e",
   "dff54d9482f73caf0bd4ba3ce8064e7718b0ff78bbbc1de071331595d81986eb",
   "f684e3ee4a88e2e345eceb5e896317142330fdc3e6c6c3f25ee8f7fb3b25f443"
  ],
  "system-design-interviews/scope-the-design": [
   "81dcbbb8a4c486435af8f5750e866454202956cea9bd70765aad51e79fd168bb",
+  "9af8e09a02645168b4e106d105c4809f19fe5655e33abf4570ffd4b570821455",
   "de108e38f4d9dead0edeea1d339d45836e0d6777e4fd6a9ff72f216d535ea623"
  ],
+ "system-design-interviews/worked-design-ticket-booking": [
+  "239160578b6a2efc5657261334c51eae535594b610315a59d4078ba63136fb5d"
+ ],
  "terraform/advanced-hcl": [
+  "0f6b6c214304a14ff03be643a8fda0004bcf97ad48482e97b31eefdd5f6b6684",
   "1aba4520b5223ca71fafd4e06db94f259bcad4f84c2e1baed722d0855048de68",
   "651f06bca802eb8ab83c31bf528da3ab1e7eda1a37a1f474f65c2b3e0748f299"
  ],
  "terraform/first-configuration": [
   "dd032241764ef281ec9d9d2c0738188b3d31e0348a16c92669c7f68818202732",
-  "f6058ab3ea0b222bf0f836dbae7f84d34603c6f13dc4e574dfbffeced4156c44"
+  "f6058ab3ea0b222bf0f836dbae7f84d34603c6f13dc4e574dfbffeced4156c44",
+  "f7aacb250390bb028226af68b70f85c5555fecfa48b33073ebdf9eebc3bd5d9e"
  ],
  "terraform/modules-and-workflows": [
   "8aec29b850907e863519f7a0339453322aab69d15b27e95ffe90383218bd0340",
   "8e8ea63e1775adbfbdd7ffc90381bc800f3dc9f8eff49d8be2a0f6fc453531b4",
-  "a5d3d872b32fc0c78d187405538546ca6cedc3bd3fe6e929a265a2d17c4ff2af"
+  "a5d3d872b32fc0c78d187405538546ca6cedc3bd3fe6e929a265a2d17c4ff2af",
+  "d26a4695efb2d11c3746dbe1fb07fdcd030866fbb72955263f19155a07e4e3f8"
  ],
  "terraform/project-multi-env": [
   "0ca756f8c7c91dbe3412afbbd1521cff1c4e8e87938239f630894d8237e6ad87",
   "527d10940c78f280c09c5a880bc5894deecc0da2c30d2faf9bb93a4898f6773e",
-  "de9076683cea06b2c827be7c32eb392212b680175b57118bf25cca73344633f3"
+  "de9076683cea06b2c827be7c32eb392212b680175b57118bf25cca73344633f3",
+  "e61189bc34e86ea95421dcb4603eb8fc31b2538226524e171780f2c1ff6b65d0"
  ],
  "terraform/state-and-backends": [
   "12320713c47d8b1ada5b468d108bcd7a7da357cc1ba53904dee8d5cbbbd05db8",
+  "a95130684eed1ebadc4eeea98dd0db69b3c17da024c20b92b59324b32394b383",
   "df1a033dc20fc6598f4ec0eed4feaf6373ca7681afe9f81a55ab197347e771f5"
  ],
  "terraform/testing-and-policy": [
   "35322877390c6f145aa453272b44f994d1ad252ad0109dff6a120d90ac3d64ff",
+  "65f1668f8d0c6dac09a8133c4f25a324edcf734ac88d6a6f58100ba15d0ff92b",
   "789422b44b31f20c39b179ef54dd15e7920d11fbce9558e960b841fdcd9eb029"
  ],
  "terraform/variables-outputs": [
   "34d34b5821e111f92aa5d9bd42e153bcc31b80f02839fd960ef3541ab49064d8",
-  "576e5b90489a2b7c3b68346e734eef53fb31c4f4de883791f78ec44368cb2923"
+  "576e5b90489a2b7c3b68346e734eef53fb31c4f4de883791f78ec44368cb2923",
+  "83f6a2c21a4e5a8e310f57c76f74dc526299100c704641b49d666eacd6f9c81a"
  ],
  "terraform/what-is-terraform": [
+  "75139b68892777eef3892b439275505b2ff7400f1e76973e9d3873acb5085997",
   "9cef381283e75a4907d5bd8dc94b7339e44bb9c3293ff26bbbe1d98060c7fc36",
   "e6dc09f66b491bd4fbfe162b7ed43a29feb1ad21a00ab6f9f22dfd30db9ad2df"
  ],
  "transformers/architecture": [
   "6c2a56fe98dd801aa707c510c2dc642cb375806ff54bf2b7509f98943d7ea9bb",
+  "8a3d9359372b656ba40250993856512c71f4a2bf940fd274a1eab2e6306c60da",
   "cc998f9215dc9a345ac3637540d04c05187c7210132de5ba8a9f009436e9e5b1",
   "d66eb169828307ca5f06079c67dbf7233e3b2a8305e6b00dd1b5b855b5ce2c27"
  ],
  "transformers/attention": [
   "2491c44eb499cf51ea893c422435fbf103abd308fbc8847915b4637ebaacdc95",
   "286297f58c6dc9e510951b3a4ecb01a350242fb032328ce5dd15493945bcc5e6",
+  "b08adc0496134b1b5ca517db9524c68792ba0269a6f945bdc7e200cf2aa65a99",
   "cd95bfd64445e8416a398a01cfa4ad9e302451d9d217a0895a8908e09f767d26"
  ],
  "transformers/build-from-scratch": [
+  "a066e719329f09f2127d7db500eb7da677f6eba77fa2acdb2d6091d7ef1c4c92",
   "eff8a4c03790d767fde5790704373ea593607b0ec5c40324c46bcdd1d38ecdee",
   "f6ca92e6640113052d8136330c104f4897f5bced293b619ada93ddc3f17f78d8"
  ],
  "transformers/efficiency": [
+  "649932b1ca9596edf95630779a236c119efd402cf229dc3dec8848cb76be2049",
   "770158c823fb364bc94e7eb22c4f4f9bbf150e34e63ab3ac5ebd59b4bc500bae",
   "bd82953f8fd0d60fdde652eebeaa1e6ef2a9785df1c05426eb8feed04fe4d162"
  ],
  "transformers/fine-tuning": [
   "1471083eeec8c4cbd84f4cced52d70b258e5e2331a60718eebdac0d0ebc18949",
+  "6063aeebf7bc84151c3d1704ea82c5948d80535e65c7c5f4d8ddce9eb5511503",
   "b151d55f4b26866967f5ea0fb4014748a898d533afedfb26226b9752c47f557f"
  ],
  "transformers/hugging-face": [
   "8f6e04cd88b9d37cef4c356eb9e80560476cfe1a7d06fc3228188b56de3ed523",
+  "a76af04075ef744118e8468f6a241a7cc22d4add2e18b4cb415053a3fd110cbd",
   "afb94e8693296002d0abce6efa444a63f085fdbafb04113e04889b1b889e0409",
   "c821255ffb4257c4c10f1bc8d565d6684e7ef9f4225ed3f1df065aad6255cdba"
  ],
  "typescript-nestjs/advanced-types": [
   "8e64230e2d5b79da4f613df2fa97ec941c4049227dfe8521619098cc99c3ca94",
+  "91da64cc0e6b9fadddccf5a6f552952e0d258f8774d3529b2558685839ec2518",
   "ac2c3d0a90e98f8676cefa9c3c1c51cc1354f3e2b40ffd7dc04e2606c477fe7f"
  ],
  "typescript-nestjs/auth-testing": [
   "2202de07bc6bd1f9128088b57ae906540681a6331ad680bd91320ca7886e96c1",
-  "8a78c88cdd4372ff5bf035f7831695181afb824683d2c25a0e58d2a0dfa82df9"
+  "8a78c88cdd4372ff5bf035f7831695181afb824683d2c25a0e58d2a0dfa82df9",
+  "a11308a83299eb89af7ada2e931df280a0d94a53405cdd1ba3e56b8670eace01"
  ],
  "typescript-nestjs/microservices-nest": [
   "555ff32bb34fe47db0ac16a753f14640d9ded97bdd1adbd6a2bea56dc48733f0",
-  "a4b3bad2fb3095c1e88419151b5914b8697148ea3d486fc09fa373fc81dffaa5"
+  "a4b3bad2fb3095c1e88419151b5914b8697148ea3d486fc09fa373fc81dffaa5",
+  "ec65c3e358f1b660c10d6fd11ce32314df5d100d512b3d189fbea0903d6c490a"
  ],
  "typescript-nestjs/nest-architecture": [
+  "001642d278f6a406d7749e705f39dac38fb9f7d4dbd63318b9048d6aeb83bdfa",
   "1d5ef1cfb4290cfc90e868eb9dbdc7692b0cdd051b6b570feb76a2ffc489b25f",
   "f77effda208d6aa5f4853edc2085cd65928767289a6ee11aae8d31941710e174",
   "f7f33bdc919fd2ce3119350fff061d0b890841d51c7fb198423940600e143cb2"
@@ -817,45 +1513,55 @@
  "typescript-nestjs/typescript-essentials": [
   "5bd170dec03ee810ee3938443a7f90ca0d8a627dfa19f34118ae695fc6b08071",
   "89e1dea956963d2c39a3396a6bbfec93d87a98840b38822c2535f8f8b7f7be88",
-  "a35c00ade78501d1187027143493c148e10b89372426db4a6ff30f967e9c7cf9"
+  "a35c00ade78501d1187027143493c148e10b89372426db4a6ff30f967e9c7cf9",
+  "a721f11f564d03ad98399c685648d77596ceef1d938e63ca6542ce609e35de5b"
  ],
  "typescript-nestjs/validation-persistence": [
   "77620878818f8b3dc2d1778435c69d0831d99a70dd9f401b04eec0f92b089f23",
+  "d3e8906becbf8dd117c3a3d009828e9cdda41a385ed665e88d562b3973c3db7f",
   "d53e04add8c84cab6a2b25dbcb450e8469f0057a2902fb0031980d015330dc11"
  ],
  "vector-databases/ann-indexes": [
+  "9f0a9dcfa7e93eaefcd68b7ba652633570201df70f70b22b1ae9ab58b04ba9f6",
   "bf5409ebb18be4abf92b45381e1a6262c15d78830dd8e5db8b2edb2a9a50e751",
   "dee8838b1ac250d2da003bfc778abed0617181bfb00b48e637837e3444440b68"
  ],
  "vector-databases/choosing": [
   "1532da550142a568e7ea22c9c9ae9140b822b694f541f41235b0a59c184ca2d7",
+  "8b871b6e0454897bd92f6d14cb36af1eae687ab4b2f27d692a6930584c1384bc",
   "e0a3273c14d672092fde34725cbd2f19a795bf6b9b9a22762e0e01ab833b6ef0"
  ],
  "vector-databases/embeddings": [
+  "0c1a42e3e45552455ed91ffd2c63d6e67122e0c2ede1be9a5c21cda4c77c6f8d",
   "96317def7f9d84048fd5742c32b5ca6d8d9868c104df023f3d35c6fc1ce498d0",
   "a9e78c12af2fb761e7270a112d85c8d6d5892bab5e811be7454ff9332cac0045"
  ],
  "vector-databases/hybrid-search": [
   "81741b866357040f77070ce0bab931820d98faa3730e70880411c01d8592f3da",
+  "8e6fb316c186d3418e4a51ae8410ddd2e46e9aae58a433aa7a25637b6606e975",
   "c1e7d0860cebe4ac458e48a1531b93281add8970c2c6aacc2e84c64e99c7bb61"
  ],
  "virtual-machines/hypervisors": [
+  "8ec73c245cd70ab852ef3c07f565dd60cec673db45f444b6c8e505e888b83016",
   "db141c7e295a24d63c13878e1d738598a0af9770c5abf54a3578c464be854f3e",
   "e54037aa5e45468d037e12323afdbfed7c826bb4685bb73df334ff73624402c9",
   "f36908fff39a773e3125b89aecaf73d060dd9a0bf99e53ed66dfe45c02eeab39"
  ],
  "virtual-machines/images-and-provisioning": [
+  "a9e5e72251da00b9f466129af3395274675fcee428632a99ff6537599e17dd72",
   "b79cbfdaee98e0f73b6f0cec3fccc556f24b41ea4a781b2fe06245f6d3c641c9",
   "c051e8c69f16b2ea50aff4e1a17dc8be1884387f1beabf96a7289041b47d96af",
   "e9c91f18f7430b192302f9f0d42661bf7929f6941d514db0f2c9df24c4a8b34f"
  ],
  "virtual-machines/launch-a-vm": [
   "18d14e60ed59286d11bfb726fe7697b299b41c0837d1be6e944393578db804db",
+  "79eae2f0fe127c67f83ac682e910331eea864cf3f9bee4b9f68f1a3cab27a494",
   "9809a4f4d50927eab2372c28dfe6b4e54a307606fdaafade7f47a24bbbc2af85",
   "e7a7999e16bd334fba91258129350a51518b7a24f7ca5e61148d9a2c65195b65"
  ],
  "virtual-machines/scaling-vms": [
   "1b395ad5e9b96f3fe76a6f13a169364cfb3121e3941c4e99a17663ca225bf084",
+  "2a420f2d476c9611268a23e812410a0b58d7ebd3b8c13f0ccb0b6b891a07c6c7",
   "4f5cc92b5f122c01d105a5fa41a26b9cbc92d0e6cb9c50ea6262283e081a02ff",
   "b7f03a3a6e851a26d9622e03534a484447124904a0fef5f5dca26fb42f02b0e0"
  ]
