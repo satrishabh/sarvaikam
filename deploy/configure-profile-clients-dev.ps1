@@ -1,5 +1,9 @@
 param(
-    [string]$ExpectedContext = 'gke_project-d28840cd-be2f-4901-85e_asia-south1_cluster-1',
+    # AIO runs on k3s on the Oracle VM. kubectl runs there over SSH; no local kube context is used.
+    [string]$SshTarget = 'ubuntu@130.210.102.35',
+    [string]$SshKey = (Join-Path $HOME '.ssh/aio-oracle'),
+    # Keycloak master-realm admin, from the owner's password manager. Prompted for when not given.
+    [pscredential]$AdminCredential,
     [string]$Namespace = 'dev',
     # Public Keycloak address: written into the app's Secret as the issuer.
     [string]$ProfileUrl = 'https://profile.sarvaikam.com',
@@ -14,25 +18,20 @@ param(
 $ErrorActionPreference = 'Stop'
 
 # Never print credentials or persist them to disk. Existing clients/secrets are reused.
-$context = kubectl config current-context
-if ($LASTEXITCODE -ne 0 -or $context -ne $ExpectedContext -or $Namespace -ne 'dev' -or $Realm -ne 'sarvaikam') {
-    throw 'The expected development cluster and sarvaikam realm are required.'
-}
-$raw = kubectl get secret profile-manager-runtime -n $Namespace -o json --request-timeout=20s
-if ($LASTEXITCODE -ne 0) { throw 'Unable to read the existing Profile Manager runtime Secret.' }
-$runtime = $raw | ConvertFrom-Json
-function Decode([string]$value) {
-    if (!$value) { throw 'Required Profile Manager administrator configuration is missing.' }
-    return [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($value))
-}
-$username = Decode $runtime.data.KC_BOOTSTRAP_ADMIN_USERNAME
-$password = Decode $runtime.data.KC_BOOTSTRAP_ADMIN_PASSWORD
+if ($Namespace -ne 'dev' -or $Realm -ne 'sarvaikam') { throw 'The dev namespace and sarvaikam realm are required.' }
+# kubectl on the Oracle VM; pipeline input (kubectl apply -f -) is passed through SSH.
+function Kube { $input | & ssh -o BatchMode=yes -i $SshKey $SshTarget sudo k3s kubectl @args }
+$null = Kube get namespace $Namespace -o name --request-timeout=20s
+if ($LASTEXITCODE -ne 0) { throw "Unable to reach namespace $Namespace on $SshTarget over SSH." }
+if (!$AdminCredential) { $AdminCredential = Get-Credential -Message 'Keycloak master-realm admin' }
+$username = $AdminCredential.UserName
+$password = $AdminCredential.GetNetworkCredential().Password
 try {
     $token = Invoke-RestMethod -Method Post -Uri "$AdminUrl/realms/master/protocol/openid-connect/token" -ContentType 'application/x-www-form-urlencoded' -Body @{
         client_id = 'admin-cli'; grant_type = 'password'; username = $username; password = $password
     } -TimeoutSec 20
 } catch { throw "Profile Manager admin sign-in failed at $AdminUrl. Is the SSH tunnel open (aio-gitops docs/KEYCLOAK-ADMIN-ACCESS.md)? No credentials were printed. Check the current operator account." }
-$password = $null; $runtime = $null; $raw = $null
+$password = $null; $AdminCredential = $null
 $headers = @{ Authorization = "Bearer $($token.access_token)" }
 $base = "$AdminUrl/admin/realms/$Realm"
 function Api([string]$method, [string]$path, $body = $null) {
@@ -110,9 +109,9 @@ foreach ($key in $values.Keys) { $encoded[$key] = [Convert]::ToBase64String([Tex
 # Patch only our own keys, preserving any other keys if this script is rerun.
 $secret = @{ apiVersion = 'v1'; kind = 'Secret'; metadata = @{ name = $TargetSecret; namespace = $Namespace }; type = 'Opaque'; data = $encoded }
 $payload = ConvertTo-Json -InputObject $secret -Depth 10 -Compress
-$payload | kubectl apply --server-side --field-manager=sarvaikam-profile-setup -f - --request-timeout=20s
+$payload | Kube apply --server-side --field-manager=sarvaikam-profile-setup -f - --request-timeout=20s
 if ($LASTEXITCODE -ne 0) { throw 'Failed to store the client configuration in the development Secret.' }
-$storedRaw = kubectl get secret $TargetSecret -n $Namespace -o json --request-timeout=20s
+$storedRaw = Kube get secret $TargetSecret -n $Namespace -o json --request-timeout=20s
 if ($LASTEXITCODE -ne 0) { throw 'Unable to verify the development Secret.' }
 $stored = $storedRaw | ConvertFrom-Json
 foreach ($key in $encoded.Keys) {
