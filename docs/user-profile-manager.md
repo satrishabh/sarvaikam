@@ -127,13 +127,12 @@ All auth paths below are under `/api/auth`. Authenticated requests need the Lear
 
 Lesson Markdown stays in PostgreSQL. Videos, archives, PDFs, and other large resources are attached to lessons and uploaded directly to a private GCS bucket. This avoids loading large files into auth/content request bodies or the app database.
 
-1. Configure `infra/terraform/gcp/content_origins` with exact Learn origins. For local uploads, explicitly include `http://localhost:5173`. Apply the Terraform stack through your normal infrastructure process.
-2. Read the `content_bucket` and `content_service_account` outputs. Set `GCP_CONTENT_BUCKET` and `GCP_SIGNING_SERVICE_ACCOUNT` on content-service.
-3. On GKE, apply the ServiceAccount/ConfigMap example in [`gcp-storage.example.yaml`](../deploy/k8s/gcp-storage.example.yaml) after replacing placeholders. Patch content-service's pod spec with `serviceAccountName: content-service`. The IAM binding assumes namespace `sarvaikam`; adapt it if deploying elsewhere.
-4. Use Application Default Credentials / Workload Identity. The Terraform service account has bucket-scoped Object User and permission to sign as itself through IAM Credentials. `ImpersonatedCredentials` signs URLs without downloading a private key. For local ADC impersonation, the developer's source identity also needs permission to impersonate that account.
-5. Save a lesson in Content studio, select a resource, and keep the page open while uploading. The default limit is 2 GiB. `GCP_MAX_UPLOAD_BYTES` can lower the server limit; the current UI caps uploads at 2 GiB.
+1. Create a private bucket with uniform access and public-access prevention. Limit its CORS to the exact Learn origins; for local uploads, explicitly include `http://localhost:5173`.
+2. Create a Google service account with bucket-scoped Object User and permission to sign as itself through IAM Credentials. Set `GCP_CONTENT_BUCKET` and `GCP_SIGNING_SERVICE_ACCOUNT` on content-service.
+3. Give content-service Application Default Credentials for that account (outside Google Cloud: workload identity federation or a key file). `ImpersonatedCredentials` signs URLs without downloading a private key. For local ADC impersonation, the developer's source identity also needs permission to impersonate that account.
+4. Save a lesson in Content studio, select a resource, and keep the page open while uploading. The default limit is 2 GiB. `GCP_MAX_UPLOAD_BYTES` can lower the server limit; the current UI caps uploads at 2 GiB.
 
-The bucket enforces uniform access and public-access prevention. CORS is limited to configured origins. Versioning is enabled; excess noncurrent generations are pruned after three newer generations. `force_destroy` is false to protect stored content.
+Turn on versioning, and prune noncurrent generations after three newer ones, to protect stored content.
 
 Uploads use a V4-signed PUT URL valid for 15 minutes, bound to a generated object name, MIME type, exact byte length, and `ifGenerationMatch=0` to prevent overwrites/replay. Completion verifies the stored object before making it visible and records its generation. Downloads require both current lesson access and `assets.download`; they issue a five-minute URL for that exact generation with attachment disposition. A signed link remains usable by its holder until it expires, even after a permission change. Deleting a resource or lesson deletes the live object; bucket versioning/soft-delete retention may retain recoverable copies according to GCP policy.
 

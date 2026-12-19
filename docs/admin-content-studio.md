@@ -21,7 +21,7 @@ The admin forms call the backend; no database console or manual bucket object re
 
 The new UI, path write endpoint, and prior content-storage migrations need to be built and deployed before this workflow is available on the live site. See [backend rollout](backend-content.md). In local development without a configured bucket, text is stored in PostgreSQL; attachment uploads report a configuration error until cloud storage is available.
 
-The 13 November live preflight found an embedded database without a persistent mount. See the [replication and storage check](postgres-replication-check.md). Preserve that database and configure persistent storage before replacing the live pod.
+The 13 November live preflight found an embedded database without a persistent mount. Preserve that database and configure persistent storage before replacing the live pod.
 
 Validation completed: production frontend build and TypeScript checks; 23 backend tests; 27 frontend learning/reader/authoring tests; isolated browser checks covering course creation, lesson sections/preview/publication, course ordering in a path, reel text upload/draft save, mobile layout, and the permission gate. Browser APIs were mocked locally; no live content was written by these checks.
 
