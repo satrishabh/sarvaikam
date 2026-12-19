@@ -1,0 +1,4 @@
+#!/bin/sh
+# Embedded PostgreSQL (EMBEDDED_DB=true, demo image only). Stops on SIGINT (see down-signal), like supervisord's stopsignal=INT.
+exec 2>&1
+exec postgres -D "$PGDATA" -c listen_addresses=127.0.0.1 -c unix_socket_directories=/tmp/runtime

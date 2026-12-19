@@ -1,0 +1,5 @@
+#!/bin/sh
+# Sarvaikam Core. Started when CORE_ENABLED=true (PROGRESS_BACKEND=core); it then serves /api/progress.
+exec 2>&1
+# shellcheck disable=SC2086 # CORE_JAVA_OPTS is a list of JVM flags
+exec java $CORE_JAVA_OPTS -jar /app/core/app.jar

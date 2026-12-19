@@ -1,0 +1,5 @@
+#!/bin/sh
+# Content service. Retries its DB connection; s6 restarts it if it exits.
+exec 2>&1
+# shellcheck disable=SC2086 # JAVA_OPTS is a list of JVM flags
+exec java $JAVA_OPTS -jar /app/content/app.jar

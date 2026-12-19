@@ -1,0 +1,4 @@
+#!/bin/sh
+# Auth service (Node). Applies its migrations at startup.
+exec 2>&1
+cd /app/auth && exec node /app/auth/dist/main.js

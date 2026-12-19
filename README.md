@@ -233,7 +233,8 @@ These stacks create billable resources - run `terraform destroy` when done.
 ### Single image (CI/CD, Kaniko)
 
 The root `Dockerfile` builds everything into **one image**: the React frontend, Spring Boot, NestJS and Go
-services, run by supervisord behind nginx on port **8080**. The default image has **no database server**;
+services, supervised by [s6](https://skarnet.org/software/s6/) (one `docker/s6/<service>/run` each) behind nginx on
+port **8080**, on Debian 13 (trixie) with the official Node.js binary. The default image has **no database server**;
 point it at an external PostgreSQL. A `demo` target adds an embedded PostgreSQL for one-container local runs.
 
 ```bash
