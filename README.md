@@ -141,7 +141,7 @@ File format:
                 "lessons": [{ "slug": "lesson-slug", "title": "...", "content": "markdown" }] }] }]
 ```
 
-## File storage (Google Cloud Storage or Google Drive)
+## File storage (Google Cloud Storage, Google Drive or S3)
 
 Lesson, practice and reel bodies and lesson attachments (PDF, ZIP, video) are stored outside PostgreSQL.
 `STORAGE_BACKEND` picks the store; the database only keeps object references.
@@ -150,6 +150,7 @@ Lesson, practice and reel bodies and lesson attachments (PDF, ZIP, video) are st
 |---|---|---|
 | `gcs` (default) | Private bucket; browser uploads/downloads use short-lived signed URLs | `GCP_CONTENT_BUCKET`, `GCP_SIGNING_SERVICE_ACCOUNT` (Application Default Credentials, no keys) |
 | `drive` | A "Sarvaikam content" folder in your personal Google Drive | `DRIVE_CLIENT_ID`, `DRIVE_CLIENT_SECRET`, `DRIVE_REFRESH_TOKEN`; optional `DRIVE_FOLDER_ID` / `DRIVE_FOLDER_NAME` |
+| `s3` | Private S3 bucket, or an S3-compatible store with `S3_ENDPOINT` (Oracle Object Storage: `https://<namespace>.compat.objectstorage.<region>.oraclecloud.com`); presigned URLs, and the endpoint is added to the CSP `connect-src` | `S3_BUCKET`, `AWS_REGION`, optional `S3_ENDPOINT`; `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` from a Secret |
 
 With neither configured (local dev), bodies stay in PostgreSQL and attachments are disabled.
 Choose the backend before content is migrated: switching later needs the files copied too.

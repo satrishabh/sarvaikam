@@ -116,4 +116,25 @@ class S3ObjectStoreTest {
         assertEquals("File storage is not configured yet", ex.getReason());
         verifyNoInteractions(s3);
     }
+
+    @Test
+    void anS3CompatibleEndpointGetsPathStylePresignedUrls() {
+        String endpoint = "https://testns.compat.objectstorage.ap-mumbai-1.oraclecloud.com";
+        S3ObjectStore oracle = S3ObjectStore.create("sarvaikam-content", Region.of("ap-mumbai-1"), endpoint,
+                StaticCredentialsProvider.create(AwsBasicCredentials.create("TESTKEY", "TESTSECRET")));
+        var upload = oracle.uploadTicket("attachments/video.mp4", "video/mp4", 1024, "https://learn.sarvaikam.com");
+        assertTrue(upload.url().startsWith(endpoint + "/sarvaikam-content/attachments/video.mp4?"), upload.url());
+        assertTrue(upload.url().contains("ap-mumbai-1%2Fs3%2Faws4_request"), upload.url());
+        assertEquals("*", upload.headers().get("If-None-Match"));
+        String download = oracle.directDownloadUrl("attachments/video.mp4", 0, "video.mp4");
+        assertTrue(download.startsWith(endpoint + "/sarvaikam-content/attachments/video.mp4?"), download);
+    }
+
+    @Test
+    void aBlankEndpointStillMeansAws() {
+        S3ObjectStore aws = S3ObjectStore.create(BUCKET, REGION, " ",
+                StaticCredentialsProvider.create(AwsBasicCredentials.create("TESTKEY", "TESTSECRET")));
+        String url = aws.uploadTicket("a/b.pdf", "application/pdf", 10, "https://learn.sarvaikam.com").url();
+        assertTrue(url.contains(".amazonaws.com/"), url);
+    }
 }
