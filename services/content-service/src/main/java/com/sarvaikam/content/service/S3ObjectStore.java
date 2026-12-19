@@ -2,10 +2,15 @@ package com.sarvaikam.content.service;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
 import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
+import software.amazon.awssdk.core.checksums.RequestChecksumCalculation;
+import software.amazon.awssdk.core.checksums.ResponseChecksumValidation;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.S3ClientBuilder;
+import software.amazon.awssdk.services.s3.S3Configuration;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.HeadObjectRequest;
 import software.amazon.awssdk.services.s3.model.HeadObjectResponse;
@@ -18,12 +23,14 @@ import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignReques
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
 import java.time.Duration;
 import java.util.Map;
 
 /**
- * Amazon S3 bucket. Credentials come from the AWS default chain (AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY
- * environment variables in the cluster). Uploads and downloads go straight to S3 through presigned URLs.
+ * Amazon S3 bucket, or an S3-compatible store (such as Oracle Object Storage) when an endpoint is given. Credentials
+ * come from the AWS default chain (AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY environment variables in the cluster).
+ * Uploads and downloads go straight to the store through presigned URLs.
  * Keys are immutable and uploads use If-None-Match, so an existing object is never overwritten.
  */
 public class S3ObjectStore implements ObjectStore {
@@ -41,9 +48,30 @@ public class S3ObjectStore implements ObjectStore {
     }
 
     public static S3ObjectStore create(String bucket, Region region) {
-        return new S3ObjectStore(bucket,
-                S3Client.builder().region(region).credentialsProvider(DefaultCredentialsProvider.builder().build()).build(),
-                S3Presigner.builder().region(region).credentialsProvider(DefaultCredentialsProvider.builder().build()).build());
+        return create(bucket, region, "");
+    }
+
+    public static S3ObjectStore create(String bucket, Region region, String endpoint) {
+        return create(bucket, region, endpoint, DefaultCredentialsProvider.builder().build());
+    }
+
+    /**
+     * A blank endpoint means AWS. Otherwise requests and presigned URLs go to that endpoint with path-style
+     * addressing (https://endpoint/bucket/key), and the SDK only sends or checks the checksums S3 requires, because
+     * S3-compatible stores do not all accept the newer default ones.
+     */
+    static S3ObjectStore create(String bucket, Region region, String endpoint, AwsCredentialsProvider credentials) {
+        S3ClientBuilder s3 = S3Client.builder().region(region).credentialsProvider(credentials);
+        S3Presigner.Builder presigner = S3Presigner.builder().region(region).credentialsProvider(credentials);
+        if (endpoint != null && !endpoint.isBlank()) {
+            URI uri = URI.create(endpoint.strip());
+            S3Configuration pathStyle = S3Configuration.builder().pathStyleAccessEnabled(true).build();
+            s3.endpointOverride(uri).serviceConfiguration(pathStyle)
+                    .requestChecksumCalculation(RequestChecksumCalculation.WHEN_REQUIRED)
+                    .responseChecksumValidation(ResponseChecksumValidation.WHEN_REQUIRED);
+            presigner.endpointOverride(uri).serviceConfiguration(pathStyle);
+        }
+        return new S3ObjectStore(bucket, s3.build(), presigner.build());
     }
 
     public boolean enabled() { return !bucket.isBlank(); }

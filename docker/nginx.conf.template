@@ -48,8 +48,9 @@ http {
         add_header Referrer-Policy strict-origin-when-cross-origin always;
         # The SPA uses none of these browser features.
         add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
-        # Admin uploads PUT directly to a signed GCS URL or a Google Drive resumable session (XHR), so connect-src allows both.
-        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://storage.googleapis.com https://www.googleapis.com https://learn.sarvaikam.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
+        # Admin uploads PUT directly to a signed GCS URL, a Google Drive resumable session or (STORAGE_BACKEND=s3 with S3_ENDPOINT)
+        # the S3-compatible store, so connect-src allows them; the entrypoint fills in __STORAGE_CONNECT__.
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://storage.googleapis.com https://www.googleapis.com https://learn.sarvaikam.com__STORAGE_CONNECT__; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
 __ENV_HEADERS__
 
         # Liveness: the gateway process is up (supervisord restarts any crashed backend).

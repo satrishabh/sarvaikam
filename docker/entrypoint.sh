@@ -81,7 +81,7 @@ elif [ "$JWT_SECRET" = "$DEMO_JWT_SECRET" ]; then
 fi
 
 # File storage: gcs (bucket, default), drive (owner's Google Drive via OAuth refresh token),
-# s3 (AWS S3, default credential chain) or azure-blob (Azure Blob Storage, managed identity / Entra ID).
+# s3 (AWS S3 or, with S3_ENDPOINT, an S3-compatible store; default credential chain) or azure-blob (Azure Blob Storage, managed identity / Entra ID).
 case "${STORAGE_BACKEND:=gcs}" in
   gcs) ;;
   drive)
@@ -95,7 +95,13 @@ case "${STORAGE_BACKEND:=gcs}" in
       warn "STORAGE_BACKEND=drive keeps files in one person's Google Drive - use gcs before launch"
     fi ;;
   s3)
-    [ -n "${S3_BUCKET:-}" ] || fail "S3_BUCKET is required when STORAGE_BACKEND=s3" ;;
+    [ -n "${S3_BUCKET:-}" ] || fail "S3_BUCKET is required when STORAGE_BACKEND=s3"
+    # Optional S3-compatible store (Oracle Object Storage, R2, MinIO): an https origin, no path.
+    if [ -n "${S3_ENDPOINT:-}" ]; then
+      printf '%s' "$S3_ENDPOINT" | grep -Eq '^https://[A-Za-z0-9.-]+(:[0-9]+)?/?$' \
+        || fail "S3_ENDPOINT must be an https origin such as https://<namespace>.compat.objectstorage.<region>.oraclecloud.com"
+      S3_ENDPOINT="${S3_ENDPOINT%/}"; export S3_ENDPOINT
+    fi ;;
   azure-blob)
     [ -n "${AZURE_STORAGE_ACCOUNT:-}" ] || fail "AZURE_STORAGE_ACCOUNT is required when STORAGE_BACKEND=azure-blob (see deploy/azure-storage/README.md)" ;;
   *) fail "STORAGE_BACKEND must be gcs, drive, s3 or azure-blob" ;;
@@ -162,7 +168,11 @@ else
   # TLS is terminated at the ingress in staging/prod.
   ENV_HEADERS='        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;'
 fi
-sed -e "s/__PORT__/$PORT/" -e "s/__PROGRESS_PORT__/$PROGRESS_PORT/g" -e "s/__ACCESS_LOG_FORMAT__/$ACCESS_LOG_FORMAT/" /etc/sarvaikam/nginx.conf.template \
+# Browser uploads and downloads go straight to the S3-compatible store, so CSP connect-src must allow its origin.
+STORAGE_CONNECT=""
+if [ "$STORAGE_BACKEND" = "s3" ] && [ -n "${S3_ENDPOINT:-}" ]; then STORAGE_CONNECT=" $S3_ENDPOINT"; fi
+sed -e "s/__PORT__/$PORT/" -e "s/__PROGRESS_PORT__/$PROGRESS_PORT/g" -e "s/__ACCESS_LOG_FORMAT__/$ACCESS_LOG_FORMAT/" \
+    -e "s|__STORAGE_CONNECT__|$STORAGE_CONNECT|" /etc/sarvaikam/nginx.conf.template \
   | awk -v h="$ENV_HEADERS" '{ if ($0 == "__ENV_HEADERS__") print h; else print }' > "$RUNTIME/nginx.conf"
 # Fail fast with nginx's own message instead of s6 restarting a broken nginx forever.
 nginx -t -q -e stderr -c "$RUNTIME/nginx.conf" || { echo "[$APP_ENV] refusing to start: the rendered nginx config is invalid" >&2; exit 1; }
