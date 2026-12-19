@@ -28,6 +28,7 @@ test("levels preserve lessons and sequence while keeping deep dives optional", (
 });
 const learningPaths = require('../../services/content-service/src/main/resources/engineering-paths.json');
 const practiceQuestions = require('../../services/content-service/src/main/resources/practice-questions.json');
+const { timerOptions } = require("../../.cache/learning-tests/practice.js");
 
 test("a learning path preserves its sequence while omitting unpublished and empty topics", () => {
   const path = learningPaths.find(p => p.slug === "backend");
@@ -109,7 +110,8 @@ test("practice question links, timer suggestions, hints, and review data are com
       `${q.id}: missing related lesson topic`,
     );
     assert.ok(supported.has(q.category), q.id);
-    assert.ok([5, 10, 15, 20, 30].includes(q.minutes), q.id);
+    assert.ok(Number.isInteger(q.minutes) && q.minutes > 0 && q.minutes <= 60, q.id);
+    assert.ok(timerOptions(q.minutes).includes(q.minutes), `${q.id}: the timer offers ${q.minutes} minutes`);
     assert.ok(
       q.prompt.length > 50 &&
         q.constraints.length >= 2 &&
@@ -178,10 +180,19 @@ test("blocked browser storage does not break the reader", (t) => {
   assert.equal(saveReaderPreferences(defaultReaderPreferences), false);
 });
 
-test("backend path seed follows the requested engineering priority", () => {
+test("backend path seed follows Learn's path order", () => {
+  // engineering-paths.json is generated from Learn's content/paths.json (services/content-service/scripts/sync-from-learn.py).
   const ordered = [...learningPaths].sort((a, b) => a.priority - b.priority);
-  assert.deepEqual(ordered.map(p => p.slug), ['gen-ai', 'ai-ml', 'cloud', 'backend', 'full-stack', 'forward-deployed']);
-  assert.deepEqual(ordered.map(p => p.priority), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(ordered.map(p => p.slug), ['java-spring', 'java-ai-interview', 'java-interviews', 'gen-ai', 'ai-ml', 'cloud', 'backend', 'full-stack', 'forward-deployed']);
+  assert.deepEqual(ordered.map(p => p.priority), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+});
+
+
+test("the timer offers each exercise's own suggested length", () => {
+  assert.deepEqual(timerOptions(15), [5, 10, 15, 20, 30]);
+  assert.deepEqual(timerOptions(25), [5, 10, 15, 20, 25, 30]);
+  assert.deepEqual(timerOptions(45), [5, 10, 15, 20, 30, 45]);
+  assert.deepEqual(timerOptions(0), [5, 10, 15, 20, 30]);
 });
 
 const { nextInPath } = require("../../.cache/learning-tests/learning.js");

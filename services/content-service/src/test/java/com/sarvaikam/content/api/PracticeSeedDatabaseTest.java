@@ -84,7 +84,7 @@ class PracticeSeedDatabaseTest {
             String id = q.path("id").asString();
             assertThat(ids.add(id)).as("unique id " + id).isTrue();
             assertThat(topics).as(id).contains(q.path("topic").asString());
-            assertThat(q.path("difficulty").asString()).as(id).isIn("Foundation", "Intermediate", "Advanced");
+            assertThat(q.path("difficulty").asString()).as(id).isIn("Beginner", "Foundation", "Intermediate", "Advanced"); // Learn's practice.json uses all four
             for (String field : List.of("constraints", "hints", "criteria", "outline"))
                 assertThat(q.path(field).size()).as(id + " " + field).isPositive();
         }

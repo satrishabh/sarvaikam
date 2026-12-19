@@ -1,5 +1,94 @@
 [
   {
+    "slug": "java-spring",
+    "name": "Java and Spring: zero to senior",
+    "subtitle": "One ordered path from your first Java program to senior backend work.",
+    "goal": "Learn Java and backend",
+    "icon": "layers",
+    "tone": "violet",
+    "description": "Start with a JDK and your first program, then classes, collections, streams and the modern language features. Go on to concurrency and virtual threads, the JVM and garbage collection, Spring Boot services, and a full-stack project, and finish with the Java and Spring interview topics.",
+    "topics": [
+      "java",
+      "java-dsa",
+      "java-modern",
+      "java-concurrency",
+      "jvm",
+      "spring-core",
+      "spring-boot",
+      "spring-web",
+      "java-projects",
+      "java-interviews",
+      "java-versions-interviews",
+      "spring-interviews",
+      "spring-ai-interviews",
+      "crack-java-ai-interview"
+    ],
+    "outcomes": [
+      "Write, build and test modern Java, from records and streams to pattern matching",
+      "Write correct concurrent code and investigate JVM memory, GC and performance problems",
+      "Build a secured, tested Spring Boot service and a full-stack application around it"
+    ],
+    "priority": 1
+  },
+  {
+    "slug": "java-ai-interview",
+    "name": "Crack the Java AI Interview",
+    "subtitle": "Java, Spring and generative AI, interview-ready.",
+    "goal": "Prepare for interviews",
+    "icon": "spark",
+    "tone": "teal",
+    "description": "Prepare for loops that mix Java, Spring and language models. Revise Java from 8 to 25 and Spring in depth, learn retrieval, evaluation and Spring AI, design an AI system, build a tested capstone, and finish with a full mock loop.",
+    "topics": [
+      "java",
+      "java-concurrency",
+      "jvm",
+      "java-projects",
+      "java-versions-interviews",
+      "java-interviews",
+      "spring-boot",
+      "spring-web",
+      "spring-interviews",
+      "llms",
+      "vector-databases",
+      "spring-ai-interviews",
+      "system-design-interviews",
+      "coding-interviews",
+      "behavioral-interviews",
+      "crack-java-ai-interview"
+    ],
+    "outcomes": [
+      "Answer Java, Spring and GenAI questions in depth",
+      "Design, build and deploy a tested RAG service in Java",
+      "Run a full mock loop and plan from its score"
+    ],
+    "priority": 2
+  },
+  {
+    "slug": "java-interviews",
+    "name": "Java interviews",
+    "subtitle": "Every round of a Java developer interview.",
+    "goal": "Prepare for interviews",
+    "icon": "target",
+    "tone": "blue",
+    "description": "Prepare for the rounds a Java developer meets: core Java, collections, concurrency and the JVM, what changed from Java 8 to 25, system design, Spring and Spring AI, and behavioural questions, then finish with a full mock loop.",
+    "topics": [
+      "java-interviews",
+      "java-versions-interviews",
+      "java-dsa-interviews",
+      "system-design-interviews",
+      "spring-interviews",
+      "spring-ai-interviews",
+      "behavioral-interviews",
+      "crack-java-ai-interview"
+    ],
+    "outcomes": [
+      "Answer core Java, concurrency and JVM questions with the reasoning behind them",
+      "Say which release added a Java feature and when to use it",
+      "Design a backend system and defend its trade-offs, then run a full mock loop"
+    ],
+    "priority": 3
+  },
+  {
     "slug": "gen-ai",
     "name": "Gen AI Engineering",
     "subtitle": "Build useful generative AI applications.",
@@ -19,7 +108,7 @@
       "Evaluate outputs and handle uncertain results",
       "Deploy and observe AI applications"
     ],
-    "priority": 1
+    "priority": 4
   },
   {
     "slug": "ai-ml",
@@ -34,14 +123,15 @@
       "machine-learning",
       "deep-learning",
       "transformers",
-      "mlops"
+      "mlops",
+      "python-interviews"
     ],
     "outcomes": [
       "Prepare data and train baseline models",
       "Compare models using suitable evaluation",
       "Ship and monitor model pipelines"
     ],
-    "priority": 2
+    "priority": 5
   },
   {
     "slug": "cloud",
@@ -68,31 +158,7 @@
       "Operate delivery pipelines and platforms",
       "Reason about reliability and production incidents"
     ],
-    "priority": 3
-  },
-  {
-    "slug": "full-stack",
-    "name": "Full-stack Foundations",
-    "subtitle": "Connect the application from interface to data.",
-    "goal": "Learn Java and backend",
-    "icon": "code",
-    "tone": "violet",
-    "description": "Connect typed application code, APIs, persistence, and deployment. Use the Java full-stack guides and Node.js topics to build and explain a working application.",
-    "topics": [
-      "java",
-      "nodejs",
-      "typescript-nestjs",
-      "spring-boot",
-      "databases-sql",
-      "docker",
-      "coding-interviews"
-    ],
-    "outcomes": [
-      "Connect interfaces, APIs, and persistence",
-      "Build and test typed application code",
-      "Deliver a working application"
-    ],
-    "priority": 5
+    "priority": 6
   },
   {
     "slug": "backend",
@@ -104,10 +170,15 @@
     "description": "Connect language fundamentals, APIs, data, and distributed systems. Practise explaining your decisions and handling failure.",
     "topics": [
       "java",
+      "java-concurrency",
+      "jvm",
+      "java-projects",
       "spring-boot",
+      "spring-web",
       "databases-sql",
       "redis",
       "microservices",
+      "java-interviews",
       "system-design-interviews"
     ],
     "outcomes": [
@@ -115,7 +186,36 @@
       "Choose data and caching strategies",
       "Explain system trade-offs"
     ],
-    "priority": 4
+    "priority": 7
+  },
+  {
+    "slug": "full-stack",
+    "name": "Full-stack Foundations",
+    "subtitle": "Connect the application from interface to data.",
+    "goal": "Learn Java and backend",
+    "icon": "code",
+    "tone": "violet",
+    "description": "Connect typed application code, APIs, persistence, and deployment. Use the Java full-stack guides and Node.js topics to build and explain a working application.",
+    "topics": [
+      "java",
+      "java-concurrency",
+      "jvm",
+      "java-projects",
+      "nodejs",
+      "typescript-nestjs",
+      "spring-boot",
+      "spring-web",
+      "databases-sql",
+      "docker",
+      "nodejs-interviews",
+      "coding-interviews"
+    ],
+    "outcomes": [
+      "Connect interfaces, APIs, and persistence",
+      "Build and test typed application code",
+      "Deliver a working application"
+    ],
+    "priority": 8
   },
   {
     "slug": "forward-deployed",
@@ -140,6 +240,6 @@
       "Build and evaluate integrated solutions",
       "Deploy, operate, and hand off customer projects"
     ],
-    "priority": 6
+    "priority": 9
   }
 ]
