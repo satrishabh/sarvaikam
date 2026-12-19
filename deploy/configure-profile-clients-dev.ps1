@@ -1,7 +1,11 @@
 param(
     [string]$ExpectedContext = 'gke_project-d28840cd-be2f-4901-85e_asia-south1_cluster-1',
     [string]$Namespace = 'dev',
+    # Public Keycloak address: written into the app's Secret as the issuer.
     [string]$ProfileUrl = 'https://profile.sarvaikam.com',
+    # Keycloak admin address. The master realm and admin console are 403 on the public address, so this is the
+    # SSH tunnel from aio-gitops docs/KEYCLOAK-ADMIN-ACCESS.md (keep it open while the script runs).
+    [string]$AdminUrl = 'http://localhost:8080',
     [string]$Realm = 'sarvaikam',
     [string]$TargetSecret = 'sarvaikam-profile-runtime',
     # Sites the Learn web app runs on. Each gets the exact callback https://<site>/api/session/callback/profile.
@@ -24,13 +28,13 @@ function Decode([string]$value) {
 $username = Decode $runtime.data.KC_BOOTSTRAP_ADMIN_USERNAME
 $password = Decode $runtime.data.KC_BOOTSTRAP_ADMIN_PASSWORD
 try {
-    $token = Invoke-RestMethod -Method Post -Uri "$ProfileUrl/realms/master/protocol/openid-connect/token" -ContentType 'application/x-www-form-urlencoded' -Body @{
+    $token = Invoke-RestMethod -Method Post -Uri "$AdminUrl/realms/master/protocol/openid-connect/token" -ContentType 'application/x-www-form-urlencoded' -Body @{
         client_id = 'admin-cli'; grant_type = 'password'; username = $username; password = $password
     } -TimeoutSec 20
-} catch { throw 'Profile Manager admin sign-in failed. No credentials were printed. Check the current operator account.' }
+} catch { throw "Profile Manager admin sign-in failed at $AdminUrl. Is the SSH tunnel open (aio-gitops docs/KEYCLOAK-ADMIN-ACCESS.md)? No credentials were printed. Check the current operator account." }
 $password = $null; $runtime = $null; $raw = $null
 $headers = @{ Authorization = "Bearer $($token.access_token)" }
-$base = "$ProfileUrl/admin/realms/$Realm"
+$base = "$AdminUrl/admin/realms/$Realm"
 function Api([string]$method, [string]$path, $body = $null) {
     $options = @{ Method = $method; Uri = "$base$path"; Headers = $headers; TimeoutSec = 20 }
     if ($null -ne $body) { $options.ContentType = 'application/json'; $options.Body = ConvertTo-Json -InputObject $body -Depth 15 -Compress }
